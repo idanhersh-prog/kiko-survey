@@ -2,7 +2,7 @@
  * KIKO Hub – backend (Google Apps Script)
  *
  * One spreadsheet, five tabs (created automatically on first run):
- *   Users            – user_code, phone (login), PIN, role (parent / ot), name
+ *   Users            – user_code, phone (login), PIN, role (parent / ot / self), name
  *   Children         – child profiles + share code
  *   Access           – which user can see which child
  *   Recommendations  – pre-use sessions (one row per order_code, updated in place)
@@ -81,7 +81,7 @@ const ACTIONS = {
   ping: () => ({ service: 'KIKO Hub' }),
 
   register: (r) => {
-    const role = r.role === 'ot' ? 'ot' : (r.role === 'parent' ? 'parent' : '');
+    const role = ['ot', 'parent', 'self'].indexOf(r.role) >= 0 ? r.role : '';
     const pin = String(r.pin || '');
     const name = clean_(r.name, 60);
     if (!role || !/^\d{4}$/.test(pin) || !name) throw new Error('invalid_input');

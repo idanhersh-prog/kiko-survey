@@ -208,6 +208,14 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   }
   $$('.kid').forEach(e => { if(KID) e.textContent = e.textContent === 'הוא/היא' ? 'הוא/היא' : KID; });
   if(KID){ $('[data-s="feel"] h1').textContent = 'מה נעים ל' + KID + ' לגעת?'; $('[data-s="mouth"] h1').textContent = KID + ' מכניס/ה חפצים לפה?'; }
+  const SELF = !!(CTX && CTX.self);
+  if(SELF){
+    $('[data-s="feel"] h1').textContent = 'מה נעים לך לגעת?';
+    $('[data-s="moment"] h1').textContent = 'מתי KIKO יעזור לך?';
+    $('[data-s="mouth"] h1').textContent = 'נוטה להכניס חפצים לפה?';
+    $('[data-s="char"] h1').textContent = 'איזה KIKO שלך?';
+    $('#homeLbl').textContent = 'לאזור האישי';
+  }
   if(MODE === 'more') $('[data-s="feel"] h1').textContent = 'עוד חלקים ל־' + (CTX.kiko_name || 'KIKO') + ' – מה נעים לגעת?';
   if(MODE === 'together'){ $('[data-s="char"] h1').textContent = (KID ? KID + ', ' : '') + 'איזה KIKO בוחרים?'; $('#partsTitle').textContent = (KID ? KID + ', ' : '') + 'בוחרים חלקים!'; }
 
@@ -310,13 +318,13 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 
   // ---------- done ----------
   function enterDone(){
-    $('#doneWho').textContent = KID ? 'של ' + KID : 'שלכם';
+    $('#doneWho').textContent = SELF ? 'שלך' : KID ? 'של ' + KID : 'שלכם';
     $('#tower').innerHTML = towerHTML(parts);
     $('#tower').setAttribute('aria-label', 'KIKO ' + ((CHARS.find(x => x[0] === pick.color) || ['',''])[1]) + ' עם ' + parts.map(p => p.name).join(', '));
     $('#parts').innerHTML = parts.map(p => `<li><img src="${PC}${p.id}.webp" alt=""><b>${esc(p.name)}</b></li>`).join('');
     const m = MOMENTS.find(x => x.id === pick.moment) || MOMENTS[0];
     $('#tip').innerHTML = `<b>${m.e} ${m.name}</b>${m.tip}`;
-    const story = 'guide.html?tab=story' + (KID ? '&name=' + encodeURIComponent(KID) : '');
+    const story = 'guide.html?tab=story' + (KID && !SELF ? '&name=' + encodeURIComponent(KID) : '');
     $('#acts').innerHTML = `<a class="btn" href="${story}">📖 סיפור הכנה</a><button class="btn ghost" type="button" id="edit">✏️ שינוי חלקים</button>` + (CTX ? '' : `<button class="btn ghost" type="button" id="save">💾 שמירה</button>`);
     $('#edit').onclick = () => show(FLOW.indexOf('parts'));
     if(!CTX) $('#save').onclick = saveGuestOrUser;
@@ -350,9 +358,9 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     try{
       const r = await H.api('saveRecommendation', {child_id: childId, data: payload()});
       savedKiko = (r && r.kiko_id) || (CTX && CTX.kiko_id) || '';
-      msg('✓ נשמר באזור האישי' + (alias ? ' של ' + alias : ''));
+      msg('✓ נשמר באזור האישי' + (alias && !SELF ? ' של ' + alias : ''));
       const back = 'index.html?child=' + encodeURIComponent(childId) + (savedKiko ? '&kiko=' + encodeURIComponent(savedKiko) : '');
-      $('#kids').innerHTML = `<a class="btn" href="${back}">→ ל־KIKO ${alias ? 'של ' + esc(alias) : 'באזור האישי'}</a>`;
+      $('#kids').innerHTML = `<a class="btn" href="${back}">→ ל־KIKO ${SELF ? 'שלי' : alias ? 'של ' + esc(alias) : 'באזור האישי'}</a>`;
     }catch(e){ msg(H.errorText(e)); $('#kids').innerHTML = '<button class="btn ghost" type="button" id="retry">ניסיון נוסף</button>'; $('#retry').onclick = () => saveTo(childId, alias); }
   }
   async function saveGuestOrUser(){
