@@ -34,7 +34,7 @@
   function region() {
     const sel = window.getSelection && String(window.getSelection()).trim();
     if (sel) return { text: sel };
-    const order = ['#kidWorld .kw-main', '[role="dialog"]:not([hidden])', '.overlay.open', '.step.active', '[data-read]', 'main', 'body'];
+    const order = ['#kidWorld .kw-main', '[role="dialog"]:not([hidden])', '.overlay.open', '.step.active', '.step.on', '[data-read]', 'main', 'body'];
     for (const q of order) { const el = [...doc.querySelectorAll(q)].find(visible); if (el) return { el }; }
     return { el: doc.body };
   }

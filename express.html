@@ -72,47 +72,90 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   .acts{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.step,.tower .t-part,.confetti i{animation:none!important}.opt,.yay{transition:none}}
+
+.back{white-space:nowrap}
+.home{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--ink);text-decoration:none}
+.opt:disabled{opacity:.45;cursor:default;transform:none}
+.handoff .peek{display:flex;justify-content:center;gap:10px;margin:6px 0 18px}
+.handoff .peek img{width:clamp(80px,14vw,130px)}
+.handoff p{font-size:20px;margin:0 0 18px}
+/* parts picker */
+.pick>div{min-width:0}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start;text-align:right;max-width:1000px;margin:0 auto}
+.pick .tower{position:sticky;top:12px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px 18px}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.slot{display:flex;align-items:center;gap:8px;min-height:56px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px 6px 8px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.slot img{width:44px;height:44px;object-fit:contain}
+.slot .n{display:grid;place-items:center;width:26px;height:26px;border-radius:99px;background:#eadccf;font-size:14px}
+.slot[aria-pressed="true"]{border-color:var(--orange-btn);box-shadow:0 0 0 4px rgba(196,68,28,.15)}
+.slot[aria-pressed="true"] .n{background:var(--orange-btn);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 14px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.dice{border-color:#8a6bbf;color:#4d2f80}
+.fams{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.fams .chip{flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.part{position:relative;border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:8px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.part:hover{border-color:#c97a55}
+.part img{width:100%;max-width:100px;aspect-ratio:1;object-fit:contain}
+.part b{font-size:14px;line-height:1.25;text-align:center}
+.part .in{position:absolute;top:6px;inset-inline-start:6px;background:var(--green);color:#fff;border-radius:99px;font-size:12px;font-weight:900;padding:1px 7px}
+.part .warn{position:absolute;top:6px;inset-inline-end:6px;font-size:16px}
+.part.used{border-color:var(--green);background:var(--green2)}
+.full{margin:18px 0 0;font-size:15px}.full a{color:#8a2f12;font-weight:700;display:inline-block;min-height:24px}
+.go{display:flex;justify-content:center;margin-top:6px}
+@media (max-width:640px){
+  .brand .bt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .top{gap:6px}
+  .home .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .home{min-width:44px;justify-content:center;font-size:20px;padding:4px 10px}
+  .pick .tower .t-head{width:90px}.pick .tower .t-part{width:100px;margin-top:-22px}.pick .tower .t-base{width:90px;margin-top:-18px}
+  .pick{grid-template-columns:minmax(0,1fr)}
+  .pick .tower{order:-1;position:static;margin:0 auto}
+  .grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .part b{font-size:12.5px}
+}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html"><img src="assets/Logo.png" alt="">KIKO</a>
-  <button class="back" type="button" id="back" hidden>→ חזרה</button>
+  <a class="brand" href="index.html"><img src="assets/Logo.png" alt=""><span class="bt">KIKO</span></a>
+  <a class="home" id="home" href="index.html"><span aria-hidden="true">🏠</span> <span class="lbl" id="homeLbl">לדף הראשי</span></a>
   <span class="sp"></span>
+  <button class="back" type="button" id="back" hidden aria-label="חזרה צעד">↩ חזרה</button>
   <span data-read-slot></span>
 </header>
-<ol class="prog" aria-label="התקדמות" id="prog"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+<ol class="prog" aria-label="התקדמות" id="prog"></ol>
 
 <main id="main" tabindex="-1">
-  <section class="step on" data-s="feel" aria-labelledby="h1">
-    <h1 id="h1" tabindex="-1">מה נעים לגעת?</h1>
-    <div class="opts" id="feel"></div>
+  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><div class="opts" id="feel"></div><p class="full"><a id="fullLink" href="pre-use.html">רוצים התאמה מפורטת? לשאלון המלא</a></p></section>
+  <section class="step" data-s="moment"><h1 tabindex="-1">מתי KIKO יעזור?</h1><div class="opts" id="moment"></div></section>
+  <section class="step" data-s="mouth"><h1 tabindex="-1">מכניס/ה חפצים לפה?</h1><div class="opts two" id="mouth"></div></section>
+  <section class="step handoff" data-s="handoff"><h1 tabindex="-1">עכשיו תורו של <span class="kid">הילד/ה</span> 🧒</h1>
+    <div class="peek" aria-hidden="true"><img src="assets/characters/kiko-3d-green.webp" alt=""><img src="assets/characters/kiko-3d-red.webp" alt=""><img src="assets/characters/kiko-3d-blue.webp" alt=""></div>
+    <p>קוראים ל<span class="kid">ילד/ה</span> – מכאן <span class="kid">הוא/היא</span> בוחר/ת.</p>
+    <button class="btn" type="button" id="handoffGo">יוצאים לדרך! 🚀</button></section>
+  <section class="step" data-s="char"><h1 tabindex="-1">בוחרים KIKO</h1><div class="opts chars" id="char"></div></section>
+  <section class="step" data-s="parts"><h1 tabindex="-1" id="partsTitle">בוחרים חלקים</h1>
+    <div class="pick">
+      <div>
+        <div class="slots" id="slots" role="group" aria-label="המקומות ב־KIKO"></div>
+        <div class="tools"><button type="button" class="chip dice" id="dice">🎲 הפתעה</button><button type="button" class="chip" id="reco">✨ ההמלצה שלנו</button></div>
+        <div class="fams" id="fams" role="group" aria-label="סינון לפי סוג"></div>
+        <div class="grid" id="grid"></div>
+        <div class="go"><button class="btn" type="button" id="partsDone">✓ זה ה־KIKO שלי</button></div>
+      </div>
+      <div class="tower" id="pickTower" role="img" aria-label="KIKO"></div>
+    </div>
   </section>
-  <section class="step" data-s="moment" aria-labelledby="h2">
-    <h1 id="h2" tabindex="-1">מתי KIKO יעזור?</h1>
-    <div class="opts" id="moment"></div>
-  </section>
-  <section class="step" data-s="mouth" aria-labelledby="h3">
-    <h1 id="h3" tabindex="-1">מכניס/ה חפצים לפה?</h1>
-    <div class="opts two" id="mouth"></div>
-  </section>
-  <section class="step" data-s="char" aria-labelledby="h4">
-    <h1 id="h4" tabindex="-1">בוחרים KIKO</h1>
-    <div class="opts chars" id="char"></div>
-  </section>
-  <section class="step" data-s="done" aria-labelledby="h5">
-    <h1 id="h5" tabindex="-1">ה־KIKO שלכם מוכן! 🎉</h1>
+  <section class="step" data-s="done"><h1 tabindex="-1">ה־KIKO <span id="doneWho">שלכם</span> מוכן! 🎉</h1>
     <div class="result">
       <div class="tower" id="tower" role="img" aria-label="KIKO מורכב"></div>
       <div>
         <ul class="parts" id="parts" aria-label="החלקים"></ul>
         <p class="tip" id="tip"></p>
-        <p class="note">🏠 קודם מתרגלים ברוגע בבית – ואז KIKO מצטרף לדרך.</p>
-        <div class="acts">
-          <a class="btn" href="guide.html?tab=story">📖 סיפור הכנה</a>
-          <button class="btn ghost" type="button" id="save">💾 שמירה</button>
-          <a class="btn ghost" href="pre-use.html">🧩 התאמה מלאה</a>
-        </div>
+        <div class="acts" id="acts"></div>
         <div class="kids" id="kids"></div>
         <p class="saved" id="savedMsg" role="status"></p>
       </div>
@@ -122,11 +165,12 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 <div class="yay" id="yay" aria-hidden="true">✓ מעולה!</div>
 
 <script src="assets/kiko-hub.js?v=20261024"></script>
-<script src="assets/kiko-a11y.js?v=20261130"></script>
+<script src="assets/kiko-a11y.js?v=20261201"></script>
 <script>
 (function(){
-  const $ = s => document.querySelector(s);
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const H = window.KikoHub, A = window.KikoA11y;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxD-weHFTPJ_H2J65DgLpsI8fxbBnMl6R5z9w0VaK2RNH-tuuCNup0NlbGhGmfxLMZ2/exec';
   const PC = 'assets/parts-cut/';
   const FEELS = [
@@ -146,11 +190,28 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   ];
   const CHARS = [['green','ירוק'],['red','אדום'],['blue','כחול']];
   const RISKY = ['layers','ropes'];
-  const ORDER = ['feel','moment','mouth','char','done'];
-  const pick = {feel:null, moment:null, mouth:null, color:null};
-  let parts = [], ranked = [], CAT = null, step = 0;
+  const SLOTS = 3;
 
-  // ---------- build options ----------
+  // ---------- context: guest / child from the personal area / more parts / together ----------
+  let CTX = null; try{ CTX = H.getContext(); }catch(e){}
+  const MODE = CTX ? (CTX.mode === 'more_parts' && CTX.kiko_id ? 'more' : CTX.together ? 'together' : 'new') : 'guest';
+  const KID = CTX && CTX.child_alias || '';
+  const pick = {feel:null, moment:null, mouth:null, color: MODE === 'more' ? (CTX.character_color || 'red') : null};
+  const OWNED = new Set(MODE === 'more' ? (CTX.owned_part_ids || []) : []);
+  let FLOW = ['feel','moment','mouth'].concat(MODE === 'together' ? ['handoff','char'] : MODE === 'more' ? [] : ['char'], ['parts','done']);
+  let step = 0, CAT = null, FAM = [], ranked = [], reco = [], parts = [], sel = 0, famFilter = 'all', savedKiko = '';
+
+  if(CTX){
+    const back = 'index.html?child=' + encodeURIComponent(CTX.child_id) + (CTX.kiko_id ? '&kiko=' + encodeURIComponent(CTX.kiko_id) : '');
+    $('#fullLink').href = 'pre-use.html' + location.search;
+    $('#home').href = back; $('#homeLbl').textContent = KID ? 'לאזור האישי של ' + KID : 'לאזור האישי';
+  }
+  $$('.kid').forEach(e => { if(KID) e.textContent = e.textContent === 'הוא/היא' ? 'הוא/היא' : KID; });
+  if(KID){ $('[data-s="feel"] h1').textContent = 'מה נעים ל' + KID + ' לגעת?'; $('[data-s="mouth"] h1').textContent = KID + ' מכניס/ה חפצים לפה?'; }
+  if(MODE === 'more') $('[data-s="feel"] h1').textContent = 'עוד חלקים ל־' + (CTX.kiko_name || 'KIKO') + ' – מה נעים לגעת?';
+  if(MODE === 'together'){ $('[data-s="char"] h1').textContent = (KID ? KID + ', ' : '') + 'איזה KIKO בוחרים?'; $('#partsTitle').textContent = (KID ? KID + ', ' : '') + 'בוחרים חלקים!'; }
+
+  // ---------- options ----------
   $('#feel').innerHTML = FEELS.map(f => `<button type="button" class="opt" data-v="${f.id}">${f.img ? `<img src="${PC}${f.img}.webp" alt="">` : `<span class="e" aria-hidden="true">${f.emoji}</span>`}<b>${f.name}</b></button>`).join('');
   $('#moment').innerHTML = MOMENTS.map(m => `<button type="button" class="opt" data-v="${m.id}"><span class="e" aria-hidden="true">${m.e}</span><b>${m.name}</b></button>`).join('');
   $('#mouth').innerHTML = `<button type="button" class="opt" data-v="yes"><span class="e" aria-hidden="true">👄</span><b>כן / לפעמים</b></button><button type="button" class="opt" data-v="no"><span class="e" aria-hidden="true">👍</span><b>לא</b></button>`;
@@ -158,123 +219,159 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 
   // ---------- flow ----------
   function show(i, noFocus){
-    step = i;
-    document.querySelectorAll('.step').forEach((s, k) => s.classList.toggle('on', k === i));
-    document.querySelectorAll('#prog li').forEach((li, k) => {
-      li.classList.toggle('done', k < i);
-      if(k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-      li.setAttribute('aria-label', 'שלב ' + (k + 1) + (k < i ? ' – הושלם' : k === i ? ' – עכשיו' : ''));
-      li.textContent = k < i ? '✓' : String(k + 1);
-    });
-    $('#back').hidden = i === 0;
-    const h = document.querySelectorAll('.step')[i].querySelector('h1');
-    if(h && !noFocus) h.focus({preventScroll:false});
+    step = i; const key = FLOW[i];
+    $$('.step').forEach(s => s.classList.toggle('on', s.dataset.s === key));
+    const visible = FLOW.filter(k => k !== 'handoff' && k !== 'done');
+    const pos = visible.indexOf(key) >= 0 ? visible.indexOf(key) : (key === 'done' ? visible.length : visible.indexOf(FLOW[i + 1]));
+    $('#prog').innerHTML = visible.map((k, n) => `<li class="${n < pos ? 'done' : ''}"${n === pos ? ' aria-current="step"' : ''} aria-label="שלב ${n + 1}${n < pos ? ' – הושלם' : n === pos ? ' – עכשיו' : ''}">${n < pos ? '✓' : n + 1}</li>`).join('');
+    $('#back').hidden = i === 0 || key === 'done';
+    if(key === 'parts') enterParts();
+    if(key === 'done') enterDone();
+    const h = $$('.step').find(s => s.dataset.s === key).querySelector('h1');
+    if(h && !noFocus) h.focus();
     window.scrollTo({top:0});
   }
-  function yay(){
-    const y = $('#yay'); y.classList.add('show'); setTimeout(() => y.classList.remove('show'), 650);
-    A && A.announce('מעולה!');
-  }
+  const next = () => show(step + 1);
+  function yay(t){ const y = $('#yay'); y.textContent = '✓ ' + (t || 'מעולה!'); y.classList.add('show'); setTimeout(() => y.classList.remove('show'), 650); A && A.announce(t || 'מעולה!'); }
   function bind(id, key){
-    document.querySelectorAll('#' + id + ' .opt').forEach(b => b.addEventListener('click', () => {
+    $$('#' + id + ' .opt').forEach(b => b.addEventListener('click', () => {
       pick[key] = b.dataset.v;
-      document.querySelectorAll('#' + id + ' .opt').forEach(x => x.classList.toggle('chosen', x === b));
-      yay();
-      setTimeout(() => { if(step === 3) finish(); else show(step + 1); }, 450);
+      $$('#' + id + ' .opt').forEach(x => x.classList.toggle('chosen', x === b));
+      yay(); setTimeout(next, 420);
     }));
   }
   bind('feel','feel'); bind('moment','moment'); bind('mouth','mouth'); bind('char','color');
+  $('#handoffGo').onclick = next;
   $('#back').onclick = () => show(Math.max(0, step - 1));
 
-  // ---------- match ----------
+  // ---------- catalog + match ----------
   async function catalog(){
     if(CAT) return CAT;
     const c = await (await fetch('catalog/catalog.json', {cache:'no-cache'})).json();
     CAT = (c.parts || []).filter(p => (p.status || 'available') === 'available' && !p.hidden);
+    FAM = (c.families || []).filter(f => CAT.some(p => p.family === f.key));
     return CAT;
   }
+  const risky = p => pick.mouth === 'yes' && RISKY.includes(p.family);
   function score(p){
     const f = FEELS.find(x => x.id === pick.feel) || FEELS[5];
-    let s = 0;
-    p.match.forEach(t => { if(f.tags.includes(t)) s += 3; });
+    let s = 0; p.match.forEach(t => { if(f.tags.includes(t)) s += 3; });
     let target = f.level; if(pick.moment === 'bed') target = Math.min(target, 1.3);
     const d = Math.abs(p.intensity - target); s += d < .6 ? 3 : d < 1.1 ? 1 : -2;
     if(pick.moment === 'bed' && p.intensity >= 2.5) s -= 4;
+    if(OWNED.has(p.id)) s -= 8;
     return s;
   }
-  async function finish(){
-    const all = (await catalog()).filter(p => !(pick.mouth === 'yes' && RISKY.includes(p.family)));
-    ranked = all.map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).map(x => x.p);
-    parts = [];
-    for(const p of ranked){ if(parts.length >= 3) break; if(!parts.some(x => x.family === p.family)) parts.push(p); }
-    show(4); render(true); celebrate();
+  async function enterParts(){
+    await catalog();
+    if(!reco.length){
+      ranked = CAT.filter(p => !risky(p)).map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).map(x => x.p);
+      for(const p of ranked){ if(reco.length >= SLOTS) break; if(!reco.some(x => x.family === p.family)) reco.push(p); }
+      parts = reco.slice(); sel = 0;
+    }
+    $('#fams').innerHTML = `<button type="button" class="chip" data-f="all" aria-pressed="${famFilter === 'all'}">הכל</button>` + FAM.map(f => `<button type="button" class="chip" data-f="${f.key}" aria-pressed="${famFilter === f.key}">${esc(f.label)}</button>`).join('');
+    $$('#fams .chip').forEach(b => b.onclick = () => { famFilter = b.dataset.f; enterParts(); });
+    drawPicker();
   }
-  function render(first){
+  function towerHTML(list, cls){
     const c = pick.color || 'red';
-    $('#tower').innerHTML = `<img class="t-head" src="${PC}head-${c}.webp" alt="">` + parts.map(p => `<img class="t-part" src="${PC}${p.id}.webp" alt="">`).join('') + `<img class="t-base" src="${PC}base-${c}.webp" alt="">`;
-    $('#tower').setAttribute('aria-label', 'KIKO ' + (CHARS.find(x => x[0] === c) || ['', ''])[1] + ' עם ' + parts.map(p => p.name).join(', '));
-    $('#parts').innerHTML = parts.map((p, i) => `<li><img src="${PC}${p.id}.webp" alt=""><b>${p.name}</b><button type="button" class="swap" data-i="${i}" aria-label="החלפת ${p.name}">🔄 החלפה</button></li>`).join('');
-    document.querySelectorAll('.swap').forEach(b => b.onclick = () => swap(+b.dataset.i));
+    return `<img class="t-head" src="${PC}head-${c}.webp" alt="">` + list.filter(Boolean).map(p => `<img class="t-part${cls || ''}" src="${PC}${p.id}.webp" alt="">`).join('') + `<img class="t-base" src="${PC}base-${c}.webp" alt="">`;
+  }
+  function drawPicker(animIdx){
+    $('#slots').innerHTML = parts.map((p, i) => `<button type="button" class="slot" data-i="${i}" aria-pressed="${i === sel}" aria-label="מקום ${i + 1}: ${p ? esc(p.name) : 'ריק'}"><span class="n">${i + 1}</span>${p ? `<img src="${PC}${p.id}.webp" alt="">${esc(p.name)}` : 'ריק'}</button>`).join('');
+    $$('#slots .slot').forEach(b => b.onclick = () => { sel = +b.dataset.i; drawPicker(); });
+    const list = CAT.filter(p => famFilter === 'all' || p.family === famFilter);
+    $('#grid').innerHTML = list.map(p => { const k = parts.findIndex(x => x && x.id === p.id); return `<button type="button" class="part${k >= 0 ? ' used' : ''}" data-id="${p.id}" aria-label="${esc(p.name)}${k >= 0 ? ' – במקום ' + (k + 1) : ''}${risky(p) ? ' – לא מומלץ למי שמכניס לפה' : ''}">${k >= 0 ? `<span class="in" aria-hidden="true">${k + 1}</span>` : ''}${risky(p) ? '<span class="warn" aria-hidden="true">⚠️</span>' : ''}<img src="${PC}${p.id}.webp" alt=""><b>${esc(p.name)}</b></button>`; }).join('');
+    $$('#grid .part').forEach(b => b.onclick = () => place(b.dataset.id));
+    $('#pickTower').innerHTML = towerHTML(parts);
+    $('#pickTower').setAttribute('aria-label', 'KIKO עם ' + parts.filter(Boolean).map(p => p.name).join(', '));
+    $('#pickTower').querySelectorAll('.t-part').forEach((im, i) => { if(i !== animIdx) im.style.animation = 'none'; });
+  }
+  function place(id){
+    const p = CAT.find(x => x.id === id); if(!p) return;
+    const k = parts.findIndex(x => x && x.id === id);
+    if(k >= 0 && k !== sel){ [parts[k], parts[sel]] = [parts[sel], parts[k]]; }
+    else parts[sel] = p;
+    const placed = sel;
+    yay(p.name + ' במקום ' + (placed + 1));
+    sel = (sel + 1) % SLOTS;
+    drawPicker(placed);
+    const nb = document.querySelector('#grid .part[data-id="' + id + '"]'); if(nb) nb.focus();
+  }
+  $('#dice').onclick = () => {
+    const pool = CAT.filter(p => !risky(p)).sort(() => Math.random() - .5), out = [];
+    for(const p of pool){ if(out.length >= SLOTS) break; if(!out.some(x => x.family === p.family)) out.push(p); }
+    parts = out; sel = 0; drawPicker(-1);
+    $('#pickTower').querySelectorAll('.t-part').forEach(im => im.style.animation = '');
+    yay('הפתעה!');
+  };
+  $('#reco').onclick = () => { parts = reco.slice(); sel = 0; drawPicker(); yay('ההמלצה שלנו'); };
+  $('#partsDone').onclick = () => { parts = parts.filter(Boolean); if(!parts.length) return; next(); };
+
+  // ---------- done ----------
+  function enterDone(){
+    $('#doneWho').textContent = KID ? 'של ' + KID : 'שלכם';
+    $('#tower').innerHTML = towerHTML(parts);
+    $('#tower').setAttribute('aria-label', 'KIKO ' + ((CHARS.find(x => x[0] === pick.color) || ['',''])[1]) + ' עם ' + parts.map(p => p.name).join(', '));
+    $('#parts').innerHTML = parts.map(p => `<li><img src="${PC}${p.id}.webp" alt=""><b>${esc(p.name)}</b></li>`).join('');
     const m = MOMENTS.find(x => x.id === pick.moment) || MOMENTS[0];
     $('#tip').innerHTML = `<b>${m.e} ${m.name}</b>${m.tip}`;
-    if(!first) $('#tower').querySelectorAll('.t-part').forEach(x => x.style.animation = 'none');
-  }
-  function swap(i){
-    const used = new Set(parts.map(p => p.id));
-    const start = ranked.indexOf(parts[i]);
-    const next = ranked.slice(start + 1).concat(ranked.slice(0, start)).find(p => !used.has(p.id) && !parts.some((x, k) => k !== i && x.family === p.family)) || ranked.find(p => !used.has(p.id));
-    if(!next) return;
-    parts[i] = next; render(false);
-    const img = $('#tower').querySelectorAll('.t-part')[i]; if(img){ img.style.animation = ''; }
-    A && A.announce('החלק הוחלף: ' + next.name);
-    const sw = document.querySelector('.swap[data-i="' + i + '"]'); if(sw) sw.focus();
+    const story = 'guide.html?tab=story' + (KID ? '&name=' + encodeURIComponent(KID) : '');
+    $('#acts').innerHTML = `<a class="btn" href="${story}">📖 סיפור הכנה</a><button class="btn ghost" type="button" id="edit">✏️ שינוי חלקים</button>` + (CTX ? '' : `<button class="btn ghost" type="button" id="save">💾 שמירה</button>`);
+    $('#edit').onclick = () => show(FLOW.indexOf('parts'));
+    if(!CTX) $('#save').onclick = saveGuestOrUser;
+    celebrate();
+    if(CTX) saveTo(CTX.child_id, KID);
   }
   function celebrate(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = Array.from({length: 26}, (_, i) => `<i style="--x:${Math.round(Math.random()*100)}%;--d:${(Math.random()*.6).toFixed(2)}s;--c:${['#d9501f','#f6cf62','#2f6b45','#3b6fa8','#f3a6c8'][i % 5]}"></i>`).join('');
+    box.innerHTML = Array.from({length: 26}, (_, i) => `<i style="--x:${Math.round(Math.random()*100)}%;--d:${(Math.random()*.6).toFixed(2)}s;--c:${['#c4441c','#f6cf62','#2f6b45','#3b6fa8','#f3a6c8'][i % 5]}"></i>`).join('');
     document.body.appendChild(box); setTimeout(() => box.remove(), 3200);
   }
 
   // ---------- save ----------
   function payload(){
     const d = new Date(), code = 'KIKO-' + [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('') + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
-    const f = FEELS.find(x => x.id === pick.feel);
-    return {order_code: code, source: 'express', survey_version: 'express-1', moment: pick.moment, safety_mouthing: pick.mouth,
-      preferred_sensations: [pick.feel], express_feel: f ? f.name : '', character_color: pick.color,
-      recommended_part_ids: parts.map(p => p.id), final_part_ids: parts.map(p => p.id), recommended_parts: parts.map(p => p.name), final_parts: parts.map(p => p.name),
-      part_reasons: Object.fromEntries(parts.map(p => [p.id, 'בחירה מהירה: ' + (f ? f.name : '') + ' · ' + ((MOMENTS.find(m => m.id === pick.moment) || {}).name || '')])),
+    const f = FEELS.find(x => x.id === pick.feel), m = MOMENTS.find(x => x.id === pick.moment);
+    const why = p => (reco.some(r => r.id === p.id) ? 'מתאים ל"' + (f ? f.name : '') + '"' : (MODE === 'together' && KID ? KID + ' בחר/ה בעצמו/ה' : 'בחרתם בעצמכם')) + (m ? ' · ' + m.name : '');
+    const out = {order_code: code, source: 'express', survey_version: 'express-2', moment: pick.moment, safety_mouthing: pick.mouth,
+      preferred_sensations: [pick.feel], express_feel: f ? f.name : '', character_color: pick.color, child_alias: KID,
+      recommended_part_ids: reco.map(p => p.id), recommended_parts: reco.map(p => p.name),
+      final_part_ids: parts.map(p => p.id), final_parts: parts.map(p => p.name), user_changes: parts.map(p => p.id).join() !== reco.map(p => p.id).join(),
+      part_reasons: Object.fromEntries(parts.map(p => [p.id, why(p)])), built_with_child: MODE === 'together' ? 'yes' : 'no',
       confirmed_at: d.toISOString(), order_status: 'confirmed'};
+    if(MODE === 'more'){ out.kiko_id = CTX.kiko_id; out.kiko_name = CTX.kiko_name || ''; }
+    return out;
   }
   const msg = t => { $('#savedMsg').textContent = t; };
   async function saveTo(childId, alias){
     msg('שומרים…');
-    try{ await H.api('saveRecommendation', {child_id: childId, data: Object.assign(payload(), {child_alias: alias || ''})}); msg('✓ נשמר באזור האישי' + (alias ? ' של ' + alias : '')); $('#kids').innerHTML = ''; }
-    catch(e){ msg(H.errorText(e)); }
+    try{
+      const r = await H.api('saveRecommendation', {child_id: childId, data: payload()});
+      savedKiko = (r && r.kiko_id) || (CTX && CTX.kiko_id) || '';
+      msg('✓ נשמר באזור האישי' + (alias ? ' של ' + alias : ''));
+      const back = 'index.html?child=' + encodeURIComponent(childId) + (savedKiko ? '&kiko=' + encodeURIComponent(savedKiko) : '');
+      $('#kids').innerHTML = `<a class="btn" href="${back}">→ ל־KIKO ${alias ? 'של ' + esc(alias) : 'באזור האישי'}</a>`;
+    }catch(e){ msg(H.errorText(e)); $('#kids').innerHTML = '<button class="btn ghost" type="button" id="retry">ניסיון נוסף</button>'; $('#retry').onclick = () => saveTo(childId, alias); }
   }
-  $('#save').onclick = async () => {
-    const ctx = H && H.getContext && H.getContext();
-    if(ctx && ctx.child_id) return saveTo(ctx.child_id, ctx.child_alias);
+  async function saveGuestOrUser(){
     if(H && H.getAuth && H.getAuth()){
       msg('');
       try{
-        const r = await H.api('children', {});
-        const kids = r.children || [];
+        const r = await H.api('children', {}); const kids = r.children || [];
         if(kids.length === 1) return saveTo(kids[0].child_id, kids[0].child_alias);
-        $('#kids').innerHTML = kids.map(k => `<button type="button" class="btn ghost" data-id="${k.child_id}">שמירה ל${k.child_alias}</button>`).join('') || '<a class="btn ghost" href="index.html">הוספת ילד/ה באזור האישי</a>';
-        document.querySelectorAll('#kids [data-id]').forEach(b => b.onclick = () => saveTo(b.dataset.id, b.textContent.replace('שמירה ל','')));
+        $('#kids').innerHTML = kids.map(k => `<button type="button" class="btn ghost" data-id="${k.child_id}" data-n="${esc(k.child_alias)}">שמירה ל${esc(k.child_alias)}</button>`).join('') || '<a class="btn ghost" href="index.html">הוספת ילד/ה באזור האישי</a>';
+        $$('#kids [data-id]').forEach(b => b.onclick = () => saveTo(b.dataset.id, b.dataset.n));
         const first = document.querySelector('#kids button, #kids a'); if(first) first.focus();
       }catch(e){ msg(H.errorText(e)); }
       return;
     }
-    // guest: keep a record, then invite to register
     try{ const body = new URLSearchParams(); body.set('payload', JSON.stringify(payload())); fetch(SUBMIT_URL, {method:'POST', mode:'no-cors', body}).catch(() => {}); }catch(e){}
     $('#kids').innerHTML = '<a class="btn" href="index.html#register">👋 הרשמה – ונשמור לכם</a>';
     msg('כדי לחזור ל־KIKO הזה – נרשמים בחינם.');
-  };
+  }
 
-  // start from the child page: skip nothing, but greet with the child's name
-  try{ const ctx = H.getContext(); if(ctx && ctx.child_alias){ $('#h1').textContent = 'מה נעים ל' + ctx.child_alias + ' לגעת?'; } }catch(e){}
   show(0, true);
 })();
 </script>

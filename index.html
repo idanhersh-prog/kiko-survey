@@ -359,7 +359,7 @@ body.splash-on #splash{display:block;position:relative;overflow-x:hidden;min-hei
 <div id="splash"></div>
 
 <script src="assets/kiko-hub.js?v=20261024"></script>
-<script src="assets/kiko-a11y.js?v=20261130"></script>
+<script src="assets/kiko-a11y.js?v=20261201"></script>
 <script>
 (function(){
 const H = window.KikoHub;
@@ -684,7 +684,7 @@ function showAddChild(first){
     <label class="field"><span>שם או כינוי</span><input class="input" id="alias" maxlength="40" placeholder="למשל: נועם"></label>
     <div class="field"><span>גיל</span><div class="chips" id="ages">${AGES.map(a => `<button class="choice" data-value="${a}" aria-pressed="false">${a}</button>`).join('')}</div></div>
     <div class="error" id="err"></div>
-    <button class="btn block" id="save">שמירה</button>
+    <button class="btn block" id="save">יוצאים לדרך 🚀</button>
   </div>`);
   if(!first) $('#back').onclick = showDashboard;
   bindChoice($('#ages'), v => age = v);
@@ -696,7 +696,9 @@ function showAddChild(first){
     const btn = $('#save'); busy(btn, true, 'שומרים...');
     try{
       const r = await H.api('addChild', {child_alias:alias, age_range:age});
-      state.children = r.children; showChild(r.child_id);
+      state.children = r.children;
+      H.setContext({child_id: r.child_id, child_alias: alias, age_range: age, respondent_role: state.user.role === 'ot' ? 'therapist' : 'parent', mode: 'new_kiko', together: false, current_part_ids: []});
+      location.href = 'express.html?child=' + encodeURIComponent(r.child_id);
     }catch(e){ err.textContent = H.errorText(e); busy(btn, false); }
   };
 }
@@ -850,7 +852,7 @@ function bindChildPage(c, kikos, kiko){
     H.setContext(ctx);
     if(k && go !== 'pre' && go !== 'together') state.openKiko[c.child_id] = k.kiko_id;
     const q = '?child=' + encodeURIComponent(c.child_id) + (ctx.kiko_id ? '&kiko=' + encodeURIComponent(ctx.kiko_id) : '');
-    location.href = (go === 'post' ? 'post-use.html' : 'pre-use.html') + q + (go === 'together' ? '&together=1' : '');
+    location.href = (go === 'post' ? 'post-use.html' : 'express.html') + q;
   });
 }
 
