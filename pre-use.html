@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>KIKO – התאמה לפני שימוש</title>
 <style>
-:root{--bg:#f7ead8;--paper:#fffdf9;--orange:#ed5b2d;--orange2:#fff0e9;--ink:#342d2a;--muted:#756b65;--line:#ead9ca;--green:#6f8a70;--shadow:0 16px 42px rgba(75,53,37,.10)}
+:root{--bg:#f7ead8;--paper:#fffdf9;--orange:#c4441c;--orange2:#fff0e9;--ink:#342d2a;--muted:#6b625c;--line:#ead9ca;--green:#6f8a70;--shadow:0 16px 42px rgba(75,53,37,.10)}
 *{box-sizing:border-box}html{color-scheme:only light;background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif;min-height:100vh}
 button,input,textarea{font:inherit}.app{max-width:1180px;margin:auto;padding:18px}.top{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:.4px}.brand-logo{width:42px;height:42px;object-fit:contain;border-radius:10px}.brand span{color:var(--orange)}.catalog-btn{border:1px solid var(--orange);background:var(--paper);color:var(--orange);padding:10px 15px;border-radius:999px;font-weight:800;cursor:pointer}
 .progress-shell{height:8px;background:#eddccd;border-radius:999px;overflow:hidden;margin-bottom:16px}.progress{height:100%;width:0;background:var(--orange);transition:.25s}
@@ -70,9 +70,9 @@ button,input,textarea{font:inherit}.app{max-width:1180px;margin:auto;padding:18p
 @media(max-width:760px){.top{align-items:flex-start}.brand{font-size:18px;gap:8px}.brand-logo{width:34px;height:34px}.brand .sub-title{display:none}.catalog-btn{padding:7px 12px;font-size:13.5px}.intro-heads img{width:84px}.intro-heads img:nth-child(2){width:100px}.nav.first .next{width:100%}}
 @media(prefers-reduced-motion:reduce){.intro-heads img{animation:none}}
 
-.hub-cta{display:inline-flex;align-items:center;gap:12px;background:var(--orange);color:#fff;text-decoration:none;font-weight:900;font-size:18px;border-radius:999px;padding:14px 22px 14px 18px;box-shadow:0 5px 0 #c4441c,0 12px 24px rgba(237,91,45,.25);transition:transform .12s,box-shadow .12s}
+.hub-cta{display:inline-flex;align-items:center;gap:12px;background:var(--orange);color:#fff;text-decoration:none;font-weight:900;font-size:18px;border-radius:999px;padding:14px 22px 14px 18px;box-shadow:0 5px 0 #9a3412,0 12px 24px rgba(237,91,45,.25);transition:transform .12s,box-shadow .12s}
 .hub-cta:hover{transform:translateY(-1px)}
-.hub-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #c4441c,0 6px 14px rgba(237,91,45,.22)}
+.hub-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #9a3412,0 6px 14px rgba(237,91,45,.22)}
 .hub-cta-arrow{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:99px;background:rgba(255,255,255,.22);font-size:18px;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(-4px)}}
 .meet-end{text-align:center;background:linear-gradient(180deg,#fff4ec,#fff);border:1px solid #f1ddcf;border-radius:26px;padding:26px 18px 28px;margin-top:22px}
@@ -132,8 +132,8 @@ body.kw-on{overflow:hidden}
 .kw-char.picked{transform:scale(1.25)!important;animation:none}
 .kw-char.away{opacity:0;transform:scale(.6)}
 @keyframes kw-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.kw-go{border:0;background:#ed5b2d;color:#fff;font:inherit;font-weight:700;font-size:clamp(20px,2.6vw,26px);border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:0 6px 0 #c4441c,0 14px 28px rgba(237,91,45,.3);position:relative;z-index:3}
-.kw-go:active{transform:translateY(3px);box-shadow:0 3px 0 #c4441c}
+.kw-go{border:0;background:#c4441c;color:#fff;font:inherit;font-weight:700;font-size:clamp(20px,2.6vw,26px);border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:0 6px 0 #9a3412,0 14px 28px rgba(237,91,45,.3);position:relative;z-index:3}
+.kw-go:active{transform:translateY(3px);box-shadow:0 3px 0 #9a3412}
 .kw-spots{display:flex;gap:clamp(16px,5vw,60px);justify-content:center}
 .kw-spot{position:relative;width:clamp(130px,22vw,210px);height:clamp(150px,24vw,230px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .kw-found{width:85%;cursor:pointer;opacity:0;transform:scale(.4) translateY(30px);transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
@@ -211,10 +211,10 @@ body.kw-on{overflow:hidden}
 </head>
 <body>
 <div class="app" id="app">
-  <div class="top"><div class="brand"><img class="brand-logo" src="assets/Logo.png?v=20261011-1" alt="KIKO"><div><span>KIKO</span><span class="sub-title" style="color:inherit"> · התאמה לפני שימוש</span></div></div><span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="catalog-btn" id="hubBack" href="index.html" style="text-decoration:none">→ למסך הכניסה</a><button class="catalog-btn" id="openCatalog">כל הקטלוג</button></span></div>
+  <div class="top"><div class="brand"><img class="brand-logo" src="assets/Logo.png?v=20261011-1" alt="KIKO"><div><span>KIKO</span><span class="sub-title" style="color:inherit"> · התאמה לפני שימוש</span></div></div><span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span data-read-slot></span><a class="catalog-btn" id="hubBack" href="index.html" style="text-decoration:none">→ למסך הכניסה</a><button class="catalog-btn" id="openCatalog">כל הקטלוג</button></span></div>
   <div class="progress-shell"><div class="progress" id="progress"></div></div>
   <div class="layout">
-    <main class="card">
+    <main class="card"><h1 class="k-sr">התאמת KIKO</h1>
       <section class="step active" data-step="0"><div class="intro"><img class="intro-team" src="assets/characters/kiko-3d-team.webp" srcset="assets/characters/kiko-3d-team-640.webp 640w, assets/characters/kiko-3d-team.webp 1100w" sizes="(max-width:760px) 92vw, 560px" alt="שלוש דמויות KIKO"><h1>בואו נבנה KIKO שמתאים למפגש</h1><p class="lead">כמה שאלות קצרות – ונמליץ על 3 חלקים. תמיד אפשר להחליף.</p><div class="paths"><button type="button" class="path-card" id="soloStart"><span class="pi">🧑</span><b>ממלאים לבד</b><small>כמה שאלות קצרות – ונמליץ על 3 חלקים</small><span class="pgo">מתחילים ←</span></button><button type="button" class="path-card kid" id="togetherStart"><span class="pi">🧒</span><b>בונים יחד עם הילד/ה</b><small><b>שלב 1:</b> אתם עונים על שאלות קצרות (כ־2 דקות)<br><b>שלב 2:</b> הילד/ה יוצא/ת להרפתקה, מוצא/ת חלקים ובונה KIKO</small><span class="pgo">יוצאים להרפתקה ←</span></button></div></div></section>
       <section class="step" data-step="1"><div class="eyebrow">היכרות קצרה</div><h2>למי אנחנו מתאימים את KIKO?</h2><label class="field" for="childName">שם או כינוי של הילד/ה</label><input id="childName" placeholder="לא חובה"><div class="field">גיל</div><div class="grid three" data-single="age_range"><button class="choice" data-value="2–3">2–3</button><button class="choice" data-value="4–5">4–5</button><button class="choice" data-value="6–7">6–7</button><button class="choice" data-value="8–9">8–9</button><button class="choice" data-value="10+">10+</button></div><div class="field">מי מבצע/ת את ההתאמה?</div><div class="grid three" data-single="respondent_role"><button class="choice" data-value="therapist">מטפל/ת</button><button class="choice" data-value="parent">הורה</button><button class="choice" data-value="other">אחר</button></div></section>
       <section class="step" data-step="2"><div class="eyebrow">מטרת המפגש</div><h2>מה הייתם רוצים לעודד בעזרת KIKO?</h2><p class="lead">אפשר לבחור יותר ממטרה אחת.</p><div class="grid" data-multi="primary_goal"><button class="choice" data-value="explore">🔍 לעורר סקרנות וחקירה</button><button class="choice" data-value="pleasant">🌱 לספק תחושה נעימה ונוחה</button><button class="choice" data-value="hands">🤲 לעודד שימוש פעיל בידיים</button><button class="choice" data-value="independent">🚀 לעודד חקירה עצמאית</button><button class="choice" data-value="shared">🤝 לעודד משחק משותף עם מבוגר</button><button class="choice" data-value="open">✨ אין מטרה מסוימת — פשוט להכיר את KIKO</button></div></section>
@@ -235,6 +235,7 @@ body.kw-on{overflow:hidden}
 <div class="overlay" id="catalogOverlay"><div class="catalog"><div class="catalog-head"><h2 id="catalogTitle">הקטלוג המלא</h2><span class="catalog-head-note" id="catalogHeadNote">בחרו קטגוריה כדי לצמצם את התצוגה</span><div class="space"></div><button class="close" id="closeCatalog" aria-label="סגירת הקטלוג">✕</button></div><div class="catalog-body"><div class="tabs" id="catalogTabs"></div><div class="catalog-main"><div class="mobile-family-select-wrap"><label class="mobile-family-select-label" for="mobileFamilySelect">קטגוריה</label><select class="mobile-family-select" id="mobileFamilySelect"></select></div><div class="catalog-context" id="catalogContext"></div><div class="catalog-grid" id="catalogGrid"></div></div></div></div></div>
 <div class="part-overlay" id="partOverlay"><div class="part-detail" role="dialog" aria-modal="true" aria-labelledby="partDetailName"><div class="part-detail-top"><span class="part-detail-family" id="partDetailFamily"></span><div class="space"></div><button class="close" id="closePartDetail" aria-label="סגירת פרטי החלק">✕</button></div><div class="part-detail-content"><img id="partDetailImg" src="" alt=""><div><h3 id="partDetailName"></h3><p id="partDetailDesc"></p><div class="part-meta"><div id="partDetailSensory"></div><div id="partDetailIntensity"></div><div id="partDetailActions"></div></div><div class="part-detail-actions"><button class="detail-primary" id="choosePartBtn">בחירת החלק הזה</button><button class="detail-secondary" id="backToCatalog">חזרה לקטלוג</button></div></div></div></div></div>
 <script src="assets/kiko-hub.js?v=20261024"></script>
+<script src="assets/kiko-a11y.js?v=20261130"></script>
 <script>
 let CATALOG={families:[],parts:[],familyLabels:{}};
 const CATALOG_BASE='catalog/';
@@ -558,10 +559,14 @@ const SCENES=[
 function startAdventure(){
   const kid=kidName()||'';
   const W=document.createElement('div');W.id='kidWorld';W.className='kw';
+  W.setAttribute('role','dialog');W.setAttribute('aria-modal','true');W.setAttribute('aria-label','הרפתקה עם KIKO');
   W.innerHTML=`<button class="kw-x" type="button" aria-label="יציאה מההרפתקה">✕</button><div class="kw-deco" aria-hidden="true"></div>
     <div class="kw-main"><p class="kw-title"></p><div class="kw-bubble" aria-live="polite"></div><div class="kw-play"></div></div>
     <div class="kw-towerbox"><div class="kw-tower" id="kwTower"></div></div>`;
   document.body.appendChild(W);document.body.classList.add('kw-on');
+  const bg=[...document.body.children].filter(e=>e!==W&&!e.classList.contains('k-read'));bg.forEach(e=>e.inert=true);
+  const rb=document.querySelector('.k-read');const rbHome=rb&&rb.parentNode;if(rb){rb.classList.add('k-read-float');W.appendChild(rb)}
+  const focusTitle=()=>{const t=W.querySelector('.kw-title');if(t){t.tabIndex=-1;t.focus()}};
   const $w=sel=>W.querySelector(sel);
   let color='',chosen=[],chapter=0;
   const say=t=>{const b=$w('.kw-bubble');b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
@@ -575,12 +580,13 @@ function startAdventure(){
     setScene('home');$w('.kw-title').textContent='השאלות מוכנות! 🎉';
     say('עכשיו קוראים ל'+(kid||'ילד/ה')+'. מכאן '+(kid||'הילד/ה')+' בוחר/ת – ואתם רק עוזרים.');
     $w('.kw-play').innerHTML=`<div class="kw-peek" aria-hidden="true"><img src="assets/characters/kiko-3d-green.webp" alt=""><img src="assets/characters/kiko-3d-red.webp" alt=""><img src="assets/characters/kiko-3d-blue.webp" alt=""></div><button type="button" class="kw-go">${kid||'הילד/ה'} כאן – יוצאים לדרך! 🚀</button>`;
-    $w('.kw-go').onclick=choose;
+    $w('.kw-go').onclick=choose;focusTitle();
   }
   // 1 · choose a KIKO
   function choose(){
     setScene('home');$w('.kw-title').textContent=(kid?kid+', ':'')+'בוא/י נבחר KIKO!';say('איזה KIKO יצא איתנו להרפתקה?');
     $w('.kw-play').innerHTML=`<div class="kw-chars">${['green','red','blue'].map((c,i)=>`<button type="button" class="kw-char" data-c="${c}" style="--i:${i}"><img src="assets/characters/kiko-3d-${c}.webp" alt="KIKO ${({green:'ירוק',red:'אדום',blue:'כחול'})[c]}"></button>`).join('')}</div>`;
+    focusTitle();
     W.querySelectorAll('.kw-char').forEach(b=>b.onclick=()=>{color=b.dataset.c;b.classList.add('picked');W.querySelectorAll('.kw-char').forEach(x=>x!==b&&x.classList.add('away'));setTimeout(meet,700)});
   }
   // 2 · meet KIKO
@@ -588,20 +594,21 @@ function startAdventure(){
     tower();W.classList.add('big');$w('.kw-title').textContent='נעים להכיר!';
     say('היי'+(kid?' '+kid:'')+'! אני KIKO 👋 אני יכול להתחבר לחלקים, וכל חלק מרגיש אחרת. רוצה לעזור לי למצוא חלקים?');
     $w('.kw-play').innerHTML=`<button type="button" class="kw-go">כן! יוצאים להרפתקה 🚀</button>`;
-    $w('.kw-go').onclick=()=>{chapter=0;play()};
+    $w('.kw-go').onclick=()=>{chapter=0;play()};focusTitle();
   }
   // 3 · chapters
   function play(){
     if(chapter>=finalParts.length||chapter>=SCENES.length)return done();
     W.classList.remove('big');const sc=SCENES[chapter];setScene(sc.key);$w('.kw-title').textContent=sc.title;say(sc.say);
     const a=finalParts[chapter],b=altFor(chapter);const opts=b?(Math.random()<.5?[a,b]:[b,a]):[a];
-    $w('.kw-play').innerHTML=`<div class="kw-spots">${opts.map((p,i)=>`<div class="kw-spot" style="--i:${i}"><img class="kw-found" data-id="${p.id}" src="${PC}${p.id}.webp" alt="${p.name}"><span class="kw-name">${p.name}</span><button type="button" class="kw-hide" aria-label="לחפש">${sc.hide}</button></div>`).join('')}</div>`;
-    let found=0;
+    $w('.kw-play').innerHTML=`<div class="kw-spots">${opts.map((p,i)=>`<div class="kw-spot" style="--i:${i}"><img class="kw-found" data-id="${p.id}" src="${PC}${p.id}.webp" alt="${p.name}" role="button" tabindex="-1" aria-label="חיבור ${p.name} ל־KIKO"><span class="kw-name">${p.name}</span><button type="button" class="kw-hide" aria-label="לחפש">${sc.hide}</button></div>`).join('')}</div>`;
+    let found=0;focusTitle();
     W.querySelectorAll('.kw-hide').forEach(h=>h.onclick=()=>{
-      h.classList.add('gone');h.closest('.kw-spot').classList.add('open');found++;
+      h.classList.add('gone');const sp=h.closest('.kw-spot');sp.classList.add('open');found++;const fi=sp.querySelector('.kw-found');fi.tabIndex=0;fi.focus();
       if(found===opts.length)setTimeout(()=>say(opts.length>1?'מצאנו שני חלקים! איזה נחבר אליי?':'מצאנו חלק! לוחצים עליו כדי לחבר אותו אליי.'),400);
       else say('יש! עוד אחד מסתתר...');
     });
+    W.querySelectorAll('.kw-found').forEach(img=>img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}});
     W.querySelectorAll('.kw-found').forEach(img=>img.onclick=()=>{
       if(!img.closest('.kw-spot').classList.contains('open')||W.classList.contains('busy'))return;
       W.classList.add('busy');
@@ -622,10 +629,11 @@ function startAdventure(){
   function done(){
     setScene('party');$w('.kw-title').textContent='KIKO שלם! 🎉';W.classList.add('party','big');
     say('תודה שעזרת לי'+(kid?', '+kid:'')+'! עכשיו אני יכול להרגיש המון דברים. בוא/י ניתן לי שם!');
-    $w('.kw-play').innerHTML=`<div class="kw-confetti" aria-hidden="true">${Array.from({length:24},(_,i)=>`<i style="--i:${i};--x:${(Math.random()*100).toFixed(0)}%;--c:${['#ed5b2d','#f6cf62','#5b8e7d','#3f7cc0','#f3a6c8'][i%5]}"></i>`).join('')}</div><button type="button" class="kw-go">ממשיכים ✨</button>`;
-    $w('.kw-go').onclick=()=>finish(true);
+    $w('.kw-play').innerHTML=`<div class="kw-confetti" aria-hidden="true">${Array.from({length:24},(_,i)=>`<i style="--i:${i};--x:${(Math.random()*100).toFixed(0)}%;--c:${['#c4441c','#f6cf62','#5b8e7d','#3f7cc0','#f3a6c8'][i%5]}"></i>`).join('')}</div><button type="button" class="kw-go">ממשיכים ✨</button>`;
+    $w('.kw-go').onclick=()=>finish(true);focusTitle();
   }
   function finish(ok){
+    bg.forEach(e=>e.inert=false);if(rb&&rbHome){rb.classList.remove('k-read-float');rbHome.appendChild(rb)}
     W.remove();document.body.classList.remove('kw-on');
     const bn=document.getElementById('togetherBanner');if(bn&&ok){const st=bn.querySelectorAll('.st');if(st[0])st[0].className='st done';if(st[1])st[1].className='st on'}
     if(ok&&color){

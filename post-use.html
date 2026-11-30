@@ -10,12 +10,12 @@
       --cream:#f7ead8;
       --cream-2:#fffaf3;
       --paper:#fffdf9;
-      --orange:#ed5b2d;
+      --orange:#c4441c;
       --orange-soft:#fff0e7;
       --red:#b72f3e;
       --red-dark:#8f2533;
       --ink:#342d2a;
-      --muted:#776c66;
+      --muted:#6b625c;
       --line:#ead9ca;
       --green:#5c8d46;
       --green-soft:#eef5e8;
@@ -552,12 +552,12 @@
         --cream:#f7ead8;
         --cream-2:#fffaf3;
         --paper:#fffdf9;
-        --orange:#ed5b2d;
+        --orange:#c4441c;
         --orange-soft:#fff0e7;
         --red:#b72f3e;
         --red-dark:#8f2533;
         --ink:#342d2a;
-        --muted:#776c66;
+        --muted:#6b625c;
         --line:#ead9ca;
         --green:#5c8d46;
         --green-soft:#eef5e8;
@@ -611,13 +611,16 @@
       .summary{grid-template-columns:1fr}
       .nav{flex-wrap:wrap}.validation{order:3;flex-basis:100%}
     }
-  </style>
+  
+.top{flex-wrap:wrap;row-gap:8px}
+</style>
 </head>
 <body>
 <div class="app" id="kikoApp">
   <div class="top">
     <div class="logo user-logo"><img src="assets/post/6cc8782393.png" alt="לוגו KIKO המקורי"></div>
-    <a id="hubBack" href="index.html" style="margin-inline-start:auto;margin-inline-end:10px;color:#ed5b2d;font-weight:800;text-decoration:none;border:1px solid #ed5b2d;border-radius:999px;padding:6px 12px;font-size:14px;background:#fff">→ למסך הכניסה</a>
+    <a id="hubBack" href="index.html" style="margin-inline-start:auto;margin-inline-end:10px;color:#c4441c;font-weight:800;text-decoration:none;border:1px solid #c4441c;border-radius:999px;padding:6px 12px;font-size:14px;background:#fff">→ למסך הכניסה</a>
+    <span data-read-slot style="margin-inline-end:10px"></span>
     <div class="step-count" id="stepCount">פתיחה</div>
   </div>
   <div class="progress"><span id="progressBar"></span></div>
@@ -922,6 +925,7 @@
 </div>
 
 <script src="assets/kiko-hub.js?v=20261024"></script>
+<script src="assets/kiko-a11y.js?v=20261130"></script>
 <script>
 (() => {
   const root = document.getElementById('kikoApp');

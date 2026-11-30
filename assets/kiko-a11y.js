@@ -1,0 +1,116 @@
+/* KIKO – built-in accessibility helpers (no overlay).
+ * 1. A "skip to content" link (WCAG 2.4.1).
+ * 2. Read-aloud with the device's own Hebrew voice. Reads selected text, or the part of the page
+ *    that is on screen now (the active step / dialog / main). Same place on every page (3.2.6).
+ * 3. Announcer for short success messages (4.1.3).
+ */
+(function () {
+  const doc = document;
+  const synth = window.speechSynthesis;
+  let speaking = false, btn = null;
+
+  /* ---------- styles shared by all pages ---------- */
+  const css = `
+  .k-skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:1000;background:#342d2a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none}
+  .k-skip:focus{top:12px}
+  .k-read{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border-radius:999px;border:2px solid #b6401b;background:#fffdf9;color:#8a2f12;font:inherit;font-weight:800;font-size:15px;padding:6px 14px;cursor:pointer}
+  .k-read[aria-pressed="true"]{background:#8a2f12;color:#fff}
+  .k-read .k-ic{font-size:18px;line-height:1}
+  .k-read-float{position:fixed;inset-inline-end:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:300;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .k-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .k-reading{outline:3px dashed #3b6fa8;outline-offset:4px;border-radius:8px}
+  :focus-visible{outline:3px solid #1d4f91!important;outline-offset:3px!important}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  `;
+  const st = doc.createElement('style'); st.textContent = css; doc.head.appendChild(st);
+
+  /* ---------- live region ---------- */
+  const live = doc.createElement('div');
+  live.className = 'k-sr'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
+  function announce(msg) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 60); }
+
+  /* ---------- what to read ---------- */
+  function visible(el) { if (!el) return false; const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; }
+  function region() {
+    const sel = window.getSelection && String(window.getSelection()).trim();
+    if (sel) return { text: sel };
+    const order = ['#kidWorld .kw-main', '[role="dialog"]:not([hidden])', '.overlay.open', '.step.active', '[data-read]', 'main', 'body'];
+    for (const q of order) { const el = [...doc.querySelectorAll(q)].find(visible); if (el) return { el }; }
+    return { el: doc.body };
+  }
+  function textOf(el) {
+    const parts = [];
+    const walk = n => {
+      if (n.nodeType === 3) { const t = n.textContent.replace(/\s+/g, ' ').trim(); if (t) parts.push(t); return; }
+      if (n.nodeType !== 1) return;
+      const s = getComputedStyle(n);
+      if (s.display === 'none' || s.visibility === 'hidden' || n.getAttribute('aria-hidden') === 'true' || n.classList.contains('k-read') || n.tagName === 'SCRIPT' || n.tagName === 'STYLE') return;
+      if (n.tagName === 'IMG') { const a = (n.getAttribute('alt') || '').trim(); if (a) parts.push(a); return; }
+      if (n.tagName === 'INPUT' || n.tagName === 'TEXTAREA') { const l = n.getAttribute('aria-label') || n.placeholder || ''; if (l) parts.push(l); return; }
+      const block = /^(P|H[1-6]|LI|DIV|SECTION|BUTTON|A|LABEL|SMALL|B|SPAN|LEGEND|FIGCAPTION|TD|TH)$/.test(n.tagName);
+      n.childNodes.forEach(walk);
+      if (block && /^(P|H[1-6]|LI|BUTTON|LEGEND|LABEL|TD)$/.test(n.tagName)) parts.push('.');
+    };
+    walk(el);
+    return parts.join(' ').replace(/\s*\.\s*(\.\s*)+/g, '. ').replace(/([.!?])\s*\./g, '$1').trim();
+  }
+  function heVoice() { const v = synth ? synth.getVoices() : []; return v.find(x => /^he|^iw/i.test(x.lang)) || null; }
+
+  function stop() { if (synth) synth.cancel(); speaking = false; setBtn(false); doc.querySelectorAll('.k-reading').forEach(e => e.classList.remove('k-reading')); }
+  function setBtn(on) { if (!btn) return; btn.setAttribute('aria-pressed', String(on)); btn.querySelector('.k-lb').textContent = on ? 'עצירה' : 'הקראה'; btn.querySelector('.k-ic').textContent = on ? '⏹' : '🔊'; }
+  function read() {
+    if (!synth) { announce('ההקראה לא נתמכת בדפדפן הזה'); return; }
+    if (speaking) { stop(); return; }
+    const r = region(); const text = r.text || textOf(r.el);
+    if (!text) return;
+    const chunks = text.match(/[^.!?]+[.!?]?/g) || [text];
+    const voice = heVoice();
+    speaking = true; setBtn(true);
+    if (r.el) r.el.classList.add('k-reading');
+    chunks.forEach((c, i) => {
+      const u = new SpeechSynthesisUtterance(c.trim());
+      u.lang = 'he-IL'; if (voice) u.voice = voice; u.rate = 0.95;
+      if (i === chunks.length - 1) u.onend = u.onerror = stop;
+      synth.speak(u);
+    });
+  }
+
+  function mount() {
+    doc.body.appendChild(live);
+    // skip link
+    const main = doc.querySelector('main') || doc.querySelector('[data-read]');
+    if (main) {
+      if (!main.id) main.id = 'main';
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+      const a = doc.createElement('a'); a.className = 'k-skip'; a.href = '#' + main.id; a.textContent = 'דילוג לתוכן';
+      doc.body.insertBefore(a, doc.body.firstChild);
+    }
+    // read-aloud button: inside [data-read-slot] if the page has one, otherwise floating
+    btn = doc.createElement('button');
+    btn.type = 'button'; btn.className = 'k-read'; btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<span class="k-ic" aria-hidden="true">🔊</span><span class="k-lb">הקראה</span>';
+    btn.title = 'הקראת התוכן שעל המסך (או טקסט מסומן)';
+    btn.addEventListener('click', read);
+    const slots = [...doc.querySelectorAll('[data-read-slot]')];
+    const shown = el => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) if (getComputedStyle(n).display === 'none') return false; return true; };
+    const slot = slots.find(shown) || slots[0];
+    if (slot) slot.appendChild(btn); else { btn.classList.add('k-read-float'); doc.body.appendChild(btn); }
+    window.addEventListener('pagehide', stop);
+    doc.addEventListener('keydown', e => { if (e.key === 'Escape' && speaking) stop(); });
+  }
+  /* ---------- 2.2.2: endless decorative motion stops by itself after 5 seconds ---------- */
+  function calm() {
+    if (!doc.getAnimations) return;
+    doc.getAnimations().forEach(an => {
+      const t = an.effect && an.effect.getComputedTiming && an.effect.getComputedTiming();
+      const el = an.effect && an.effect.target;
+      if (!t || t.iterations !== Infinity || !el || (el.closest && el.closest('.spinner,[data-keep-motion]'))) return;
+      if ((an.currentTime || 0) > 5000) an.pause();
+    });
+  }
+  setInterval(calm, 1500);
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mount); else mount();
+
+  window.KikoA11y = { announce, read, stop, mountReadButton: el => { if (btn && el) { btn.classList.remove('k-read-float'); el.appendChild(btn); } } };
+})();

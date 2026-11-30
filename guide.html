@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/fredoka-he-latin.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:Fredoka;src:url(assets/fonts/fredoka-he-latin.woff) format('woff');font-weight:500 700;font-display:swap}
-:root{--bg:#f7ead8;--paper:#fffdf9;--orange:#ed5b2d;--orange2:#fff0e9;--ink:#342d2a;--muted:#756b65;--line:#ead9ca;--frame:#fbecd3;--green2:#edf6ee;--yellow2:#fff7e6;--blue2:#eaf1f8}
+:root{--bg:#f7ead8;--paper:#fffdf9;--orange:#c4441c;--orange2:#fff0e9;--ink:#342d2a;--muted:#6b625c;--line:#ead9ca;--frame:#fbecd3;--green2:#edf6ee;--yellow2:#fff7e6;--blue2:#eaf1f8}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif}
 body{padding:max(12px,env(safe-area-inset-top)) 14px 50px}
@@ -73,7 +73,7 @@ a{color:var(--orange)}
 .blank.filled{border-bottom:0;min-width:0}
 .foot{height:6.4cqw;margin:0 -5cqw;padding:0 5cqw;display:flex;align-items:center;gap:1.4cqw;border-top:.25cqw dotted #e3b79d;font-size:1.6cqw;color:var(--muted);flex:none}
 .foot img{width:3.6cqw;height:3.6cqw;border-radius:.8cqw}
-.foot b{color:var(--orange);font-size:2cqw;font-family:Fredoka,Arial,sans-serif}
+.foot b{color:#a63a16;font-size:2cqw;font-family:Fredoka,Arial,sans-serif}
 .foot .pg{margin-inline-start:auto}
 .num-badge{position:absolute;top:.8cqw;inset-inline-start:.8cqw;width:4cqw;height:4cqw;border-radius:99px;background:var(--orange);color:#fff;font-weight:900;font-size:2.2cqw;display:grid;place-items:center;z-index:1}
 .check{width:100%;height:5.5cqw;background:#fff;border-radius:.8cqw;margin-top:.8cqw}
@@ -162,6 +162,7 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
   <a class="brand" href="index.html"><img src="assets/Logo.png" alt="">KIKO</a>
   <a class="pill" id="backLink" href="index.html">→ חזרה</a>
   <span class="space"></span>
+  <span data-read-slot></span>
   <button class="pill" type="button" id="printBtn">🖨️ הדפסה</button>
   <a class="pill solid" id="pdfLink" href="assets/guide/kiko-story.pdf" download>⬇️ PDF</a>
 </div>
@@ -184,7 +185,7 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
   <div class="privacy">🔒 התמונות והשם נשארים רק במכשיר שלכם – הם לא נשלחים ולא נשמרים באתר.</div>
 </section>
 
-<main class="book">
+<main class="book"><h1 class="k-sr">חוברת KIKO – סיפור הכנה והסבר להורים</h1>
 
 <!-- ======================= STORY ======================= -->
 <section class="slide cover for-story">
@@ -318,6 +319,21 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
       <div class="frame" style="flex-basis:30cqw"><div class="pic"><img class="fit" src="assets/characters/kiko-3d-blue-happy.webp" alt=""></div><span class="cap">KIKO החבר שלי</span></div>
       <div class="side" style="flex-basis:34cqw"><p class="txt" style="font-size:2.5cqw">אפשר להחזיק אותו חזק,<br>ללחוץ, לגלגל על היד,<br>ולנשום לאט.</p></div>
     </div>
+  </div>
+  <div class="foot"><img src="assets/Logo.png" alt=""><b>KIKO</b><span class="pg"></span></div>
+</section>
+
+<section class="slide for-story">
+  <div class="body">
+    <p class="h">KIKO בא איתי.</p>
+    <p class="sub">כשאני מחכה או נוסע.ת – KIKO איתי.</p>
+    <div class="icons" style="gap:3cqw">
+      <div class="icon"><span class="e">🚗</span><span>באוטו</span></div>
+      <div class="icon"><span class="e">⏳</span><span>בתור</span></div>
+      <div class="icon"><span class="e">🩺</span><span>אצל הרופא</span></div>
+      <div class="icon"><span class="e">🌙</span><span>לפני השינה</span></div>
+    </div>
+    <p class="txt" style="font-size:2.5cqw">אני מחזיק.ה את KIKO, לוחץ.ת, ונושם.ת לאט.</p>
   </div>
   <div class="foot"><img src="assets/Logo.png" alt=""><b>KIKO</b><span class="pg"></span></div>
 </section>
@@ -504,6 +520,22 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
 
 <section class="slide for-parents">
   <div class="body">
+    <p class="h">KIKO חבר לדרך</p>
+    <p class="sub">קודם בבית ברוגע – ואז KIKO מצטרף לרגעי מעבר.</p>
+    <div class="cols3" style="grid-template-columns:repeat(5,1fr)">
+      <div class="card"><span class="e">🚗</span><b>בנסיעה</b><small>KIKO במושב ליד. מגלגלים על היד ולוחצים.</small></div>
+      <div class="card"><span class="e">⏳</span><b>בתור</b><small>KIKO בכיס. סופרים בליטות, עוקבים אחרי קו.</small></div>
+      <div class="card"><span class="e">🩺</span><b>בהמתנה</b><small>חלק מוכר ואהוב – לא חלק חדש.</small></div>
+      <div class="card"><span class="e">🌙</span><b>לפני השינה</b><small>חלק אחד עדין. מלטפים לאט ונושמים.</small></div>
+      <div class="card"><span class="e">🔄</span><b>במעברים</b><small>"KIKO ואני הולכים ל…" – אותו משפט בכל פעם.</small></div>
+    </div>
+    <p class="txt"><b>בדרכים:</b> רק חלקים שכבר מוכרים ואהובים, KIKO מחובר היטב, ומבוגר בסביבה.</p>
+  </div>
+  <div class="foot"><img src="assets/Logo.png" alt=""><b>KIKO</b><span class="pg"></span></div>
+</section>
+
+<section class="slide for-parents">
+  <div class="body">
     <p class="h">רעיונות למשחק עם KIKO</p>
     <p class="sub">כשכבר נעים – מגוונים. הילד/ה בוחר.ת את המשחק.</p>
     <div class="cols3" style="grid-template-columns:repeat(4,1fr)">
@@ -621,5 +653,6 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
   window.addEventListener('hashchange', () => setTab(location.hash === '#parents' ? 'parents' : 'story'));
 })();
 </script>
+<script src="assets/kiko-a11y.js?v=20261130"></script>
 </body>
 </html>
