@@ -187,6 +187,54 @@ html[dir=rtl] .bubble::before{transform:translateY(-50%) rotate(-135deg)}
 .who-pick{text-align:center;padding:30px 24px 32px;max-width:860px;margin:0 auto;font-family:Fredoka,Arial,sans-serif}
 .who-title{font-size:clamp(30px,6vw,40px);font-weight:700;margin:0 0 6px;animation:sp-in .45s ease both}
 .who-lead{font-family:Arial,"Segoe UI",sans-serif;margin:0 0 22px;animation:sp-in .45s ease .08s both}
+/* ---- shelf + KIKO page ---- */
+.tw{--w:70px;display:flex;flex-direction:column;align-items:center}
+.tw img{display:block;position:relative;filter:drop-shadow(0 4px 4px rgba(0,0,0,.10))}
+.tw .tw-h{width:var(--w);z-index:9}
+.tw .tw-p{width:calc(var(--w)*1.1);margin-top:calc(var(--w)*-.24)}
+.tw .tw-b{width:var(--w);margin-top:calc(var(--w)*-.2);z-index:0}
+.shelf-card-wrap h1{margin-bottom:6px}
+.shelf{margin-top:18px}
+.shelf h2{font-size:20px;margin:0 0 10px}
+.shelf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:stretch}
+.shelf-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:220px;border:1.5px solid var(--line);background:linear-gradient(180deg,#fff 0%,#fff8f1 100%);border-radius:24px;padding:16px 10px 14px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .18s cubic-bezier(.2,1.3,.4,1),box-shadow .18s,border-color .18s}
+.shelf-card:hover{transform:translateY(-4px);border-color:#ed9f80;box-shadow:0 14px 26px rgba(120,60,20,.12)}
+.shelf-card b{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:18px}
+.shelf-card.add{border:2px dashed #e2b89c;background:#fffaf5;justify-content:center}
+.shelf-card.add .plus{display:grid;place-items:center;width:64px;height:64px;border-radius:99px;background:var(--orange);color:#fff;font-size:36px;font-weight:900;box-shadow:0 8px 18px rgba(196,68,28,.28)}
+.shelf-card.is-new{border-color:var(--orange);box-shadow:0 0 0 4px rgba(196,68,28,.14)}
+.new-tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--orange);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:3px 10px}
+.shelf-first{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;border:2px dashed #e2b89c;background:#fffaf5;border-radius:24px;padding:18px;cursor:pointer;font:inherit;color:var(--ink)}
+.shelf-first img{width:min(320px,80%)}
+.shelf-first b{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:20px;background:var(--orange);color:#fff;border-radius:999px;padding:12px 22px}
+.share-d{margin-top:10px;font-size:14px}
+.share-d summary{cursor:pointer;color:var(--muted);font-weight:700;min-height:24px;display:inline-block}
+.share-d .share{margin-top:8px}
+.shelf-foot{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.kp-top{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.tw-fig{width:auto}
+.tw-fig img{width:auto;animation:none}
+.tw-fig .kiko-body{animation:kiko-bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.kiko-page h1{font-size:30px;margin:2px 0 10px}
+.kiko-page h1 small{font-size:18px;color:var(--muted);font-weight:700}
+.kiko-page .cta{margin-top:14px}
+.kiko-page .feel{font-family:Fredoka,Arial,sans-serif;font-size:20px;font-weight:600;margin:18px 0 8px}
+.kp-h{margin:20px 0 0;font-size:20px}
+.kp-more{margin:16px 0 8px}
+.kp-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.kp-act{display:flex;align-items:center;gap:12px;min-height:64px;border:1.5px solid var(--line);background:var(--paper);border-radius:20px;padding:12px 16px;cursor:pointer;font:inherit;color:var(--ink);text-decoration:none;text-align:right}
+.kp-act span{font-size:28px}.kp-act b{font-size:16px}
+.kp-act:hover{border-color:#ed9f80;transform:translateY(-2px)}
+@media (max-width:620px){
+  .shelf-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shelf-card{min-height:200px}
+  .kp-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+  .kp-top .bubble::before{display:none}
+  .kp-top .cta{justify-content:center}
+  .kp-actions{grid-template-columns:1fr}
+}
+@media (max-width:520px){.brand .sub,.who .name,.who .chip{display:none}.top{gap:8px}}
+@media (prefers-reduced-motion:reduce){.shelf-card,.tw-fig .kiko-body{animation:none;transition:none}}
 .role-self [data-dash],.role-self [data-go="together"]{display:none!important}
 .who-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .who-tile.self{background:linear-gradient(180deg,#eef7f0 0%,#fff 70%);animation-delay:.28s}
@@ -659,16 +707,7 @@ function showLogin(prefill){
 function showDashboard(){
   setWho();
   if(state.user) cacheSet('children', {user:state.user, children:state.children});
-  if(state.user.role === 'self'){
-    const me = state.children.find(k => k.mine) || state.children[0];
-    if(me && (me.recommendations || (me.kikos && me.kikos.length))) return showChild(me.child_id);
-    view(`<div class="card" style="text-align:center;max-width:560px;margin:0 auto">
-      <h1>שלום ${esc(state.user.name)} 👋</h1>
-      <img src="assets/characters/kiko-3d-green.webp" alt="" style="width:150px;margin:6px auto 14px;display:block">
-      <button class="btn" id="selfGo">בונים את ה־KIKO שלי 🚀</button></div>`);
-    $('#selfGo').onclick = () => startSelf($('#selfGo'));
-    return;
-  }
+  if(state.user.role !== 'ot') return showShelf();
   const isOT = state.user.role === 'ot';
   const kids = state.children.slice().sort((a,b) => String(b.last_activity||b.created_at).localeCompare(String(a.last_activity||a.created_at)));
   view(`
@@ -772,50 +811,12 @@ async function showChild(childId){
   catch(e){ view(`<div class="card"><p class="error">${esc(H.errorText(e))}</p><button class="btn secondary" id="back">חזרה</button></div>`); $('#back').onclick = showDashboard; return; }
   renderChild(ov);
 }
-function showKikoList(c, kikos){
-  const name = esc(c.child_alias), P = id => state.catalog[id];
-  const status = k => {
-    const f = k.last_feedback, cur = k.current;
-    if(f && (!cur || timeOf(f.date) >= timeOf(cur.date))) return `<span class="k-status played">שיחקנו ${relDate(f.date)}</span>`;
-    return `<span class="k-status ready">✨ מחכה למפגש</span>`;
-  };
-  view(`
-  <button class="link back" id="back" data-dash>→ לאזור האישי</button>
-  <div class="card kikos-card">
-    <h1>הקיקויים של ${name}</h1>
-    <p class="lead">בחרו KIKO כדי לראות מה ננסה איתו, לספר איך היה או להוסיף לו חלקים.</p>
-    <div class="kiko-grid">
-      ${kikos.map(k => `
-      <button class="kiko-card" data-kiko="${esc(k.kiko_id)}">
-        <img class="k-fig" src="${headSrc(k.character_color)}" alt="">
-        <b>${esc(kikoLabel(k))}</b>
-        ${status(k)}
-        <span class="k-parts">${((k.current && k.current.final_part_ids) || []).filter(id => P(id)).map(id => `<img src="${esc(P(id).img)}" alt="${esc(P(id).name)}">`).join('')}</span>
-      </button>`).join('')}
-      <button class="kiko-card new" data-go="pre"><span class="plus">＋</span><b>KIKO חדש</b><small>דמות נוספת עם חלקים משלה</small></button>
-      <button class="kiko-card new" data-go="together" style="background:#eef7f0;border-color:#9cc9a8"><span class="plus" style="background:#d7eedd">🧒</span><b>בונים יחד</b><small>${name} בוחר/ת חלקים ודמות</small></button>
-    </div>
-  </div>
-  <div class="card share-soft">
-    <div class="share"><span>מטפל/ת מלווה את ${name}? שלחו לה/לו את הקוד:</span><code>${esc(c.share_code)}</code><button class="mini" id="copyShare">העתקה</button></div>
-  </div>`);
-  bindChildPage(c, kikos, null);
-  app.querySelectorAll('.kiko-card[data-kiko]').forEach(b => b.onclick = () => {
-    const k = kikos.find(x => x.kiko_id === b.dataset.kiko); if(!k) return;
-    state.openKiko[c.child_id] = k.kiko_id;
-    showChildStory(c, k.current, k.last_feedback, {kiko:k, kikos});
-  });
-}
-
 function renderChild(ov){
   const c = ov.child, cur = ov.current, last = ov.last_feedback, isOT = ov.role === 'ot';
   const kikos = kikosOf(ov);
   if(!isOT){
-    if(!kikos.length) return showChildStory(c, null, last, {kikos});
-    const want = state.openKiko[c.child_id];
-    const k = kikos.find(x => x.kiko_id === want) || (kikos.length === 1 ? kikos[0] : null);
-    if(k) return showChildStory(c, k.current, k.last_feedback, {kiko:k, kikos});
-    return showKikoList(c, kikos);
+    const k = kikos.find(x => x.kiko_id === state.openKiko[c.child_id]) || (kikos.length === 1 && !state.openKiko[c.child_id] ? kikos[0] : null);
+    return k ? showKiko(c, k) : showShelf();
   }
   const partCard = id => { const p = state.catalog[id]; return p ? `<div class="part"><img src="${esc(p.img)}" alt="">${esc(p.name)}</div>` : `<div class="part">${esc(id)}</div>`; };
   const hasRec = !!cur;
@@ -894,17 +895,18 @@ function faceSrc(color, face){
   color = HEAD_COLORS.indexOf(color) >= 0 ? color : 'red';
   return 'assets/characters/kiko-3d-' + color + (FACE_OF[color] === face ? '' : '-' + face) + '.webp';
 }
-function playfulKiko(color, childName, kikoName){
-  const fig = document.getElementById('kikoFig'), img = document.getElementById('kikoImg'), say = document.getElementById('kikoSay');
+function playfulKiko(color, childName){
+  const fig = document.getElementById('kikoFig'), img = fig && fig.querySelector('[data-head]'), say = document.getElementById('kikoSay');
   if(!fig || !img) return;
   color = HEAD_COLORS.indexOf(color) >= 0 ? color : 'red';
   const own = FACE_OF[color];
-  ['happy','excited','sad'].forEach(f => { const pre = new Image(); pre.src = faceSrc(color, f); });   // no flicker on first swap
+  const headFace = f => 'assets/parts-cut/head-' + color + (f === own ? '' : '-' + f) + '.webp';
+  ['happy','excited','sad'].forEach(f => { const pre = new Image(); pre.src = headFace(f); });
   const original = say ? say.textContent : '';
-  const lines = [
+  const lines = childName ? [
     'הי! זה מדגדג 😆', 'עוד פעם! עוד פעם! 🤸', `אני מתאמן לקראת ${childName} 💪`, 'וואו, איזה כיף שאתם פה 💛',
-    'ראיתם איך אני קופץ? ✨', `${childName} יאהב/תאהב את זה 😊`, 'שששש... אני מתכונן למפגש 🤫', 'בואו נשחק! 🎈'
-  ];
+    'ראיתם איך אני קופץ? ✨', 'שששש... אני מתכונן למפגש 🤫', 'בואו נשחק! 🎈'
+  ] : ['הי! זה מדגדג 😆', 'עוד פעם! עוד פעם! 🤸', 'וואו, איזה כיף שבאת 💛', 'ראית איך אני קופץ? ✨', 'בוא/י נשחק! 🎈'];
   const moves = ['jump','tilt','spin','wiggle'];
   let lastMove = '', lastLine = -1, timer = 0, busy = false;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -912,15 +914,14 @@ function playfulKiko(color, childName, kikoName){
     if(busy) return; busy = true;
     fig.classList.add('touched');
     let move; do { move = moves[Math.floor(Math.random() * moves.length)]; } while(move === lastMove); lastMove = move;
-    // a different expression for a moment, then back to its own face
     const faces = ['happy','excited'].filter(f => f !== own);
-    img.src = faceSrc(color, faces[Math.floor(Math.random() * faces.length)] || 'happy');
+    img.src = headFace(faces[Math.floor(Math.random() * faces.length)] || 'happy');
     if(say){ let k; do { k = Math.floor(Math.random() * lines.length); } while(k === lastLine); lastLine = k; say.textContent = lines[k]; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); }
     if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
     if(!reduce){ fig.dataset.move = move; sparkle(fig); }
     clearTimeout(timer);
     setTimeout(() => { delete fig.dataset.move; busy = false; }, reduce ? 150 : 820);
-    timer = setTimeout(() => { img.src = faceSrc(color, own); if(say){ say.textContent = original; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); } }, 2600);
+    timer = setTimeout(() => { img.src = headFace(own); if(say){ say.textContent = original; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); } }, 2600);
   });
 }
 function sparkle(el){
@@ -976,106 +977,145 @@ const REASON_TXT = {
 };
 const joinHe = arr => arr.length <= 1 ? (arr[0]||'') : arr.slice(0,-1).join(', ') + ' ו' + arr[arr.length-1];
 
-function showChildStory(c, cur, last, opt){
-  opt = opt || {};
-  const kikos = opt.kikos || [], theKiko = opt.kiko || null;
-  const name = esc(c.child_alias);
+/* ---------- the shelf: every KIKO, one tap to open, one tap to add ---------- */
+const PC = 'assets/parts-cut/';
+const colorOk = c => HEAD_COLORS.indexOf(c) >= 0 ? c : 'red';
+function towerHtml(color, ids, w){
+  color = colorOk(color); ids = (ids || []).slice(0, 3);
+  return `<span class="tw" style="--w:${w || 70}px" aria-hidden="true"><img class="tw-h" src="${PC}head-${color}.webp" alt="" data-head>${ids.map((id, i) => `<img class="tw-p" style="z-index:${8 - i}" src="${PC}${esc(id)}.webp" alt="" onerror="this.remove()">`).join('')}<img class="tw-b" src="${PC}base-${color}.webp" alt=""></span>`;
+}
+/** one shape for a KIKO whether it came from the children list (new backend) or a child overview */
+function shelfK(k){
+  const cur = k.current || null;
+  const played = k.played !== undefined ? k.played : (k.last_feedback && (!cur || timeOf(k.last_feedback.date) >= timeOf(cur.date)) ? k.last_feedback.date : '');
+  return {kiko_id: k.kiko_id, kiko_name: k.kiko_name || '', character_color: k.character_color || '', part_ids: k.part_ids || (cur && cur.final_part_ids) || [], played};
+}
+const statusHtml = k => k.played ? `<span class="k-status played">🎈 שיחקנו ${relDate(k.played)}</span>` : `<span class="k-status ready">✨ מחכה למפגש</span>`;
+function kikosForShelf(child){
+  const ks = child.kikos || [];
+  if(!ks.length && !child.recommendations) return [];
+  if(ks.length && ks.every(k => Array.isArray(k.part_ids))) return ks.map(shelfK);
+  const ov = cacheGet('ov_' + child.child_id);                         // older backend: parts come from the child overview
+  if(ov) return kikosOf(ov).map(shelfK);
+  return null;
+}
+function showShelf(){
+  const self = state.user.role === 'self';
+  const kids = state.children.slice().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  const fresh = state.highlight; state.highlight = '';
+  const missing = [];
+  const section = c => {
+    const ks = kikosForShelf(c);
+    if(ks === null) missing.push(c.child_id);
+    const name = esc(c.child_alias);
+    const cards = (ks || []).map(k => `
+      <button class="shelf-card${k.kiko_id === fresh ? ' is-new' : ''}" data-child="${esc(c.child_id)}" data-kiko="${esc(k.kiko_id)}">
+        ${k.kiko_id === fresh ? '<span class="new-tag">חדש!</span>' : ''}
+        ${towerHtml(k.character_color, k.part_ids, 62)}
+        <b>${esc(kikoLabel(k))}</b>${statusHtml(k)}
+      </button>`).join('');
+    const add = (ks && ks.length)
+      ? `<button class="shelf-card add" data-new="${esc(c.child_id)}"><span class="plus" aria-hidden="true">＋</span><b>KIKO חדש</b></button>`
+      : `<button class="shelf-first" data-new="${esc(c.child_id)}"><img src="assets/characters/kiko-3d-team-640.webp" alt=""><b>${self ? 'בונים את ה־KIKO הראשון שלי' : 'בונים את ה־KIKO הראשון של ' + name} 🚀</b></button>`;
+    return `
+    <section class="shelf" aria-labelledby="sh-${esc(c.child_id)}">
+      <h2 id="sh-${esc(c.child_id)}">${self ? 'הקיקויים שלי' : 'הקיקויים של ' + name}</h2>
+      <div class="shelf-row">${ks === null ? '<div class="spinner"></div>' : cards + add}</div>
+      ${self ? '' : `<details class="share-d"><summary>שיתוף עם מטפל/ת</summary><div class="share"><span>הקוד של ${name}:</span><code>${esc(c.share_code)}</code><button class="mini" data-copy="${esc(c.share_code)}">העתקה</button></div></details>`}
+    </section>`;
+  };
+  view(`
+  <div class="card shelf-card-wrap">
+    <h1>${self ? 'שלום ' + esc(state.user.name) + ' 👋' : 'שלום ' + esc(state.user.name) + ' 👋'}</h1>
+    ${kids.map(section).join('') || ''}
+    ${self ? '' : `<div class="shelf-foot"><button class="link" id="addKid">＋ ילד/ה נוסף/ת</button><button class="link" id="linkKid">יש לי קוד ילד/ה</button></div>`}
+  </div>`);
+  if(self && !kids.length){ $('h1').insertAdjacentHTML('afterend', `<button class="shelf-first" id="selfGo"><img src="assets/characters/kiko-3d-team-640.webp" alt=""><b>בונים את ה־KIKO הראשון שלי 🚀</b></button>`); $('#selfGo').onclick = () => startSelf($('#selfGo')); }
+  app.querySelectorAll('.shelf-card[data-kiko]').forEach(b => b.onclick = () => { state.openKiko[b.dataset.child] = b.dataset.kiko; showChild(b.dataset.child); });
+  app.querySelectorAll('[data-new]').forEach(b => b.onclick = () => { const c = state.children.find(x => x.child_id === b.dataset.new); if(c) goBuild(c, 'pre'); });
+  app.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '✓ הועתק'; }catch(e){} });
+  if($('#addKid')) $('#addKid').onclick = () => showAddChild(false);
+  if($('#linkKid')) $('#linkKid').onclick = showLinkChild;
+  const nb = app.querySelector('.shelf-card.is-new'); if(nb && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) sparkle(nb);
+  if(missing.length){ const seq = viewSeq; Promise.all(missing.map(id => fetchOverview(id).catch(() => null))).then(() => { if(seq === viewSeq) rerender(showShelf); }); }
+}
+
+/** open the build flow for a child: a new KIKO ('pre'), more parts for a KIKO ('more') or feedback ('post') */
+function goBuild(c, go, k){
+  const cur = k && k.current;
+  const role = state.user.role;
+  const ctx = {
+    child_id: c.child_id, child_alias: c.child_alias, age_range: c.age_range,
+    respondent_role: role === 'ot' ? 'therapist' : role === 'self' ? 'self' : 'parent', self: role === 'self',
+    mode: go === 'more' ? 'more_parts' : go === 'pre' ? 'new_kiko' : 'feedback', together: false,
+    current_part_ids: go === 'pre' ? [] : (cur ? cur.final_part_ids : []),
+    order_code: go === 'post' && cur ? cur.order_code : ''
+  };
+  if(k && go !== 'pre') Object.assign(ctx, {kiko_id: k.kiko_id, kiko_name: k.kiko_name || '', character_color: k.character_color || '', owned_part_ids: k.all_part_ids || []});
+  H.setContext(ctx);
+  const q = '?child=' + encodeURIComponent(c.child_id) + (ctx.kiko_id ? '&kiko=' + encodeURIComponent(ctx.kiko_id) : '');
+  location.href = (go === 'post' ? 'post-use.html' : 'express.html') + q;
+}
+
+/* ---------- one KIKO: what it is, what to do now ---------- */
+function showKiko(c, k){
+  const self = state.user.role === 'self';
+  const name = esc(c.child_alias), kiko = esc(kikoLabel(k));
+  const cur = k.current, last = k.last_feedback;
   const P = id => state.catalog[id];
-  const pName = (id, fb) => esc((P(id)||{}).name || fb || '');
-  const kiko = theKiko ? esc(kikoLabel(theKiko)) : (cur ? esc(cur.kiko_name || 'KIKO') : 'KIKO');
-  const curIds = cur ? (cur.final_part_ids||[]).filter(id => P(id)) : [];
-  // Which moment are we in?
-  const fbAfterRec = last && (!cur || timeOf(last.date) >= timeOf(cur.date) || (cur.order_code && last.linked_order_code === cur.order_code));
-  const mode = !cur && !last ? 'hello' : (fbAfterRec ? 'recap' : 'ready');
-
+  const pName = (id, fb) => esc((P(id) || {}).name || fb || '');
+  const curIds = cur ? (cur.final_part_ids || []).filter(id => P(id)) : [];
+  const recap = last && (!cur || timeOf(last.date) >= timeOf(cur.date));
   const reasons = (cur && cur.part_reasons) || {};
-  const tile = (id, step, cls) => { const p = P(id); const why = reasons[id]; return `<div class="part ${cls||''}"><img src="${esc(p.img)}" alt="">${step ? `<span class="step">${step}</span>` : ''}<div><b>${esc(p.name)}</b>${p.sensory ? `<br><small>${esc(p.sensory)}</small>` : ''}${why ? `<details class="why"><summary>למה החלק הזה?</summary><span>${esc(why)}</span></details>` : ''}</div></div>`; };
-  const figure = `<button type="button" class="kiko-fig" id="kikoFig" aria-label="לחצו על ${kiko}"><span class="kiko-body"><img src="${sitSrc(cur && cur.character_color)}" alt="${kiko}" id="kikoImg"></span><span class="tagname">${kiko}</span><span class="tap-hint" aria-hidden="true">👆 לחצו עליי</span></button>`;
-  let body = '';
-
-  if(mode === 'hello'){
-    body = `
-      <img class="team" src="assets/characters/kiko-3d-team.webp" srcset="assets/characters/kiko-3d-team-640.webp 640w, assets/characters/kiko-3d-team.webp 1100w" sizes="(max-width:620px) 90vw, 520px" alt="">
-      <div style="text-align:center">
-        <h1>הפרופיל של ${name} מוכן ✨</h1>
-        <p class="lead" style="max-width:460px;margin-inline:auto">עכשיו כמה שאלות קצרות על מה ש${name} אוהב/ת להרגיש – ונמצא יחד את ה־KIKO והחלקים שהכי יתאימו.</p>
-        <div class="cta" style="justify-content:center"><button class="btn" data-go="pre">בואו נתחיל ✨</button><button class="btn secondary" data-go="together">🧒 בונים יחד עם ${name}</button></div>
-        <button class="link" data-go="post" style="margin-top:6px">כבר שיחקנו – רוצים לספר איך היה</button>
-      </div>`;
-  }else if(mode === 'ready'){
-    const ordered = curIds.slice().sort((a,b) => (P(a).intensity||0) - (P(b).intensity||0));
-    const steps = ['מתחילים כאן','אחר כך','ולבסוף'];
-    const prev = last && last.best_part_id && P(last.best_part_id) ? `<ul class="moments"><li><span class="e">💡</span><span>בפעם הקודמת <b>${pName(last.best_part_id)}</b> עבד הכי טוב – לקחנו את זה בחשבון.</span></li></ul>` : '';
-    body = `
-      <div class="story-top">${figure}<div class="bubble" id="kikoSay" aria-live="polite">היי! אני ${kiko}, ומחכה לשחק עם ${name} 👋</div></div>
-      <span class="eyebrow">✨ עשינו התאמה${cur.date ? ' · ' + relDate(cur.date) : ''}</span>
-      <div class="try">
-        <h1>זה ה־KIKO שננסה</h1>
-        <p class="lead">${curIds.length ? `בחרנו ${curIds.length === 3 ? 'שלושה חלקים' : 'חלקים'} ל${name}. כל אחד מרגיש קצת אחרת:` : `ה־KIKO מוכן!`}</p>
-        ${prev}
-        ${ordered.length ? `<div class="parts">${ordered.map((id,i) => tile(id, steps[i] || '', i===0 ? 'star' : '')).join('')}</div>` : ''}
-        <p class="tip">💡 מתחילים מהחלק העדין ונותנים ל${name} להוביל. אין דרך לא נכונה לשחק – גם הסתכלות ונגיעה קטנה הן התחלה.</p>
-      </div>
-      <div class="cta"><button class="btn" data-go="post">שיחקנו! איך היה? 💬</button></div>`;
+  const tile = (id, step, cls) => { const p = P(id), why = reasons[id]; return `<div class="part ${cls || ''}"><img src="${esc(p.img)}" alt="">${step ? `<span class="step">${step}</span>` : ''}<div><b>${esc(p.name)}</b>${p.sensory ? `<br><small>${esc(p.sensory)}</small>` : ''}${why ? `<details class="why"><summary>למה החלק הזה?</summary><span>${esc(why)}</span></details>` : ''}</div></div>`; };
+  let say, info = '', tiles, primary;
+  if(!recap){
+    const ordered = curIds.slice().sort((a, b) => (P(a).intensity || 0) - (P(b).intensity || 0));
+    const steps = ['מתחילים כאן', 'אחר כך', 'ולבסוף'];
+    say = self ? 'היי! אני מוכן כשתרצה/י 👋' : `היי! אני מחכה לשחק עם ${name} 👋`;
+    tiles = ordered.map((id, i) => tile(id, steps[i] || '', i === 0 ? 'star' : '')).join('');
+    info = `<p class="tip">💡 מתחילים מהחלק העדין${self ? '' : ` ונותנים ל${name} להוביל`}. אין דרך לא נכונה לשחק.</p>`;
+    primary = `<button class="btn" data-go="post">שיחקנו! איך היה? 💬</button>`;
   }else{
     const best = last.best_part_id && P(last.best_part_id) ? last.best_part_id : '';
     const less = last.less_part_id && P(last.less_part_id) && last.less_part_id !== best ? last.less_part_id : '';
-    const reasons = (last.best_part_reasons||[]).map(r => REASON_TXT[r]).filter(Boolean).slice(0,3);
+    const why = (last.best_part_reasons || []).map(r => REASON_TXT[r]).filter(Boolean).slice(0, 3);
     const moments = [];
-    if(best || last.best_part) moments.push(`<li>${best ? `<img src="${esc(P(best).img)}" alt="">` : '<span class="e">✨</span>'}<span><b>${pName(best, last.best_part)}</b> היה הלהיט של המפגש${reasons.length ? ` – ראינו ${esc(joinHe(reasons))}` : ''}.</span></li>`);
-    if(less) moments.push(`<li><img src="${esc(P(less).img)}" alt=""><span><b>${pName(less)}</b> פחות התחבר הפעם. זה בסדר – אפשר לשים אותו בצד לבינתיים, או לחזור אליו לאט ובעדינות.</span></li>`);
-    if(last.use_again === 'not_now') moments.push(`<li><span class="e">🌱</span><span>אמרתם שכרגע לא ממשיכים עם החלקים האלה – אז בואו נחפש יחד כיוון חדש.</span></li>`);
-    // What we'll try now: best first, then the rest of the current KIKO, the less-liked one last and dimmed
-    let tryIds = curIds.slice();
-    if(best && tryIds.indexOf(best) < 0) tryIds.unshift(best);
-    tryIds = tryIds.sort((a,b) => (a===best?-1:b===best?1:0) || (a===less?1:b===less?-1:0) || ((P(a).intensity||0) - (P(b).intensity||0)));
-    const wantNew = last.use_again === 'not_now' || !tryIds.length;
+    if(best || last.best_part) moments.push(`<li>${best ? `<img src="${esc(P(best).img)}" alt="">` : '<span class="e">✨</span>'}<span><b>${pName(best, last.best_part)}</b> היה הלהיט${why.length ? ` – ${esc(joinHe(why))}` : ''}.</span></li>`);
+    if(less) moments.push(`<li><img src="${esc(P(less).img)}" alt=""><span><b>${pName(less)}</b> פחות התחבר הפעם – אפשר לחזור אליו לאט.</span></li>`);
+    let tryIds = curIds.slice(); if(best && tryIds.indexOf(best) < 0) tryIds.unshift(best);
+    tryIds.sort((a, b) => (a === best ? -1 : b === best ? 1 : 0) || (a === less ? 1 : b === less ? -1 : 0) || ((P(a).intensity || 0) - (P(b).intensity || 0)));
     const label = id => id === best ? 'שוב – כי זה עבד' : id === less ? 'אפשר לחכות' : 'לנסות בעדינות';
-    body = `
-      <div class="story-top">${figure}<div class="bubble" id="kikoSay" aria-live="polite">היה כיף עם ${name}! מוכנים לסיבוב נוסף? 😊</div></div>
-      <span class="eyebrow">🕒 במפגש האחרון · ${relDate(last.date)}</span>
-      <h1 class="feel">${ENGAGEMENT_LINE[String(last.engagement_score)] || 'תודה ששיתפתם איך היה!'}</h1>
-      ${moments.length ? `<ul class="moments">${moments.join('')}</ul>` : ''}
-      ${wantNew ? '' : `
-      <div class="try" style="margin-top:22px">
-        <h2>בואו ננסה עכשיו 🚀</h2>
-        <p class="lead" style="margin:0">${best ? `נתחיל שוב מ<b>${pName(best)}</b> כדי להיכנס בנוח, ומשם נמשיך הלאה:` : 'הנה מה שמחכה במפגש הבא:'}</p>
-        <div class="parts">${tryIds.map(id => tile(id, label(id), id===best ? 'star' : id===less ? 'rest' : '')).join('')}</div>
-      </div>`}
-      <div class="cta">${wantNew
-        ? `<button class="btn" data-go="more">חלקים חדשים ל${kiko} עם מה שלמדנו ✨</button><button class="link" data-go="post">שיחקנו שוב – לספר איך היה</button>`
-        : `<button class="btn" data-go="post">שיחקנו שוב – איך היה? 💬</button>`}</div>`;
+    const wantNew = last.use_again === 'not_now' || !tryIds.length;
+    say = 'היה כיף! מוכנים לסיבוב נוסף? 😊';
+    info = `<p class="feel">${ENGAGEMENT_LINE[String(last.engagement_score)] || 'תודה ששיתפתם איך היה!'}</p>${moments.length ? `<ul class="moments">${moments.join('')}</ul>` : ''}`;
+    tiles = wantNew ? '' : tryIds.map(id => tile(id, label(id), id === best ? 'star' : id === less ? 'rest' : '')).join('');
+    primary = wantNew ? `<button class="btn" data-go="more">🧩 חלקים חדשים עם מה שלמדנו</button>` : `<button class="btn" data-go="post">שיחקנו שוב! איך היה? 💬</button>`;
   }
-
-  const many = kikos.length > 1;
-  const allIds = theKiko ? (theKiko.all_part_ids || []).filter(id => P(id)) : [];
-  const newIds = theKiko ? (theKiko.new_part_ids || []) : [];
-  const owned = theKiko && allIds.length > curIds.length ? `
-  <div class="card owned">
-    <h3>כל החלקים של ${kiko}</h3>
-    <div class="owned-row">${allIds.map(id => `<span class="owned-part${newIds.indexOf(id) >= 0 ? ' is-new' : ''}"><img src="${esc(P(id).img)}" alt=""><small>${esc(P(id).name)}</small>${newIds.indexOf(id) >= 0 ? '<i>חדש</i>' : ''}</span>`).join('')}</div>
-  </div>` : '';
-  const more = cur ? `
-  <div class="card more-card">
-    <h2>רוצים עוד?</h2>
-    <div class="more-tiles">
-      <button class="more-tile" data-go="more"><img src="${headSrc(cur.character_color)}" alt=""><b>עוד חלקים ל${kiko}</b><small>אותה דמות – שלושה חלקים חדשים</small></button>
-      <button class="more-tile new" data-go="pre"><span class="plus">＋</span><b>KIKO חדש</b><small>דמות נוספת עם חלקים משלה</small></button>
-    </div>
-    <button class="together-tile" data-go="together">🧒 <span><b>בונים KIKO חדש יחד עם ${name}</b><small>אתם עונים על השאלות, ${name} בוחר/ת חלקים ודמות</small></span></button>
-  </div>` : '';
-  const guide = `
-  <a class="card guide-link" href="guide.html?name=${encodeURIComponent(c.child_alias)}"><span class="gl-ic">📖</span><span><b>סיפור הכנה ל${name}</b><small>לקרוא יחד לפני המפגש – עם השם והתמונה של ${name}. וגם הסבר להורים: איך חושפים בהדרגה</small></span><span class="gl-go">←</span></a>`;
+  const extra = (k.all_part_ids || []).filter(id => P(id) && curIds.indexOf(id) < 0);
   view(`
-  <button class="link back" id="back"${many ? '' : ' data-dash'}>→ ${many ? 'כל הקיקויים של ' + name : 'לאזור האישי'}</button>
-  <div class="card story">${body}</div>
-  ${guide}${owned}${more}
-  <div class="card share-soft">
-    <div class="share"><span>מטפל/ת מלווה את ${name}? שלחו לה/לו את הקוד:</span><code>${esc(c.share_code)}</code><button class="mini" id="copyShare">העתקה</button></div>
+  <button class="link back" id="back">→ ${self ? 'הקיקויים שלי' : 'כל הקיקויים'}</button>
+  <div class="card story kiko-page">
+    <div class="kp-top">
+      <button type="button" class="kiko-fig tw-fig" id="kikoFig" aria-label="לחצו על ${kiko}"><span class="kiko-body">${towerHtml(k.character_color, curIds, 118)}</span><span class="tap-hint" aria-hidden="true">👆 לחצו עליי</span></button>
+      <div class="kp-info">
+        ${recap ? `<span class="eyebrow">🎈 שיחקנו ${relDate(last.date)}</span>` : `<span class="eyebrow">✨ ${cur ? 'נבנה ' + relDate(cur.date) : 'מחכה למפגש'}</span>`}
+        <h1>${kiko}${self ? '' : ` <small>של ${name}</small>`}</h1>
+        <div class="bubble" id="kikoSay" aria-live="polite">${say}</div>
+        <div class="cta">${primary}</div>
+      </div>
+    </div>
+    ${info}
+    ${tiles ? `<h2 class="kp-h">${recap ? 'בואו ננסה עכשיו' : 'החלקים'}</h2><div class="parts">${tiles}</div>` : ''}
+    ${extra.length ? `<p class="muted small kp-more">עוד חלקים של ${kiko}:</p><div class="owned-row">${extra.map(id => `<span class="owned-part"><img src="${esc(P(id).img)}" alt=""><small>${esc(P(id).name)}</small></span>`).join('')}</div>` : ''}
+  </div>
+  <div class="kp-actions">
+    <button class="kp-act" data-go="more"><span aria-hidden="true">🧩</span><b>עוד חלקים ל־${kiko}</b></button>
+    <a class="kp-act" href="guide.html${self ? '' : '?name=' + encodeURIComponent(c.child_alias)}"><span aria-hidden="true">📖</span><b>סיפור הכנה${self ? '' : ' ל' + name}</b></a>
   </div>`);
-  bindChildPage(c, kikos, theKiko);
-  if(many) $('#back').onclick = () => { delete state.openKiko[c.child_id]; showKikoList(c, kikos); };
-  if(cur) playfulKiko(cur.character_color, c.child_alias, cur.kiko_name || 'KIKO');
+  $('#back').onclick = () => { delete state.openKiko[c.child_id]; showDashboard(); const seq = viewSeq; fetchChildren().then(r => { const ch = JSON.stringify(r.children || []) !== JSON.stringify(state.children); state.children = r.children || []; if(ch && seq === viewSeq) rerender(showDashboard); }).catch(() => {}); };
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goBuild(c, b.dataset.go, k));
+  playfulKiko(k.character_color, self ? '' : c.child_alias);
 }
 
 function entryHtml(h){
@@ -1118,7 +1158,8 @@ function entryHtml(h){
 async function start(){
   const auth = H.getAuth();
   if(!auth || !H.isConfigured()){ showWelcome(); if(location.hash === '#register') showRegister(); else if(location.hash === '#login') showLogin(); return; }
-  const qs = new URLSearchParams(location.search), back = qs.get('child');
+  const qs = new URLSearchParams(location.search), back = qs.get('kiko') ? qs.get('child') : null;
+  if(qs.get('new')) state.highlight = qs.get('new');
   if(back && qs.get('kiko')) state.openKiko[back] = qs.get('kiko');
   if(back) prefetch[back] = H.api('childOverview', {child_id:back});   // in parallel with the children list
   const cached = cacheGet('children');

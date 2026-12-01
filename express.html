@@ -103,6 +103,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .part .in{position:absolute;top:6px;inset-inline-start:6px;background:var(--green);color:#fff;border-radius:99px;font-size:12px;font-weight:900;padding:1px 7px}
 .part .warn{position:absolute;top:6px;inset-inline-end:6px;font-size:16px}
 .part.used{border-color:var(--green);background:var(--green2)}
+.hint{margin:-8px auto 16px;display:table;background:#eef7f0;color:#2f5a3a;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .full{margin:18px 0 0;font-size:15px}.full a{color:#8a2f12;font-weight:700;display:inline-block;min-height:24px}
 .go{display:flex;justify-content:center;margin-top:6px}
 @media (max-width:640px){
@@ -136,8 +137,8 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     <div class="peek" aria-hidden="true"><img src="assets/characters/kiko-3d-green.webp" alt=""><img src="assets/characters/kiko-3d-red.webp" alt=""><img src="assets/characters/kiko-3d-blue.webp" alt=""></div>
     <p>קוראים ל<span class="kid">ילד/ה</span> – מכאן <span class="kid">הוא/היא</span> בוחר/ת.</p>
     <button class="btn" type="button" id="handoffGo">יוצאים לדרך! 🚀</button></section>
-  <section class="step" data-s="char"><h1 tabindex="-1">בוחרים KIKO</h1><div class="opts chars" id="char"></div></section>
-  <section class="step" data-s="parts"><h1 tabindex="-1" id="partsTitle">בוחרים חלקים</h1>
+  <section class="step" data-s="char"><h1 tabindex="-1">בוחרים KIKO</h1><p class="hint" hidden></p><div class="opts chars" id="char"></div></section>
+  <section class="step" data-s="parts"><h1 tabindex="-1" id="partsTitle">בוחרים חלקים</h1><p class="hint" hidden></p>
     <div class="pick">
       <div>
         <div class="slots" id="slots" role="group" aria-label="המקומות ב־KIKO"></div>
@@ -202,19 +203,19 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   let step = 0, CAT = null, FAM = [], ranked = [], reco = [], parts = [], sel = 0, famFilter = 'all', savedKiko = '';
 
   if(CTX){
-    const back = 'index.html?child=' + encodeURIComponent(CTX.child_id) + (CTX.kiko_id ? '&kiko=' + encodeURIComponent(CTX.kiko_id) : '');
+    const back = MODE === 'more' ? 'index.html?child=' + encodeURIComponent(CTX.child_id) + '&kiko=' + encodeURIComponent(CTX.kiko_id) : 'index.html';
     $('#fullLink').href = 'pre-use.html' + location.search;
-    $('#home').href = back; $('#homeLbl').textContent = KID ? 'לאזור האישי של ' + KID : 'לאזור האישי';
+    $('#home').href = back; $('#homeLbl').textContent = 'האזור האישי';
   }
   $$('.kid').forEach(e => { if(KID) e.textContent = e.textContent === 'הוא/היא' ? 'הוא/היא' : KID; });
   if(KID){ $('[data-s="feel"] h1').textContent = 'מה נעים ל' + KID + ' לגעת?'; $('[data-s="mouth"] h1').textContent = KID + ' מכניס/ה חפצים לפה?'; }
   const SELF = !!(CTX && CTX.self);
+  if(KID && !SELF && MODE !== 'together') $$('.hint').forEach(h => { h.hidden = false; h.textContent = '🧒 זה החלק הכי כיפי – אפשר לתת ל' + KID + ' לבחור'; });
   if(SELF){
     $('[data-s="feel"] h1').textContent = 'מה נעים לך לגעת?';
     $('[data-s="moment"] h1').textContent = 'מתי KIKO יעזור לך?';
     $('[data-s="mouth"] h1').textContent = 'נוטה להכניס חפצים לפה?';
     $('[data-s="char"] h1').textContent = 'איזה KIKO שלך?';
-    $('#homeLbl').textContent = 'לאזור האישי';
   }
   if(MODE === 'more') $('[data-s="feel"] h1').textContent = 'עוד חלקים ל־' + (CTX.kiko_name || 'KIKO') + ' – מה נעים לגעת?';
   if(MODE === 'together'){ $('[data-s="char"] h1').textContent = (KID ? KID + ', ' : '') + 'איזה KIKO בוחרים?'; $('#partsTitle').textContent = (KID ? KID + ', ' : '') + 'בוחרים חלקים!'; }
@@ -359,8 +360,9 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
       const r = await H.api('saveRecommendation', {child_id: childId, data: payload()});
       savedKiko = (r && r.kiko_id) || (CTX && CTX.kiko_id) || '';
       msg('✓ נשמר באזור האישי' + (alias && !SELF ? ' של ' + alias : ''));
-      const back = 'index.html?child=' + encodeURIComponent(childId) + (savedKiko ? '&kiko=' + encodeURIComponent(savedKiko) : '');
-      $('#kids').innerHTML = `<a class="btn" href="${back}">→ ל־KIKO ${SELF ? 'שלי' : alias ? 'של ' + esc(alias) : 'באזור האישי'}</a>`;
+      try{ sessionStorage.removeItem('kc_children'); sessionStorage.removeItem('kc_ov_' + childId); }catch(e){}
+      const back = 'index.html' + (savedKiko ? '?new=' + encodeURIComponent(savedKiko) : '');
+      $('#kids').innerHTML = `<a class="btn" href="${back}">🏠 ${SELF ? 'לקיקויים שלי' : alias ? 'לקיקויים של ' + esc(alias) : 'לאזור האישי'}</a>`;
     }catch(e){ msg(H.errorText(e)); $('#kids').innerHTML = '<button class="btn ghost" type="button" id="retry">ניסיון נוסף</button>'; $('#retry').onclick = () => saveTo(childId, alias); }
   }
   async function saveGuestOrUser(){

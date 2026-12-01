@@ -275,10 +275,13 @@ function childrenFor_(u) {
     const latest = cr.slice().sort((a, b) => time_(b.updated_at || b.created_at) - time_(a.updated_at || a.created_at))[0];
     out.character_color = latest ? latest.character_color || '' : '';
     out.kiko_name = latest ? latest.kiko_name || '' : '';
-    const seen = {};
-    out.kikos = cr.slice().sort((a, b) => time_(a.created_at) - time_(b.created_at))
-      .filter(x => { const k = kikoIdOf_(x); if (seen[k]) return false; seen[k] = 1; return true; })
-      .map(x => ({ kiko_id: kikoIdOf_(x), character_color: x.character_color || '', kiko_name: x.kiko_name || '' }));
+    // the shelf: every KIKO with its current parts and whether it was played since
+    const newest = (a, b) => time_(b.updated_at || b.created_at) - time_(a.updated_at || a.created_at);
+    out.kikos = kikosOf_(cr.slice().sort(newest), cf.slice().sort((a, b) => time_(b.created_at) - time_(a.created_at)), {}).map(k => {
+      const cur = k.current || {}, fb = k.last_feedback;
+      return { kiko_id: k.kiko_id, character_color: k.character_color, kiko_name: k.kiko_name, part_ids: cur.final_part_ids || [],
+        all_part_ids: k.all_part_ids, made: cur.date || k.updated, played: fb && time_(fb.date) >= time_(cur.date) ? fb.date : '' };
+    });
     return out;
   });
 }
