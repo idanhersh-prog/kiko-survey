@@ -18,10 +18,9 @@
   .k-read .k-ic{font-size:18px;line-height:1}
   .k-read-float{position:fixed;inset-inline-end:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:300;box-shadow:0 6px 18px rgba(0,0,0,.18)}
   .k-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .k-tip{position:absolute;z-index:400;top:100%;inset-inline-end:0;margin-top:8px;width:min(320px,86vw);background:#fffdf9;color:#2f2926;border:2px solid #b6401b;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:14.5px;line-height:1.55;text-align:right}
+  .k-tip{position:fixed;z-index:400;width:min(320px,calc(100vw - 24px));background:#fffdf9;color:#2f2926;border:2px solid #b6401b;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:14.5px;line-height:1.55;text-align:right}
   .k-tip b{display:block;font-size:15.5px;margin-bottom:4px}.k-tip p{margin:0 0 10px}
   .k-tip-x{min-height:44px;border:0;border-radius:999px;background:#c4441c;color:#fff;font:inherit;font-weight:800;padding:8px 18px;cursor:pointer}
-  [data-read-slot]{position:relative}
   .k-reading{outline:3px dashed #3b6fa8;outline-offset:4px;border-radius:8px}
   :focus-visible{outline:3px solid #1d4f91!important;outline-offset:3px!important}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -84,7 +83,12 @@
       : 'יש להוסיף קול עברי בהגדרות ההקראה של המכשיר.';
     tip = doc.createElement('div'); tip.className = 'k-tip'; tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-labelledby', 'kTipT');
     tip.innerHTML = '<b id="kTipT">אין קול בעברית במכשיר הזה</b><p>' + how + '</p><button type="button" class="k-tip-x">הבנתי</button>';
-    (btn && btn.parentNode ? btn.parentNode : doc.body).appendChild(tip);
+    doc.body.appendChild(tip);
+    if (btn) {   // just under the button, kept on screen; the button's own place stays untouched
+      const r = btn.getBoundingClientRect(), w = tip.offsetWidth;
+      tip.style.top = Math.min(r.bottom + 8, innerHeight - tip.offsetHeight - 12) + 'px';
+      tip.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px';
+    } else { tip.style.top = '12px'; tip.style.left = '12px'; }
     const close = () => { if (tip) { tip.remove(); tip = null; if (btn) btn.focus(); } };
     tip.querySelector('button').onclick = close;
     tip.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
