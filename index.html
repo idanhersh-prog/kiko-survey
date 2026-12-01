@@ -349,6 +349,16 @@ html[dir=rtl] .bubble::before{transform:translateY(-50%) rotate(-135deg)}
 .sp-scroll{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;color:#8a5a3e;font-weight:700;text-decoration:none;font-size:15px;font-family:Arial,sans-serif;background:rgba(255,253,249,.8);border-radius:99px;padding:6px 14px}
 .sp-scroll span{display:inline-block;animation:sp-bounce 1.6s ease-in-out infinite}
 @keyframes sp-bounce{0%,100%{transform:none}50%{transform:translateY(4px)}}
+.promo{margin:0 auto 30px;max-width:860px}
+.promo-poster{position:relative;display:block;width:100%;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 16px 40px rgba(75,53,37,.18)}
+.promo-poster img{display:block;width:100%;height:auto}
+.pp-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:#c4441c;color:#fff;font-size:38px;display:grid;place-items:center;padding-inline-start:6px;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .15s}
+.promo-poster:hover .pp-play{transform:scale(1.08)}
+.pp-len{position:absolute;bottom:14px;inset-inline-start:14px;background:rgba(0,0,0,.65);color:#fff;font-weight:800;font-size:14px;border-radius:99px;padding:3px 10px;direction:ltr}
+.promo-player{position:relative}
+.promo-player video{display:block;width:100%;border-radius:24px;background:#000}
+.promo-close{display:flex;align-items:center;gap:6px;margin:10px auto 0;min-height:44px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 18px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.promo figcaption{text-align:center;color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.5}
 .sp-more{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:40px 20px 60px;font-family:Arial,"Segoe UI",sans-serif}
 .sp-h2{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(30px,4vw,42px);text-align:center;margin:0;color:var(--ink)}
 .sp-sub{text-align:center;color:var(--muted);margin:6px 0 22px;font-size:16.5px}
@@ -445,7 +455,7 @@ const ageTxt = a => a ? 'גיל <bdi dir="ltr">' + esc(a) + '</bdi>' : '';
 const fmtDate = iso => { if(!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'}); };
 const fmtDateTime = iso => { if(!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); };
 let viewSeq = 0, keepScroll = false;
-function view(html){ viewSeq++; document.body.classList.remove('splash-on'); if(window.KikoA11y) KikoA11y.mountReadButton(document.querySelector('.top [data-read-slot]')); const y = window.scrollY; app.innerHTML = html; window.scrollTo({top: keepScroll ? y : 0}); }
+function view(html){ viewSeq++; const pv = document.getElementById('promoVid'); if(pv) pv.pause(); document.body.classList.remove('splash-on'); if(window.KikoA11y) KikoA11y.mountReadButton(document.querySelector('.top [data-read-slot]')); const y = window.scrollY; app.innerHTML = html; window.scrollTo({top: keepScroll ? y : 0}); }
 /* small per-tab cache so returning to a page shows it instantly while fresh data loads */
 const cacheGet = k => { try{ return JSON.parse(sessionStorage.getItem('kc_' + k) || 'null'); }catch(e){ return null; } };
 const cacheSet = (k, v) => { try{ sessionStorage.setItem('kc_' + k, JSON.stringify(v)); }catch(e){} };
@@ -509,6 +519,16 @@ const lab = (key, v) => (state.labels && state.labels[key] && state.labels[key][
 const labList = (key, arr) => (arr||[]).map(v => lab(key, v)).join(' · ');
 
 /* ---------- welcome ---------- */
+function bindPromo(){
+  const play = document.getElementById('promoPlay'), box = document.getElementById('promoPlayer'), vid = document.getElementById('promoVid'), close = document.getElementById('promoClose');
+  if(!play || play.dataset.bound) return; play.dataset.bound = '1';
+  play.onclick = () => { play.hidden = true; box.hidden = false; vid.focus(); const p = vid.play(); if(p && p.catch) p.catch(() => {}); };
+  const shut = () => { vid.pause(); try{ vid.currentTime = 0; }catch(e){} box.hidden = true; play.hidden = false; play.focus(); };
+  close.onclick = shut;
+  box.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); shut(); } });
+  vid.addEventListener('ended', () => { box.hidden = true; play.hidden = false; });
+  document.addEventListener('visibilitychange', () => { if(document.hidden) vid.pause(); });
+}
 function showWelcome(){
   if(!window.__kikoWarm){ window.__kikoWarm = true; H.api('ping', {}, {noAuth:true}).catch(() => {}); }   // wake the backend while people read
   setWho();
@@ -528,6 +548,14 @@ function showWelcome(){
     </div><span class="sp-read" data-read-slot></span><a class="sp-scroll" href="#how">איך זה עובד? <span>↓</span></a></div>
     <section class="sp-more" id="how">
       <h2 class="sp-h2">איך זה עובד?</h2>
+      <figure class="promo">
+        <button type="button" class="promo-poster" id="promoPlay"><img src="assets/video/kiko-promo-poster.webp" alt="" loading="lazy" width="1280" height="720"><span class="pp-play" aria-hidden="true">▶</span><span class="pp-len">0:39</span><span class="k-sr">צפייה בסרטון: מה זה KIKO ואיך משחקים</span></button>
+        <div class="promo-player" id="promoPlayer" hidden>
+          <video id="promoVid" controls playsinline preload="none" poster="assets/video/kiko-promo-poster.webp" aria-label="סרטון: מה זה KIKO ואיך משחקים"><source src="assets/video/kiko-promo.mp4" type="video/mp4"></video>
+          <button type="button" class="promo-close" id="promoClose">✕ סגירת הסרטון</button>
+        </div>
+        <figcaption>מה זה KIKO ואיך משחקים · 39 שניות · מוזיקה בלבד, בלי דיבור. כל מה שבסרטון כתוב גם כאן למטה.</figcaption>
+      </figure>
       <ol class="how">
         <li><span class="hi">👋</span><b>נרשמים</b><small>הורה או מרפא/ה בעיסוק</small></li>
         <li><span class="hi">🧩</span><b>מתאימים חלקים</b><small>3 חלקים שמתאימים לילד/ה</small></li>
@@ -559,6 +587,7 @@ function showWelcome(){
   sp.querySelector('#goRegister').onclick = () => showRegister();
   sp.querySelector('#goLogin').onclick = showLogin;
   sp.querySelector('#goRegister2').onclick = () => showRegister();
+  bindPromo();
   sp.querySelector('#goLogin2').onclick = showLogin;
   sp.querySelector('.sp-scroll').onclick = e => { e.preventDefault(); sp.querySelector('#how').scrollIntoView({behavior:'smooth'}); };
 }

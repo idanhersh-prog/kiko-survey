@@ -37,8 +37,9 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .opt b{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:clamp(18px,2.6vw,22px)}
 .opt.chosen{border-color:var(--green);box-shadow:0 0 0 4px rgba(47,107,69,.2)}
 .chars .opt img{max-width:170px}
-.yay{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);background:var(--green);color:#fff;font-family:Fredoka,Arial,sans-serif;font-size:28px;font-weight:700;border-radius:999px;padding:12px 26px;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,1.5,.4,1);z-index:50}
-.yay.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.yay{position:fixed;left:50%;bottom:110px;transform:translate(-50%,12px);max-width:min(560px,calc(100vw - 32px));background:var(--green);color:#fff;font-family:Fredoka,Arial,sans-serif;font-size:21px;font-weight:700;border-radius:20px;padding:12px 22px;text-align:center;line-height:1.35;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1);z-index:50;box-shadow:0 10px 26px rgba(30,70,45,.28)}
+.yay.show{opacity:1;transform:translate(-50%,0)}
+.yay.warn{background:#7a4a00}
 /* result */
 .result{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;text-align:right;max-width:820px;margin:0 auto}
 .tower{display:flex;flex-direction:column;align-items:center;padding:6px 10px}
@@ -113,6 +114,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .legend>span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
 .go{gap:10px;flex-wrap:wrap}
 .hint[hidden]{display:none}
+.pick-msg{min-height:22px;margin:-4px 0 10px;font-weight:800;color:var(--green);font-size:15px}
 .soon-box{margin:0 0 16px}
 .soon-box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:16px;font-weight:800;color:var(--muted);margin-bottom:10px}
 [data-s="parts"] .go{position:sticky;bottom:0;z-index:5;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,234,216,0),var(--bg) 30%)}
@@ -161,7 +163,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   <section class="step" data-s="parts"><h1 tabindex="-1" id="partsTitle">בוחרים חלקים</h1><p class="hint" hidden></p>
     <div class="pick">
       <div>
-        <div class="slots" id="slots" role="group" aria-label="המקומות ב־KIKO"></div>
+        <div class="slots" id="slots" role="group" aria-label="המקומות ב־KIKO"></div><p class="pick-msg" id="pickMsg" aria-hidden="true"></p>
         <div class="tools"><button type="button" class="chip dice" id="dice">🎲 הפתעה</button><button type="button" class="chip" id="reco">✨ ההמלצה שלנו</button></div>
         <div class="fams" id="fams" role="group" aria-label="סינון לפי סוג"></div>
         <p class="legend" id="legend"></p>
@@ -288,13 +290,21 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     window.scrollTo({top:0});
   }
   const next = () => show(step + 1);
-  function yay(t){ const y = $('#yay'); y.textContent = (t && t[0] === '⚠' ? '' : '✓ ') + (t || 'מעולה!'); y.classList.add('show'); setTimeout(() => y.classList.remove('show'), 650); A && A.announce(t || 'מעולה!'); }
+  let yayT = 0;
+  function yay(t){
+    const y = $('#yay'), warn = !!(t && t[0] === '⚠');
+    y.textContent = (warn ? '' : '✓ ') + (t || 'מעולה!'); y.classList.toggle('warn', warn); y.classList.add('show');
+    A && A.announce(t || 'מעולה!');
+    const ms = Math.max(2600, 70 * y.textContent.length);   // long enough to read, longer for longer text
+    clearTimeout(yayT); yayT = setTimeout(hideYay, ms);
+  }
+  function hideYay(){ $('#yay').classList.remove('show'); }
   function bind(id, key){
     $$('#' + id + ' .opt').forEach(b => b.addEventListener('click', () => {
       if(key !== 'color' && pick[key] !== b.dataset.v) reco = [];   // answers changed: match again
       pick[key] = b.dataset.v;
       $$('#' + id + ' .opt').forEach(x => x.classList.toggle('chosen', x === b));
-      yay(); setTimeout(next, 420);
+      yay(); setTimeout(next, 600);
     }));
   }
   bind('feel','feel'); bind('moment','moment'); bind('mouth','mouth'); bind('char','color');
@@ -373,7 +383,8 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     if(k >= 0 && k !== sel){ [parts[k], parts[sel]] = [parts[sel], parts[k]]; }
     else parts[sel] = p;
     const placed = sel;
-    yay(risky(p) ? '⚠️ ' + p.name + ' – רק בהשגחה' : p.name + ' במקום ' + (placed + 1));
+    const said = risky(p) ? '⚠️ ' + p.name + ' – רק בהשגחה' : p.name + ' במקום ' + (placed + 1);
+    yay(said); $('#pickMsg').textContent = (said[0] === '⚠' ? '' : '✓ ') + said;
     sel = (sel + 1) % SLOTS;
     drawPicker(placed);
     const nb = document.querySelector('#grid .part[data-id="' + id + '"]'); if(nb) nb.focus();
