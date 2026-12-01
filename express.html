@@ -102,11 +102,27 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .part b{font-size:14px;line-height:1.25;text-align:center}
 .part .in{position:absolute;top:6px;inset-inline-start:6px;background:var(--green);color:#fff;border-radius:99px;font-size:12px;font-weight:900;padding:1px 7px}
 .part .warn{position:absolute;top:6px;inset-inline-end:6px;font-size:16px}
+.rec{display:inline-block;background:#fff4d6;color:#7a5200;border:1px solid #f0d58a;border-radius:99px;font-size:12px;font-weight:900;padding:1px 8px}
+.part.is-rec{border-color:#e9c45a;background:#fffbef}
+.part.is-rec.used{border-color:var(--green);background:var(--green2)}
+.part.soon{cursor:default;opacity:.72}
+.part.soon img{filter:grayscale(.5);border-radius:12px;object-fit:cover}
+.soon-tag{position:absolute;top:6px;inset-inline-start:6px;background:#5f5650;color:#fff;border-radius:99px;font-size:12px;font-weight:900;padding:1px 8px;z-index:1}
+.slot .star{font-size:14px;margin-inline-start:-4px}
+.legend{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.legend>span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.go{gap:10px;flex-wrap:wrap}
+.hint[hidden]{display:none}
+.soon-box{margin:0 0 16px}
+.soon-box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:16px;font-weight:800;color:var(--muted);margin-bottom:10px}
+[data-s="parts"] .go{position:sticky;bottom:0;z-index:5;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,234,216,0),var(--bg) 30%)}
 .part.used{border-color:var(--green);background:var(--green2)}
 .hint{margin:-8px auto 16px;display:table;background:#eef7f0;color:#2f5a3a;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .full{margin:20px 0 0}.precise{min-height:44px;border:2px dashed #d9a88a;background:transparent;border-radius:999px;padding:8px 18px;font:inherit;font-weight:800;font-size:15px;color:#8a2f12;cursor:pointer}.precise[aria-pressed="true"]{border-style:solid;border-color:var(--green);color:var(--green);background:var(--green2)}
 .go{display:flex;justify-content:center;margin-top:6px}
 @media (max-width:640px){
+  [data-s="parts"] .go{flex-wrap:nowrap}
+  [data-s="parts"] .go .btn{flex:1 1 0;padding:12px 10px;font-size:15px;min-width:0}
   .brand .bt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
   .top{gap:6px}
   .home .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
@@ -130,9 +146,9 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 <ol class="prog" aria-label="התקדמות" id="prog"></ol>
 
 <main id="main" tabindex="-1">
-  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><div class="opts" id="feel"></div><p class="full"><button type="button" class="precise" id="precise" aria-pressed="false">🎯 רוצים לדייק? עוד 4 שאלות קצרות</button></p></section>
+  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><div class="opts" id="feel"></div><p class="full"><button type="button" class="precise" aria-pressed="false">🎯 רוצים לדייק? עוד 4 שאלות קצרות</button></p></section>
   <section class="step" data-s="moment"><h1 tabindex="-1">מתי KIKO יעזור?</h1><div class="opts" id="moment"></div></section>
-  <section class="step" data-s="mouth"><h1 tabindex="-1">מכניס/ה חפצים לפה?</h1><div class="opts two" id="mouth"></div></section>
+  <section class="step" data-s="mouth"><h1 tabindex="-1">מכניס/ה חפצים לפה?</h1><div class="opts two" id="mouth"></div><p class="full"><button type="button" class="precise" aria-pressed="false">🎯 רוצים לדייק? עוד 4 שאלות קצרות</button></p></section>
   <section class="step" data-s="avoid"><h1 tabindex="-1">מה פחות נעים?</h1><div class="opts" id="avoid"></div></section>
   <section class="step" data-s="act"><h1 tabindex="-1">מה הידיים הכי אוהבות?</h1><div class="opts" id="act"></div></section>
   <section class="step" data-s="level"><h1 tabindex="-1">כמה חזק?</h1><div class="opts" id="level"></div></section>
@@ -146,10 +162,12 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     <div class="pick">
       <div>
         <div class="slots" id="slots" role="group" aria-label="המקומות ב־KIKO"></div>
-        <div class="tools"><button type="button" class="chip dice" id="dice">🎲 הפתעה</button><button type="button" class="chip" id="reco">✨ ההמלצה שלנו</button><button type="button" class="chip" id="refine">🎯 לדייק</button></div>
+        <div class="tools"><button type="button" class="chip dice" id="dice">🎲 הפתעה</button><button type="button" class="chip" id="reco">✨ ההמלצה שלנו</button></div>
         <div class="fams" id="fams" role="group" aria-label="סינון לפי סוג"></div>
+        <p class="legend" id="legend"></p>
         <div class="grid" id="grid"></div>
-        <div class="go"><button class="btn" type="button" id="partsDone">✓ זה ה־KIKO שלי</button></div>
+        <details class="soon-box" id="soon" hidden><summary>🔜 בקרוב – עוד <span id="soonN"></span> חלקים בדרך</summary><div class="grid" id="soonGrid"></div></details>
+        <div class="go"><button class="btn" type="button" id="partsDone">✓ זה ה־KIKO שלי</button><button class="btn ghost" type="button" id="refine">🎯 לדייק את ההמלצה</button></div>
       </div>
       <div class="tower" id="pickTower" role="img" aria-label="KIKO"></div>
     </div>
@@ -221,7 +239,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   let PRECISE = false, refining = false;
   const buildFlow = () => ['feel','moment','mouth'].concat(PRECISE ? ['avoid','act','level','newp'] : [], MODE === 'together' ? ['handoff','char'] : MODE === 'more' ? [] : ['char'], ['parts','done']);
   let FLOW = buildFlow();
-  let step = 0, CAT = null, FAM = [], ranked = [], reco = [], parts = [], sel = 0, famFilter = 'all', savedKiko = '';
+  let step = 0, ALL = [], CAT = null, FAM = [], ranked = [], reco = [], parts = [], sel = 0, famFilter = 'all', savedKiko = '';
 
   if(CTX){
     const back = MODE === 'more' ? 'index.html?child=' + encodeURIComponent(CTX.child_id) + '&kiko=' + encodeURIComponent(CTX.kiko_id) : 'index.html';
@@ -270,7 +288,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     window.scrollTo({top:0});
   }
   const next = () => show(step + 1);
-  function yay(t){ const y = $('#yay'); y.textContent = '✓ ' + (t || 'מעולה!'); y.classList.add('show'); setTimeout(() => y.classList.remove('show'), 650); A && A.announce(t || 'מעולה!'); }
+  function yay(t){ const y = $('#yay'); y.textContent = (t && t[0] === '⚠' ? '' : '✓ ') + (t || 'מעולה!'); y.classList.add('show'); setTimeout(() => y.classList.remove('show'), 650); A && A.announce(t || 'מעולה!'); }
   function bind(id, key){
     $$('#' + id + ' .opt').forEach(b => b.addEventListener('click', () => {
       if(key !== 'color' && pick[key] !== b.dataset.v) reco = [];   // answers changed: match again
@@ -281,13 +299,9 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   }
   bind('feel','feel'); bind('moment','moment'); bind('mouth','mouth'); bind('char','color');
   bind('avoid','avoid'); bind('act','act'); bind('level','level'); bind('newp','newp');
-  $('#precise').onclick = () => {
-    PRECISE = !PRECISE; FLOW = buildFlow(); reco = [];
-    $('#precise').setAttribute('aria-pressed', String(PRECISE));
-    $('#precise').textContent = PRECISE ? '✓ התאמה מדויקת – עוד 4 שאלות' : '🎯 רוצים לדייק? עוד 4 שאלות קצרות';
-    show(step, true);
-  };
-  $('#refine').onclick = () => { PRECISE = true; refining = true; FLOW = buildFlow(); reco = []; $('#precise').setAttribute('aria-pressed', 'true'); show(FLOW.indexOf('avoid')); };
+  const syncPrecise = () => $$('.precise').forEach(b => { b.setAttribute('aria-pressed', String(PRECISE)); b.textContent = PRECISE ? '✓ התאמה מדויקת – עוד 4 שאלות' : '🎯 רוצים לדייק? עוד 4 שאלות קצרות'; });
+  $$('.precise').forEach(b => b.onclick = () => { PRECISE = !PRECISE; FLOW = buildFlow(); reco = []; syncPrecise(); show(step, true); A && A.announce(PRECISE ? 'נוספו 4 שאלות' : 'חוזרים לשאלון הקצר'); });
+  $('#refine').onclick = () => { PRECISE = true; refining = true; FLOW = buildFlow(); reco = []; syncPrecise(); show(FLOW.indexOf('avoid')); };
   $('#handoffGo').onclick = next;
   $('#back').onclick = () => show(Math.max(0, step - 1));
 
@@ -295,8 +309,9 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   async function catalog(){
     if(CAT) return CAT;
     const c = await (await fetch('catalog/catalog.json', {cache:'no-cache'})).json();
-    CAT = (c.parts || []).filter(p => (p.status || 'available') === 'available' && !p.hidden);
-    FAM = (c.families || []).filter(f => CAT.some(p => p.family === f.key));
+    ALL = (c.parts || []).filter(p => !p.hidden);
+    CAT = ALL.filter(p => (p.status || 'available') === 'available');
+    FAM = (c.families || []).filter(f => ALL.some(p => p.family === f.key));
     return CAT;
   }
   const risky = p => pick.mouth === 'yes' && RISKY.includes(p.family);
@@ -330,10 +345,23 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     return `<img class="t-head" src="${PC}head-${c}.webp" alt="">` + list.filter(Boolean).map(p => `<img class="t-part${cls || ''}" src="${PC}${p.id}.webp" alt="">`).join('') + `<img class="t-base" src="${PC}base-${c}.webp" alt="">`;
   }
   function drawPicker(animIdx){
-    $('#slots').innerHTML = parts.map((p, i) => `<button type="button" class="slot" data-i="${i}" aria-pressed="${i === sel}" aria-label="מקום ${i + 1}: ${p ? esc(p.name) : 'ריק'}"><span class="n">${i + 1}</span>${p ? `<img src="${PC}${p.id}.webp" alt="">${esc(p.name)}` : 'ריק'}</button>`).join('');
+    $('#slots').innerHTML = parts.map((p, i) => `<button type="button" class="slot" data-i="${i}" aria-pressed="${i === sel}" aria-label="מקום ${i + 1}: ${p ? esc(p.name) + (reco.some(r => r.id === p.id) ? ' – מומלץ' : '') : 'ריק'}"><span class="n">${i + 1}</span>${p && reco.some(r => r.id === p.id) ? '<span class="star" aria-hidden="true">⭐</span>' : ''}${p ? `<img src="${PC}${p.id}.webp" alt="">${esc(p.name)}` : 'ריק'}</button>`).join('');
     $$('#slots .slot').forEach(b => b.onclick = () => { sel = +b.dataset.i; drawPicker(); });
-    const list = CAT.filter(p => famFilter === 'all' || p.family === famFilter);
-    $('#grid').innerHTML = list.map(p => { const k = parts.findIndex(x => x && x.id === p.id); return `<button type="button" class="part${k >= 0 ? ' used' : ''}" data-id="${p.id}" aria-label="${esc(p.name)}${k >= 0 ? ' – במקום ' + (k + 1) : ''}${risky(p) ? ' – לא מומלץ למי שמכניס לפה' : ''}">${k >= 0 ? `<span class="in" aria-hidden="true">${k + 1}</span>` : ''}${risky(p) ? '<span class="warn" aria-hidden="true">⚠️</span>' : ''}<img src="${PC}${p.id}.webp" alt=""><b>${esc(p.name)}</b></button>`; }).join('');
+    const isRec = p => reco.some(r => r.id === p.id);
+    const avail = p => (p.status || 'available') === 'available';
+    const rank = p => isRec(p) ? 0 : avail(p) ? 1 : 2;
+    const inFam = ALL.filter(p => famFilter === 'all' || p.family === famFilter);
+    const list = inFam.filter(avail).sort((a, b) => rank(a) - rank(b)), soon = inFam.filter(p => !avail(p));
+    $('#legend').innerHTML = `<span><span class="rec">⭐ מומלץ</span> = מה שהתאמנו לפי התשובות</span>` + (pick.mouth === 'yes' ? `<span>⚠️ = חוטים ושכבות בד. למי שמכניס חפצים לפה: סיבים יכולים להשתחרר ולהגיע לפה, אז משחקים בהם רק בהשגחה.</span>` : '');
+    const soonHtml = p => `<div class="part soon" role="group" aria-label="${esc(p.name)} – בקרוב"><span class="soon-tag" aria-hidden="true">בקרוב</span><img src="catalog/${esc(p.img)}" alt="" loading="lazy"><b>${esc(p.name)}</b></div>`;
+    $('#soon').hidden = !soon.length;
+    $('#soonN').textContent = soon.length;
+    $('#soonGrid').innerHTML = soon.map(soonHtml).join('');
+    if(!list.length) $('#soon').open = true;
+    $('#grid').innerHTML = list.map(p => {
+      const k = parts.findIndex(x => x && x.id === p.id);
+      return `<button type="button" class="part${k >= 0 ? ' used' : ''}${isRec(p) ? ' is-rec' : ''}" data-id="${p.id}" aria-label="${esc(p.name)}${isRec(p) ? ' – מומלץ' : ''}${k >= 0 ? ' – במקום ' + (k + 1) : ''}${risky(p) ? ' – רק בהשגחה, סיבים יכולים להשתחרר' : ''}">${k >= 0 ? `<span class="in" aria-hidden="true">${k + 1}</span>` : ''}${risky(p) ? '<span class="warn" aria-hidden="true">⚠️</span>' : ''}<img src="${PC}${p.id}.webp" alt=""><b>${esc(p.name)}</b>${isRec(p) ? '<span class="rec" aria-hidden="true">⭐ מומלץ</span>' : ''}</button>`;
+    }).join('');
     $$('#grid .part').forEach(b => b.onclick = () => place(b.dataset.id));
     $('#pickTower').innerHTML = towerHTML(parts);
     $('#pickTower').setAttribute('aria-label', 'KIKO עם ' + parts.filter(Boolean).map(p => p.name).join(', '));
@@ -345,7 +373,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     if(k >= 0 && k !== sel){ [parts[k], parts[sel]] = [parts[sel], parts[k]]; }
     else parts[sel] = p;
     const placed = sel;
-    yay(p.name + ' במקום ' + (placed + 1));
+    yay(risky(p) ? '⚠️ ' + p.name + ' – רק בהשגחה' : p.name + ' במקום ' + (placed + 1));
     sel = (sel + 1) % SLOTS;
     drawPicker(placed);
     const nb = document.querySelector('#grid .part[data-id="' + id + '"]'); if(nb) nb.focus();
