@@ -104,7 +104,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .part .warn{position:absolute;top:6px;inset-inline-end:6px;font-size:16px}
 .part.used{border-color:var(--green);background:var(--green2)}
 .hint{margin:-8px auto 16px;display:table;background:#eef7f0;color:#2f5a3a;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
-.full{margin:18px 0 0;font-size:15px}.full a{color:#8a2f12;font-weight:700;display:inline-block;min-height:24px}
+.full{margin:20px 0 0}.precise{min-height:44px;border:2px dashed #d9a88a;background:transparent;border-radius:999px;padding:8px 18px;font:inherit;font-weight:800;font-size:15px;color:#8a2f12;cursor:pointer}.precise[aria-pressed="true"]{border-style:solid;border-color:var(--green);color:var(--green);background:var(--green2)}
 .go{display:flex;justify-content:center;margin-top:6px}
 @media (max-width:640px){
   .brand .bt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
@@ -130,9 +130,13 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 <ol class="prog" aria-label="התקדמות" id="prog"></ol>
 
 <main id="main" tabindex="-1">
-  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><div class="opts" id="feel"></div><p class="full"><a id="fullLink" href="pre-use.html">רוצים התאמה מפורטת? לשאלון המלא</a></p></section>
+  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><div class="opts" id="feel"></div><p class="full"><button type="button" class="precise" id="precise" aria-pressed="false">🎯 רוצים לדייק? עוד 4 שאלות קצרות</button></p></section>
   <section class="step" data-s="moment"><h1 tabindex="-1">מתי KIKO יעזור?</h1><div class="opts" id="moment"></div></section>
   <section class="step" data-s="mouth"><h1 tabindex="-1">מכניס/ה חפצים לפה?</h1><div class="opts two" id="mouth"></div></section>
+  <section class="step" data-s="avoid"><h1 tabindex="-1">מה פחות נעים?</h1><div class="opts" id="avoid"></div></section>
+  <section class="step" data-s="act"><h1 tabindex="-1">מה הידיים הכי אוהבות?</h1><div class="opts" id="act"></div></section>
+  <section class="step" data-s="level"><h1 tabindex="-1">כמה חזק?</h1><div class="opts" id="level"></div></section>
+  <section class="step" data-s="newp"><h1 tabindex="-1">ומשהו חדש?</h1><div class="opts" id="newp"></div></section>
   <section class="step handoff" data-s="handoff"><h1 tabindex="-1">עכשיו תורו של <span class="kid">הילד/ה</span> 🧒</h1>
     <div class="peek" aria-hidden="true"><img src="assets/characters/kiko-3d-green.webp" alt=""><img src="assets/characters/kiko-3d-red.webp" alt=""><img src="assets/characters/kiko-3d-blue.webp" alt=""></div>
     <p>קוראים ל<span class="kid">ילד/ה</span> – מכאן <span class="kid">הוא/היא</span> בוחר/ת.</p>
@@ -142,7 +146,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     <div class="pick">
       <div>
         <div class="slots" id="slots" role="group" aria-label="המקומות ב־KIKO"></div>
-        <div class="tools"><button type="button" class="chip dice" id="dice">🎲 הפתעה</button><button type="button" class="chip" id="reco">✨ ההמלצה שלנו</button></div>
+        <div class="tools"><button type="button" class="chip dice" id="dice">🎲 הפתעה</button><button type="button" class="chip" id="reco">✨ ההמלצה שלנו</button><button type="button" class="chip" id="refine">🎯 לדייק</button></div>
         <div class="fams" id="fams" role="group" aria-label="סינון לפי סוג"></div>
         <div class="grid" id="grid"></div>
         <div class="go"><button class="btn" type="button" id="partsDone">✓ זה ה־KIKO שלי</button></div>
@@ -166,7 +170,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 <div class="yay" id="yay" aria-hidden="true">✓ מעולה!</div>
 
 <script src="assets/kiko-hub.js?v=20261024"></script>
-<script src="assets/kiko-a11y.js?v=20261201"></script>
+<script src="assets/kiko-a11y.js?v=20261202"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -191,24 +195,40 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   ];
   const CHARS = [['green','ירוק'],['red','אדום'],['blue','כחול']];
   const RISKY = ['layers','ropes'];
+  // the optional precise questions – same one-tap style
+  const AVOIDS = [
+    {id:'raised',  name:'בליטות',      img:'waves_bubbles',      tags:['avoid_raised']},
+    {id:'fibrous', name:'חוטים ובד',   img:'ropes_natural_jute', tags:['avoid_fibrous']},
+    {id:'sharp',   name:'דוקר ומחוספס', img:'spikes_high',        tags:['avoid_pointed','avoid_rough']},
+    {id:'holes',   name:'חורים',       img:'almond_almond',      tags:['avoid_openings','avoid_holes','avoid_recessed']},
+    {id:'mixed',   name:'לא סדיר',     img:'lines_vertical2',    tags:['avoid_irregular']},
+    {id:'none',    name:'הכול בסדר',   emoji:'👌', tags:[]}
+  ];
+  const ACTS = [
+    {id:'press', e:'👇', name:'ללחוץ'}, {id:'stroke', e:'🤚', name:'ללטף'}, {id:'trace', e:'☝️', name:'לעקוב באצבע'},
+    {id:'rotate_hand', e:'🔄', name:'לסובב'}, {id:'grip', e:'✊', name:'לאחוז חזק'}, {id:'explore_openings', e:'🕳️', name:'לחקור חורים'}
+  ];
+  const LEVELS = [{id:'1', e:'🪶', name:'עדין'}, {id:'2', e:'🙂', name:'באמצע'}, {id:'3', e:'💪', name:'חזק'}];
+  const NEWP = [{id:'explores', e:'🏃', name:'ניגש מיד'}, {id:'observes', e:'👀', name:'מסתכל קודם'}, {id:'avoids', e:'🙈', name:'נרתע'}];
   const SLOTS = 3;
 
   // ---------- context: guest / child from the personal area / more parts / together ----------
   let CTX = null; try{ CTX = H.getContext(); }catch(e){}
   const MODE = CTX ? (CTX.mode === 'more_parts' && CTX.kiko_id ? 'more' : CTX.together ? 'together' : 'new') : 'guest';
   const KID = CTX && CTX.child_alias || '';
-  const pick = {feel:null, moment:null, mouth:null, color: MODE === 'more' ? (CTX.character_color || 'red') : null};
+  const pick = {feel:null, moment:null, mouth:null, avoid:null, act:null, level:null, newp:null, color: MODE === 'more' ? (CTX.character_color || 'red') : null};
   const OWNED = new Set(MODE === 'more' ? (CTX.owned_part_ids || []) : []);
-  let FLOW = ['feel','moment','mouth'].concat(MODE === 'together' ? ['handoff','char'] : MODE === 'more' ? [] : ['char'], ['parts','done']);
+  let PRECISE = false, refining = false;
+  const buildFlow = () => ['feel','moment','mouth'].concat(PRECISE ? ['avoid','act','level','newp'] : [], MODE === 'together' ? ['handoff','char'] : MODE === 'more' ? [] : ['char'], ['parts','done']);
+  let FLOW = buildFlow();
   let step = 0, CAT = null, FAM = [], ranked = [], reco = [], parts = [], sel = 0, famFilter = 'all', savedKiko = '';
 
   if(CTX){
     const back = MODE === 'more' ? 'index.html?child=' + encodeURIComponent(CTX.child_id) + '&kiko=' + encodeURIComponent(CTX.kiko_id) : 'index.html';
-    $('#fullLink').href = 'pre-use.html' + location.search;
     $('#home').href = back; $('#homeLbl').textContent = 'האזור האישי';
   }
   $$('.kid').forEach(e => { if(KID) e.textContent = e.textContent === 'הוא/היא' ? 'הוא/היא' : KID; });
-  if(KID){ $('[data-s="feel"] h1').textContent = 'מה נעים ל' + KID + ' לגעת?'; $('[data-s="mouth"] h1').textContent = KID + ' מכניס/ה חפצים לפה?'; }
+  if(KID){ $('[data-s="feel"] h1').textContent = 'מה נעים ל' + KID + ' לגעת?'; $('[data-s="mouth"] h1').textContent = KID + ' מכניס/ה חפצים לפה?'; $('[data-s="act"] h1').textContent = 'מה הידיים של ' + KID + ' הכי אוהבות?'; $('[data-s="newp"] h1').textContent = 'ו' + KID + ' עם משהו חדש?'; }
   const SELF = !!(CTX && CTX.self);
   if(KID && !SELF && MODE !== 'together') $$('.hint').forEach(h => { h.hidden = false; h.textContent = '🧒 זה החלק הכי כיפי – אפשר לתת ל' + KID + ' לבחור'; });
   if(SELF){
@@ -216,6 +236,8 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     $('[data-s="moment"] h1').textContent = 'מתי KIKO יעזור לך?';
     $('[data-s="mouth"] h1').textContent = 'נוטה להכניס חפצים לפה?';
     $('[data-s="char"] h1').textContent = 'איזה KIKO שלך?';
+    $('[data-s="act"] h1').textContent = 'מה הידיים שלך הכי אוהבות?'; $('[data-s="newp"] h1').textContent = 'ואת/ה עם משהו חדש?';
+    $('[data-s="avoid"] h1').textContent = 'מה פחות נעים לך?';
   }
   if(MODE === 'more') $('[data-s="feel"] h1').textContent = 'עוד חלקים ל־' + (CTX.kiko_name || 'KIKO') + ' – מה נעים לגעת?';
   if(MODE === 'together'){ $('[data-s="char"] h1').textContent = (KID ? KID + ', ' : '') + 'איזה KIKO בוחרים?'; $('#partsTitle').textContent = (KID ? KID + ', ' : '') + 'בוחרים חלקים!'; }
@@ -224,10 +246,17 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   $('#feel').innerHTML = FEELS.map(f => `<button type="button" class="opt" data-v="${f.id}">${f.img ? `<img src="${PC}${f.img}.webp" alt="">` : `<span class="e" aria-hidden="true">${f.emoji}</span>`}<b>${f.name}</b></button>`).join('');
   $('#moment').innerHTML = MOMENTS.map(m => `<button type="button" class="opt" data-v="${m.id}"><span class="e" aria-hidden="true">${m.e}</span><b>${m.name}</b></button>`).join('');
   $('#mouth').innerHTML = `<button type="button" class="opt" data-v="yes"><span class="e" aria-hidden="true">👄</span><b>כן / לפעמים</b></button><button type="button" class="opt" data-v="no"><span class="e" aria-hidden="true">👍</span><b>לא</b></button>`;
+  const emojiOpt = o => `<button type="button" class="opt" data-v="${o.id}"><span class="e" aria-hidden="true">${o.e}</span><b>${o.name}</b></button>`;
+  $('#avoid').innerHTML = AVOIDS.map(a => `<button type="button" class="opt" data-v="${a.id}">${a.img ? `<img src="${PC}${a.img}.webp" alt="">` : `<span class="e" aria-hidden="true">${a.emoji}</span>`}<b>${a.name}</b></button>`).join('');
+  $('#act').innerHTML = ACTS.map(emojiOpt).join('');
+  $('#level').innerHTML = LEVELS.map(emojiOpt).join('');
+  $('#newp').innerHTML = NEWP.map(emojiOpt).join('');
   $('#char').innerHTML = CHARS.map(([c,n]) => `<button type="button" class="opt" data-v="${c}"><img src="assets/characters/kiko-3d-${c}.webp" alt=""><b>KIKO ${n}</b></button>`).join('');
 
   // ---------- flow ----------
   function show(i, noFocus){
+    if(FLOW[i] === 'char' && refining && pick.color) return show(i + 1, noFocus);
+    if(FLOW[i] === 'parts') refining = false;
     step = i; const key = FLOW[i];
     $$('.step').forEach(s => s.classList.toggle('on', s.dataset.s === key));
     const visible = FLOW.filter(k => k !== 'handoff' && k !== 'done');
@@ -244,12 +273,21 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   function yay(t){ const y = $('#yay'); y.textContent = '✓ ' + (t || 'מעולה!'); y.classList.add('show'); setTimeout(() => y.classList.remove('show'), 650); A && A.announce(t || 'מעולה!'); }
   function bind(id, key){
     $$('#' + id + ' .opt').forEach(b => b.addEventListener('click', () => {
+      if(key !== 'color' && pick[key] !== b.dataset.v) reco = [];   // answers changed: match again
       pick[key] = b.dataset.v;
       $$('#' + id + ' .opt').forEach(x => x.classList.toggle('chosen', x === b));
       yay(); setTimeout(next, 420);
     }));
   }
   bind('feel','feel'); bind('moment','moment'); bind('mouth','mouth'); bind('char','color');
+  bind('avoid','avoid'); bind('act','act'); bind('level','level'); bind('newp','newp');
+  $('#precise').onclick = () => {
+    PRECISE = !PRECISE; FLOW = buildFlow(); reco = [];
+    $('#precise').setAttribute('aria-pressed', String(PRECISE));
+    $('#precise').textContent = PRECISE ? '✓ התאמה מדויקת – עוד 4 שאלות' : '🎯 רוצים לדייק? עוד 4 שאלות קצרות';
+    show(step, true);
+  };
+  $('#refine').onclick = () => { PRECISE = true; refining = true; FLOW = buildFlow(); reco = []; $('#precise').setAttribute('aria-pressed', 'true'); show(FLOW.indexOf('avoid')); };
   $('#handoffGo').onclick = next;
   $('#back').onclick = () => show(Math.max(0, step - 1));
 
@@ -265,7 +303,12 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   function score(p){
     const f = FEELS.find(x => x.id === pick.feel) || FEELS[5];
     let s = 0; p.match.forEach(t => { if(f.tags.includes(t)) s += 3; });
-    let target = f.level; if(pick.moment === 'bed') target = Math.min(target, 1.3);
+    let target = pick.level ? +pick.level : f.level;
+    if(pick.newp === 'avoids') target = Math.min(target, 1.5);
+    if(pick.moment === 'bed') target = Math.min(target, 1.3);
+    const av = (AVOIDS.find(a => a.id === pick.avoid) || {tags: []}).tags;
+    if((p.avoid || []).some(t => av.includes(t))) s -= 12;
+    if(pick.act && (p.actions || []).includes(pick.act)) s += 2;
     const d = Math.abs(p.intensity - target); s += d < .6 ? 3 : d < 1.1 ? 1 : -2;
     if(pick.moment === 'bed' && p.intensity >= 2.5) s -= 4;
     if(OWNED.has(p.id)) s -= 8;
@@ -344,12 +387,17 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     const d = new Date(), code = 'KIKO-' + [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('') + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
     const f = FEELS.find(x => x.id === pick.feel), m = MOMENTS.find(x => x.id === pick.moment);
     const why = p => (reco.some(r => r.id === p.id) ? 'מתאים ל"' + (f ? f.name : '') + '"' : (MODE === 'together' && KID ? KID + ' בחר/ה בעצמו/ה' : 'בחרתם בעצמכם')) + (m ? ' · ' + m.name : '');
-    const out = {order_code: code, source: 'express', survey_version: 'express-2', moment: pick.moment, safety_mouthing: pick.mouth,
+    const out = {order_code: code, source: 'express', survey_version: PRECISE ? 'express-2-precise' : 'express-2', moment: pick.moment, safety_mouthing: pick.mouth,
       preferred_sensations: [pick.feel], express_feel: f ? f.name : '', character_color: pick.color, child_alias: KID,
       recommended_part_ids: reco.map(p => p.id), recommended_parts: reco.map(p => p.name),
       final_part_ids: parts.map(p => p.id), final_parts: parts.map(p => p.name), user_changes: parts.map(p => p.id).join() !== reco.map(p => p.id).join(),
       part_reasons: Object.fromEntries(parts.map(p => [p.id, why(p)])), built_with_child: MODE === 'together' ? 'yes' : 'no',
       confirmed_at: d.toISOString(), order_status: 'confirmed'};
+    if(PRECISE){
+      out.avoid_sensations = pick.avoid === 'none' || !pick.avoid ? ['none'] : (AVOIDS.find(a => a.id === pick.avoid) || {tags: []}).tags.map(t => t.replace('avoid_', ''));
+      out.preferred_actions = pick.act ? [pick.act] : []; out.intensity = ({'1':'low','2':'medium','3':'high'})[pick.level] || '';
+      out.new_place_response = pick.newp || '';
+    }
     if(MODE === 'more'){ out.kiko_id = CTX.kiko_id; out.kiko_name = CTX.kiko_name || ''; }
     return out;
   }

@@ -18,6 +18,10 @@
   .k-read .k-ic{font-size:18px;line-height:1}
   .k-read-float{position:fixed;inset-inline-end:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:300;box-shadow:0 6px 18px rgba(0,0,0,.18)}
   .k-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .k-tip{position:absolute;z-index:400;top:100%;inset-inline-end:0;margin-top:8px;width:min(320px,86vw);background:#fffdf9;color:#2f2926;border:2px solid #b6401b;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:14.5px;line-height:1.55;text-align:right}
+  .k-tip b{display:block;font-size:15.5px;margin-bottom:4px}.k-tip p{margin:0 0 10px}
+  .k-tip-x{min-height:44px;border:0;border-radius:999px;background:#c4441c;color:#fff;font:inherit;font-weight:800;padding:8px 18px;cursor:pointer}
+  [data-read-slot]{position:relative}
   .k-reading{outline:3px dashed #3b6fa8;outline-offset:4px;border-radius:8px}
   :focus-visible{outline:3px solid #1d4f91!important;outline-offset:3px!important}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -54,22 +58,56 @@
     walk(el);
     return parts.join(' ').replace(/\s*\.\s*(\.\s*)+/g, '. ').replace(/([.!?])\s*\./g, '$1').trim();
   }
-  function heVoice() { const v = synth ? synth.getVoices() : []; return v.find(x => /^he|^iw/i.test(x.lang)) || null; }
+  /* voices load late in Chrome/Edge: keep the list fresh and wait for it before the first read */
+  let voices = [];
+  const loadVoices = () => { try { voices = synth ? synth.getVoices() : []; } catch (e) { voices = []; } };
+  if (synth) { loadVoices(); if ('onvoiceschanged' in synth) synth.addEventListener('voiceschanged', loadVoices); }
+  const waitVoices = () => new Promise(res => {
+    if (voices.length || !synth) return res();
+    let done = false; const end = () => { if (!done) { done = true; loadVoices(); res(); } };
+    synth.addEventListener('voiceschanged', end, { once: true }); setTimeout(end, 1200);
+  });
+  const isHe = v => /^(he|iw)([-_]|$)/i.test(v.lang || '') || /hebrew|עברית|asaf|carmit|hila|avri/i.test(v.name || '');
+  function heVoice() {
+    const he = voices.filter(isHe);
+    // prefer natural / online voices (e.g. Edge's Hila and Avri), then any Hebrew voice
+    return he.find(v => /natural|online|neural/i.test(v.name)) || he[0] || null;
+  }
+  /* no Hebrew voice on this device: say so, and how to add one (instead of reading Hebrew with an English voice) */
+  let tip = null;
+  function noVoiceTip() {
+    if (tip) { tip.querySelector('button').focus(); return; }
+    const ua = navigator.userAgent, win = /Windows/i.test(ua), mac = /Macintosh/i.test(ua) && !/Mobile/i.test(ua), ios = /iPhone|iPad/i.test(ua), and = /Android/i.test(ua), edge = /Edg\//.test(ua);
+    const how = win ? (edge ? 'בהגדרות Windows: זמן ושפה ← דיבור ← הוספת קולות ← עברית.' : 'הכי פשוט: לפתוח את האתר בדפדפן Edge – יש בו קול עברי מובנה. או בהגדרות Windows: זמן ושפה ← דיבור ← הוספת קולות ← עברית, ואז לרענן את הדף.')
+      : mac || ios ? 'בהגדרות: נגישות ← תוכן מוקרא ← קולות ← עברית (כרמית).'
+      : and ? 'בהגדרות: נגישות ← המרת טקסט לדיבור ← מנוע Google ← התקנת נתוני קול ← עברית.'
+      : 'יש להוסיף קול עברי בהגדרות ההקראה של המכשיר.';
+    tip = doc.createElement('div'); tip.className = 'k-tip'; tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-labelledby', 'kTipT');
+    tip.innerHTML = '<b id="kTipT">אין קול בעברית במכשיר הזה</b><p>' + how + '</p><button type="button" class="k-tip-x">הבנתי</button>';
+    (btn && btn.parentNode ? btn.parentNode : doc.body).appendChild(tip);
+    const close = () => { if (tip) { tip.remove(); tip = null; if (btn) btn.focus(); } };
+    tip.querySelector('button').onclick = close;
+    tip.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    tip.querySelector('button').focus();
+  }
 
   function stop() { if (synth) synth.cancel(); speaking = false; setBtn(false); doc.querySelectorAll('.k-reading').forEach(e => e.classList.remove('k-reading')); }
   function setBtn(on) { if (!btn) return; btn.setAttribute('aria-pressed', String(on)); btn.querySelector('.k-lb').textContent = on ? 'עצירה' : 'הקראה'; btn.querySelector('.k-ic').textContent = on ? '⏹' : '🔊'; }
-  function read() {
+  async function read() {
     if (!synth) { announce('ההקראה לא נתמכת בדפדפן הזה'); return; }
     if (speaking) { stop(); return; }
     const r = region(); const text = r.text || textOf(r.el);
     if (!text) return;
-    const chunks = text.match(/[^.!?]+[.!?]?/g) || [text];
+    await waitVoices();
     const voice = heVoice();
+    if (!voice) { noVoiceTip(); return; }
+    const chunks = (text.match(/[^.!?]+[.!?]?/g) || [text]).map(c => c.trim()).filter(Boolean);
+    synth.cancel();
     speaking = true; setBtn(true);
     if (r.el) r.el.classList.add('k-reading');
     chunks.forEach((c, i) => {
-      const u = new SpeechSynthesisUtterance(c.trim());
-      u.lang = 'he-IL'; if (voice) u.voice = voice; u.rate = 0.95;
+      const u = new SpeechSynthesisUtterance(c);
+      u.voice = voice; u.lang = voice.lang || 'he-IL'; u.rate = 0.95;
       if (i === chunks.length - 1) u.onend = u.onerror = stop;
       synth.speak(u);
     });

@@ -211,27 +211,45 @@ html[dir=rtl] .bubble::before{transform:translateY(-50%) rotate(-135deg)}
 .share-d summary{cursor:pointer;color:var(--muted);font-weight:700;min-height:24px;display:inline-block}
 .share-d .share{margin-top:8px}
 .shelf-foot{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
-.kp-top{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.kiko-page{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:34px;align-items:start;padding:28px}
+.kp-stage{position:sticky;top:16px;display:flex;flex-direction:column;align-items:center;padding:26px 10px 18px;border-radius:28px;background:radial-gradient(circle at 50% 62%,#fdebd9 0%,#fbf1e6 45%,transparent 72%)}
 .tw-fig{width:auto}
 .tw-fig img{width:auto;animation:none}
-.tw-fig .kiko-body{animation:kiko-bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
-.kiko-page h1{font-size:30px;margin:2px 0 10px}
+.tw-fig .kiko-body{display:block;animation:kiko-bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.kp-say{position:absolute;top:-6px;inset-inline:8px;z-index:20;text-align:center;font-size:16px;padding:10px 14px}
+.kp-say::before{display:none}
+.kp-tap{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted)}
+.kiko-fig.touched ~ .kp-tap{visibility:hidden}
+.kp-main{min-width:0}
+.kiko-page h1{font-size:32px;margin:6px 0 6px;line-height:1.2}
 .kiko-page h1 small{font-size:18px;color:var(--muted);font-weight:700}
-.kiko-page .cta{margin-top:14px}
-.kiko-page .feel{font-family:Fredoka,Arial,sans-serif;font-size:20px;font-weight:600;margin:18px 0 8px}
-.kp-h{margin:20px 0 0;font-size:20px}
-.kp-more{margin:16px 0 8px}
-.kp-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.kp-act{display:flex;align-items:center;gap:12px;min-height:64px;border:1.5px solid var(--line);background:var(--paper);border-radius:20px;padding:12px 16px;cursor:pointer;font:inherit;color:var(--ink);text-decoration:none;text-align:right}
-.kp-act span{font-size:28px}.kp-act b{font-size:16px}
-.kp-act:hover{border-color:#ed9f80;transform:translateY(-2px)}
+.kp-lead{font-size:17px;line-height:1.6;color:var(--ink);margin:0 0 6px;max-width:52ch}
+.kp-note{background:#fff7e6;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.55;margin:10px 0 0}
+.kp-h{font-size:15px;color:var(--muted);font-weight:800;margin:22px 0 8px;letter-spacing:.2px}
+.kp-parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.kp-part{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 14px 8px 10px}
+.kp-part.star{border-color:#f0b48f;background:#fffaf5}
+.kp-part.rest{opacity:.65}
+.kp-n{display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--orange2);color:#b6401b;font-weight:900;font-size:14px}
+.kp-part.star .kp-n{background:var(--orange);color:#fff}
+.kp-part img{width:64px;height:64px;object-fit:contain}
+.kp-part b{display:block;font-size:16.5px}
+.kp-step{display:block;font-size:12px;font-weight:800;color:#b6401b}
+.kp-sense{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
+.kp-part .why{margin-top:2px;font-size:13px}.kp-part .why summary{cursor:pointer;color:#a63a16;font-weight:800;min-height:24px;display:inline-block}
+.kp-more{margin:16px 0 6px;font-size:14px;color:var(--muted);font-weight:700}
+.kp-extra{display:flex;gap:6px;flex-wrap:wrap}.kp-extra img{width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
+.kp-cta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.kp-cta .btn{font-size:16.5px;padding:14px 22px}
+.kp-story{font-weight:800}
 @media (max-width:620px){
   .shelf-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shelf-card{min-height:200px}
-  .kp-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
-  .kp-top .bubble::before{display:none}
-  .kp-top .cta{justify-content:center}
-  .kp-actions{grid-template-columns:1fr}
+  .kiko-page{grid-template-columns:1fr;gap:6px;padding:18px 16px}
+  .kp-stage{position:relative;top:0;padding:30px 10px 4px}
+  .kiko-page h1{font-size:27px}
+  .kp-stage .tw{--w:82px!important}
+  .kp-cta .btn{flex:1 1 100%}
 }
 @media (max-width:520px){.brand .sub,.who .name,.who .chip{display:none}.top{gap:8px}}
 @media (prefers-reduced-motion:reduce){.shelf-card,.tw-fig .kiko-body{animation:none;transition:none}}
@@ -411,7 +429,7 @@ body.splash-on #splash{display:block;position:relative;overflow-x:hidden;min-hei
 <div id="splash"></div>
 
 <script src="assets/kiko-hub.js?v=20261024"></script>
-<script src="assets/kiko-a11y.js?v=20261201"></script>
+<script src="assets/kiko-a11y.js?v=20261202"></script>
 <script>
 (function(){
 const H = window.KikoHub;
@@ -916,12 +934,12 @@ function playfulKiko(color, childName){
     let move; do { move = moves[Math.floor(Math.random() * moves.length)]; } while(move === lastMove); lastMove = move;
     const faces = ['happy','excited'].filter(f => f !== own);
     img.src = headFace(faces[Math.floor(Math.random() * faces.length)] || 'happy');
-    if(say){ let k; do { k = Math.floor(Math.random() * lines.length); } while(k === lastLine); lastLine = k; say.textContent = lines[k]; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); }
+    if(say){ let k; do { k = Math.floor(Math.random() * lines.length); } while(k === lastLine); lastLine = k; say.hidden = false; say.textContent = lines[k]; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); }
     if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
     if(!reduce){ fig.dataset.move = move; sparkle(fig); }
     clearTimeout(timer);
     setTimeout(() => { delete fig.dataset.move; busy = false; }, reduce ? 150 : 820);
-    timer = setTimeout(() => { img.src = headFace(own); if(say){ say.textContent = original; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); } }, 2600);
+    timer = setTimeout(() => { img.src = headFace(own); if(say){ say.textContent = original; if(!original) say.hidden = true; else { say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); } } }, 2600);
   });
 }
 function sparkle(el){
@@ -1067,52 +1085,55 @@ function showKiko(c, k){
   const curIds = cur ? (cur.final_part_ids || []).filter(id => P(id)) : [];
   const recap = last && (!cur || timeOf(last.date) >= timeOf(cur.date));
   const reasons = (cur && cur.part_reasons) || {};
-  const tile = (id, step, cls) => { const p = P(id), why = reasons[id]; return `<div class="part ${cls || ''}"><img src="${esc(p.img)}" alt="">${step ? `<span class="step">${step}</span>` : ''}<div><b>${esc(p.name)}</b>${p.sensory ? `<br><small>${esc(p.sensory)}</small>` : ''}${why ? `<details class="why"><summary>למה החלק הזה?</summary><span>${esc(why)}</span></details>` : ''}</div></div>`; };
-  let say, info = '', tiles, primary;
+  const row = (id, n, label, cls) => { const p = P(id), why = reasons[id]; return `
+      <li class="kp-part ${cls || ''}">
+        <span class="kp-n" aria-hidden="true">${n}</span>
+        <img src="${PC}${esc(id)}.webp" alt="" onerror="this.src='${esc(p.img)}'">
+        <div><small class="kp-step">${label}</small><b>${esc(p.name)}</b>${p.sensory ? `<span class="kp-sense">${esc(p.sensory)}</span>` : ''}${why ? `<details class="why"><summary>למה?</summary><span>${esc(why)}</span></details>` : ''}</div>
+      </li>`; };
+  let lead, info = '', list = [], primary, partsTitle = 'החלקים';
   if(!recap){
     const ordered = curIds.slice().sort((a, b) => (P(a).intensity || 0) - (P(b).intensity || 0));
     const steps = ['מתחילים כאן', 'אחר כך', 'ולבסוף'];
-    say = self ? 'היי! אני מוכן כשתרצה/י 👋' : `היי! אני מחכה לשחק עם ${name} 👋`;
-    tiles = ordered.map((id, i) => tile(id, steps[i] || '', i === 0 ? 'star' : '')).join('');
-    info = `<p class="tip">💡 מתחילים מהחלק העדין${self ? '' : ` ונותנים ל${name} להוביל`}. אין דרך לא נכונה לשחק.</p>`;
+    list = ordered.map((id, i) => row(id, i + 1, steps[i] || '', i === 0 ? 'star' : ''));
+    lead = self ? 'מוכן כשתרצה/י. מתחילים מהחלק העדין – אין דרך לא נכונה.' : `מחכה לשחק עם ${name}. מתחילים מהחלק העדין ונותנים ל${name} להוביל.`;
     primary = `<button class="btn" data-go="post">שיחקנו! איך היה? 💬</button>`;
   }else{
     const best = last.best_part_id && P(last.best_part_id) ? last.best_part_id : '';
     const less = last.less_part_id && P(last.less_part_id) && last.less_part_id !== best ? last.less_part_id : '';
     const why = (last.best_part_reasons || []).map(r => REASON_TXT[r]).filter(Boolean).slice(0, 3);
-    const moments = [];
-    if(best || last.best_part) moments.push(`<li>${best ? `<img src="${esc(P(best).img)}" alt="">` : '<span class="e">✨</span>'}<span><b>${pName(best, last.best_part)}</b> היה הלהיט${why.length ? ` – ${esc(joinHe(why))}` : ''}.</span></li>`);
-    if(less) moments.push(`<li><img src="${esc(P(less).img)}" alt=""><span><b>${pName(less)}</b> פחות התחבר הפעם – אפשר לחזור אליו לאט.</span></li>`);
+    lead = ENGAGEMENT_LINE[String(last.engagement_score)] || 'תודה ששיתפתם איך היה!';
+    if(best || last.best_part) info = `<p class="kp-note">⭐ <b>${pName(best, last.best_part)}</b> היה הלהיט${why.length ? ' – ' + esc(joinHe(why)) : ''}.${less ? ` <b>${pName(less)}</b> פחות התחבר – אפשר לחזור אליו לאט.` : ''}</p>`;
     let tryIds = curIds.slice(); if(best && tryIds.indexOf(best) < 0) tryIds.unshift(best);
     tryIds.sort((a, b) => (a === best ? -1 : b === best ? 1 : 0) || (a === less ? 1 : b === less ? -1 : 0) || ((P(a).intensity || 0) - (P(b).intensity || 0)));
     const label = id => id === best ? 'שוב – כי זה עבד' : id === less ? 'אפשר לחכות' : 'לנסות בעדינות';
     const wantNew = last.use_again === 'not_now' || !tryIds.length;
-    say = 'היה כיף! מוכנים לסיבוב נוסף? 😊';
-    info = `<p class="feel">${ENGAGEMENT_LINE[String(last.engagement_score)] || 'תודה ששיתפתם איך היה!'}</p>${moments.length ? `<ul class="moments">${moments.join('')}</ul>` : ''}`;
-    tiles = wantNew ? '' : tryIds.map(id => tile(id, label(id), id === best ? 'star' : id === less ? 'rest' : '')).join('');
+    if(!wantNew){ list = tryIds.map((id, i) => row(id, i + 1, label(id), id === best ? 'star' : id === less ? 'rest' : '')); partsTitle = 'בפעם הבאה'; }
     primary = wantNew ? `<button class="btn" data-go="more">🧩 חלקים חדשים עם מה שלמדנו</button>` : `<button class="btn" data-go="post">שיחקנו שוב! איך היה? 💬</button>`;
   }
   const extra = (k.all_part_ids || []).filter(id => P(id) && curIds.indexOf(id) < 0);
   view(`
   <button class="link back" id="back">→ ${self ? 'הקיקויים שלי' : 'כל הקיקויים'}</button>
-  <div class="card story kiko-page">
-    <div class="kp-top">
-      <button type="button" class="kiko-fig tw-fig" id="kikoFig" aria-label="לחצו על ${kiko}"><span class="kiko-body">${towerHtml(k.character_color, curIds, 118)}</span><span class="tap-hint" aria-hidden="true">👆 לחצו עליי</span></button>
-      <div class="kp-info">
-        ${recap ? `<span class="eyebrow">🎈 שיחקנו ${relDate(last.date)}</span>` : `<span class="eyebrow">✨ ${cur ? 'נבנה ' + relDate(cur.date) : 'מחכה למפגש'}</span>`}
-        <h1>${kiko}${self ? '' : ` <small>של ${name}</small>`}</h1>
-        <div class="bubble" id="kikoSay" aria-live="polite">${say}</div>
-        <div class="cta">${primary}</div>
+  <article class="card kiko-page">
+    <div class="kp-stage">
+      <div class="bubble kp-say" id="kikoSay" aria-live="polite" hidden></div>
+      <button type="button" class="kiko-fig tw-fig" id="kikoFig" aria-label="לחצו על ${kiko}"><span class="kiko-body">${towerHtml(k.character_color, curIds, 104)}</span></button>
+      <span class="kp-tap" aria-hidden="true">👆 אפשר ללחוץ עליי</span>
+    </div>
+    <div class="kp-main">
+      <span class="eyebrow">${recap ? '🎈 שיחקנו ' + relDate(last.date) : '✨ ' + (cur ? 'נבנה ' + relDate(cur.date) : 'מחכה למפגש')}</span>
+      <h1>${kiko}${self ? '' : ` <small>של ${name}</small>`}</h1>
+      <p class="kp-lead">${lead}</p>
+      ${info}
+      ${list.length ? `<h2 class="kp-h">${partsTitle}</h2><ol class="kp-parts">${list.join('')}</ol>` : ''}
+      ${extra.length ? `<p class="kp-more">עוד חלקים של ${kiko}:</p><div class="kp-extra">${extra.map(id => `<img src="${PC}${esc(id)}.webp" alt="${esc(P(id).name)}" title="${esc(P(id).name)}" onerror="this.src='${esc(P(id).img)}'">`).join('')}</div>` : ''}
+      <div class="kp-cta">${primary}
+        <button class="btn secondary" data-go="more">🧩 עוד חלקים</button>
+        <a class="link kp-story" href="guide.html${self ? '' : '?name=' + encodeURIComponent(c.child_alias)}">📖 סיפור הכנה${self ? '' : ' ל' + name}</a>
       </div>
     </div>
-    ${info}
-    ${tiles ? `<h2 class="kp-h">${recap ? 'בואו ננסה עכשיו' : 'החלקים'}</h2><div class="parts">${tiles}</div>` : ''}
-    ${extra.length ? `<p class="muted small kp-more">עוד חלקים של ${kiko}:</p><div class="owned-row">${extra.map(id => `<span class="owned-part"><img src="${esc(P(id).img)}" alt=""><small>${esc(P(id).name)}</small></span>`).join('')}</div>` : ''}
-  </div>
-  <div class="kp-actions">
-    <button class="kp-act" data-go="more"><span aria-hidden="true">🧩</span><b>עוד חלקים ל־${kiko}</b></button>
-    <a class="kp-act" href="guide.html${self ? '' : '?name=' + encodeURIComponent(c.child_alias)}"><span aria-hidden="true">📖</span><b>סיפור הכנה${self ? '' : ' ל' + name}</b></a>
-  </div>`);
+  </article>`);
+  if(primary.indexOf('data-go="more"') >= 0) app.querySelector('.kp-cta .btn.secondary').remove();
   $('#back').onclick = () => { delete state.openKiko[c.child_id]; showDashboard(); const seq = viewSeq; fetchChildren().then(r => { const ch = JSON.stringify(r.children || []) !== JSON.stringify(state.children); state.children = r.children || []; if(ch && seq === viewSeq) rerender(showDashboard); }).catch(() => {}); };
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goBuild(c, b.dataset.go, k));
   playfulKiko(k.character_color, self ? '' : c.child_alias);
