@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="assets/kiko-i18n.js?v=20261209"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>מכירים את KIKO – סיפור הכנה</title>
 <meta name="description" content="סיפור הכנה לילד/ה לקראת המפגש עם KIKO, ודף הסבר להורים: איך חושפים בהדרגה. להדפסה, עם אפשרות להוסיף שם ותמונה.">
@@ -23,7 +24,7 @@ a{color:var(--orange)}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--orange);background:var(--paper);color:var(--orange);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
 .pill.solid{background:var(--orange);color:#fff}
 .tabs{max-width:1000px;margin:0 auto 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tab{border:2px solid var(--line);background:var(--paper);border-radius:20px;padding:12px 14px;cursor:pointer;text-align:right;font-family:inherit;display:flex;gap:12px;align-items:center}
+.tab{border:2px solid var(--line);background:var(--paper);border-radius:20px;padding:12px 14px;cursor:pointer;text-align:start;font-family:inherit;display:flex;gap:12px;align-items:center}
 .tab .ic{font-size:30px}
 .tab b{display:block;font-family:Fredoka,Arial,sans-serif;font-size:20px;font-weight:600}
 .tab small{color:var(--muted);font-size:13px}
@@ -59,7 +60,7 @@ a{color:var(--orange)}
 .frame .cap{font-family:Fredoka,Arial,sans-serif;font-size:2.4cqw;margin-top:.7cqw}
 .frame.big{flex-basis:44cqw}
 .frame.wide{flex-basis:56cqw}
-.split{display:flex;gap:4cqw;align-items:center;justify-content:center;width:100%;margin-top:2.4cqw;text-align:right}
+.split{display:flex;gap:4cqw;align-items:center;justify-content:center;width:100%;margin-top:2.4cqw;text-align:start}
 .split .frame{flex:0 0 40cqw}
 .split .side{flex:0 1 40cqw}
 .icons{display:flex;gap:4cqw;justify-content:center;margin-top:2.4cqw}
@@ -81,7 +82,7 @@ a{color:var(--orange)}
 
 /* cover */
 .cover{background:radial-gradient(ellipse 80% 75% at 70% 20%,#fff6ea 0%,#fbe9d3 70%)}
-.cover .body{flex-direction:row;justify-content:space-between!important;align-items:center;justify-content:space-between;text-align:right;gap:3cqw}
+.cover .body{flex-direction:row;justify-content:space-between!important;align-items:center;justify-content:space-between;text-align:start;gap:3cqw}
 .cover .slot{width:30cqw;height:30cqw;flex:none;transform:rotate(-3deg);background:#fffdf9}
 .cover .h{font-size:7cqw}
 .cover .team{width:46cqw;display:block;margin-top:2cqw}
@@ -95,7 +96,7 @@ a{color:var(--orange)}
 .week td{height:4.2cqw;border:.15cqw solid #a39182}
 
 /* parents */
-.ptext{text-align:right;width:100%;max-width:82cqw;margin-top:1.6cqw}
+.ptext{text-align:start;width:100%;max-width:82cqw;margin-top:1.6cqw}
 .ptext p{font-size:2.15cqw;line-height:1.55;margin:0 0 1cqw}
 .ptext .dots{border-top:.3cqw dotted #e3b79d;margin:1.6cqw 0}
 .mini{display:flex;gap:3cqw;justify-content:center;margin:1cqw 0}
@@ -113,12 +114,12 @@ a{color:var(--orange)}
 .stages .frame{padding:1cqw}
 .stages .frame .cap{font-size:2.3cqw;font-weight:600}
 .stages .frame small{font-size:1.6cqw;line-height:1.35;color:#4b423d;margin-top:.3cqw}
-.ptable{width:100%;border-collapse:separate;border-spacing:0 .8cqw;margin-top:1cqw;font-size:1.7cqw;text-align:right}
+.ptable{width:100%;border-collapse:separate;border-spacing:0 .8cqw;margin-top:1cqw;font-size:1.7cqw;text-align:start}
 .ptable th{font-size:1.7cqw;color:var(--muted);font-weight:800;padding:0 1cqw}
 .ptable td{background:var(--frame);padding:1cqw 1.2cqw;line-height:1.4;vertical-align:top}
 .ptable td:first-child{border-radius:0 1cqw 1cqw 0;font-family:Fredoka,Arial,sans-serif;font-size:2.2cqw;white-space:nowrap}
 .ptable td:last-child{border-radius:1cqw 0 0 1cqw}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;width:100%;margin-top:2cqw;text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;width:100%;margin-top:2cqw;text-align:start}
 .box{border-radius:1.6cqw;padding:1.6cqw 2cqw}
 .box b{font-family:Fredoka,Arial,sans-serif;font-size:2.8cqw;display:block;margin-bottom:.6cqw}
 .box ul{margin:0;padding-inline-start:2.4cqw;font-size:2cqw;line-height:1.55}
@@ -603,7 +604,8 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
   function setTab(t){
     document.body.dataset.tab = t;
     document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
-    $('#pdfLink').href = t === 'parents' ? 'assets/guide/kiko-parents.pdf' : 'assets/guide/kiko-story.pdf';
+    const suf = (window.KikoI18n && KikoI18n.lang === 'en') ? '-en' : '';
+    $('#pdfLink').href = t === 'parents' ? 'assets/guide/kiko-parents' + suf + '.pdf' : 'assets/guide/kiko-story' + suf + '.pdf';
     numberPages();
   }
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => { setTab(b.dataset.tab); try{ history.replaceState(null, '', '#' + b.dataset.tab); }catch(e){} });
@@ -653,6 +655,6 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
   window.addEventListener('hashchange', () => setTab(location.hash === '#parents' ? 'parents' : 'story'));
 })();
 </script>
-<script src="assets/kiko-a11y.js?v=20261203"></script>
+<script src="assets/kiko-a11y.js?v=20261209"></script>
 </body>
 </html>

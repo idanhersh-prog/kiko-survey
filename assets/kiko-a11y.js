@@ -67,7 +67,9 @@
     synth.addEventListener('voiceschanged', end, { once: true }); setTimeout(end, 1200);
   });
   const isHe = v => /^(he|iw)([-_]|$)/i.test(v.lang || '') || /hebrew|עברית|asaf|carmit|hila|avri/i.test(v.name || '');
+  const EN = () => document.documentElement.lang === 'en';
   function heVoice() {
+    if (EN()) { const en = voices.filter(v => /^en([-_]|$)/i.test(v.lang || '')); return en.find(v => /natural|online|neural/i.test(v.name)) || en.find(v => /en-US/i.test(v.lang)) || en[0] || null; }
     const he = voices.filter(isHe);
     // prefer natural / online voices (e.g. Edge's Hila and Avri), then any Hebrew voice
     return he.find(v => /natural|online|neural/i.test(v.name)) || he[0] || null;
@@ -111,7 +113,7 @@
     if (r.el) r.el.classList.add('k-reading');
     chunks.forEach((c, i) => {
       const u = new SpeechSynthesisUtterance(c);
-      u.voice = voice; u.lang = voice.lang || 'he-IL'; u.rate = 0.95;
+      u.voice = voice; u.lang = voice.lang || (EN() ? 'en-US' : 'he-IL'); u.rate = 0.95;
       if (i === chunks.length - 1) u.onend = u.onerror = stop;
       synth.speak(u);
     });
@@ -137,6 +139,7 @@
     const shown = el => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) if (getComputedStyle(n).display === 'none') return false; return true; };
     const slot = slots.find(shown) || slots[0];
     if (slot) slot.appendChild(btn); else { btn.classList.add('k-read-float'); doc.body.appendChild(btn); }
+    keepLang();
     window.addEventListener('pagehide', stop);
     doc.addEventListener('keydown', e => { if (e.key === 'Escape' && speaking) stop(); });
   }
@@ -154,5 +157,7 @@
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mount); else mount();
 
-  window.KikoA11y = { announce, read, stop, mountReadButton: el => { if (btn && el) { btn.classList.remove('k-read-float'); el.appendChild(btn); } } };
+  // the language switch always sits right before the read-aloud button
+  function keepLang() { const lg = doc.querySelector('.k-lang'); if (lg && btn && btn.parentNode && lg.nextSibling !== btn) { lg.classList.remove('k-lang-float'); btn.parentNode.insertBefore(lg, btn); } }
+  window.KikoA11y = { announce, read, stop, mountReadButton: el => { if (btn && el) { btn.classList.remove('k-read-float'); el.appendChild(btn); keepLang(); } } };
 })();
