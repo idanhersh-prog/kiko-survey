@@ -149,9 +149,9 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 <ol class="prog" aria-label="התקדמות" id="prog"></ol>
 
 <main id="main" tabindex="-1">
-  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><div class="opts" id="feel"></div><p class="full"><button type="button" class="precise" aria-pressed="false">🎯 רוצים לדייק? עוד 4 שאלות קצרות</button></p></section>
+  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><div class="opts" id="feel"></div></section>
   <section class="step" data-s="moment"><h1 tabindex="-1">מתי KIKO יעזור?</h1><div class="opts" id="moment"></div></section>
-  <section class="step" data-s="mouth"><h1 tabindex="-1">מכניס/ה חפצים לפה?</h1><div class="opts two" id="mouth"></div><p class="full"><button type="button" class="precise" aria-pressed="false">🎯 רוצים לדייק? עוד 4 שאלות קצרות</button></p></section>
+  <section class="step" data-s="mouth"><h1 tabindex="-1">מכניס/ה חפצים לפה?</h1><div class="opts two" id="mouth"></div></section>
   <section class="step" data-s="avoid"><h1 tabindex="-1">מה פחות נעים?</h1><div class="opts" id="avoid"></div></section>
   <section class="step" data-s="act"><h1 tabindex="-1">מה הידיים הכי אוהבות?</h1><div class="opts" id="act"></div></section>
   <section class="step" data-s="level"><h1 tabindex="-1">כמה חזק?</h1><div class="opts" id="level"></div></section>
@@ -170,7 +170,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
         <p class="legend" id="legend"></p>
         <div class="grid" id="grid"></div>
         <details class="soon-box" id="soon" hidden><summary>🔜 בקרוב – עוד <span id="soonN"></span> חלקים בדרך</summary><div class="grid" id="soonGrid"></div></details>
-        <div class="go"><button class="btn" type="button" id="partsDone">✓ זה ה־KIKO שלי</button><button class="btn ghost" type="button" id="refine">🎯 לדייק את ההמלצה</button></div>
+        <div class="go"><button class="btn" type="button" id="partsDone">✓ זה ה־KIKO שלי</button></div>
       </div>
       <div class="tower" id="pickTower" role="img" aria-label="KIKO"></div>
     </div>
@@ -239,7 +239,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   const KID = CTX && CTX.child_alias || '';
   const pick = {feel:null, moment:null, mouth:null, avoid:null, act:null, level:null, newp:null, color: MODE === 'more' ? (CTX.character_color || 'red') : null};
   const OWNED = new Set(MODE === 'more' ? (CTX.owned_part_ids || []) : []);
-  let PRECISE = false, refining = false;
+  const PRECISE = true; let refining = false;   // every flow asks all 7 short questions
   const buildFlow = () => ['feel','moment','mouth'].concat(PRECISE ? ['avoid','act','level','newp'] : [], MODE === 'together' ? ['handoff','char'] : MODE === 'more' ? [] : ['char'], ['parts','done']);
   let FLOW = buildFlow();
   let step = 0, ALL = [], CAT = null, FAM = [], ranked = [], reco = [], parts = [], sel = 0, famFilter = 'all', savedKiko = '';
@@ -310,9 +310,6 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   }
   bind('feel','feel'); bind('moment','moment'); bind('mouth','mouth'); bind('char','color');
   bind('avoid','avoid'); bind('act','act'); bind('level','level'); bind('newp','newp');
-  const syncPrecise = () => $$('.precise').forEach(b => { b.setAttribute('aria-pressed', String(PRECISE)); b.textContent = PRECISE ? '✓ התאמה מדויקת – עוד 4 שאלות' : '🎯 רוצים לדייק? עוד 4 שאלות קצרות'; });
-  $$('.precise').forEach(b => b.onclick = () => { PRECISE = !PRECISE; FLOW = buildFlow(); reco = []; syncPrecise(); show(step, true); A && A.announce(PRECISE ? 'נוספו 4 שאלות' : 'חוזרים לשאלון הקצר'); });
-  $('#refine').onclick = () => { PRECISE = true; refining = true; FLOW = buildFlow(); reco = []; syncPrecise(); show(FLOW.indexOf('avoid')); };
   $('#handoffGo').onclick = next;
   $('#back').onclick = () => show(Math.max(0, step - 1));
 
