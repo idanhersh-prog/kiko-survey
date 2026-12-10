@@ -16,6 +16,7 @@
   .k-read{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border-radius:999px;border:2px solid #b6401b;background:#fffdf9;color:#8a2f12;font:inherit;font-weight:800;font-size:15px;padding:6px 14px;cursor:pointer}
   .k-read[aria-pressed="true"]{background:#8a2f12;color:#fff}
   .k-read .k-ic{font-size:18px;line-height:1}
+  @media (max-width:560px){.k-read .k-lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.k-read{padding:6px 10px}}
   .k-read-float{position:fixed;inset-inline-end:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:300;box-shadow:0 6px 18px rgba(0,0,0,.18)}
   .k-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .k-tip{position:fixed;z-index:400;width:min(320px,calc(100vw - 24px));background:#fffdf9;color:#2f2926;border:2px solid #b6401b;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:14.5px;line-height:1.55;text-align:right}

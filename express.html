@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="assets/kiko-i18n.js?v=20261209"></script>
+<script src="assets/kiko-i18n.js?v=20261210"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KIKO מהיר</title>
 <meta name="description" content="בונים KIKO בכמה לחיצות: מה נעים לגעת, מתי KIKO יעזור, ודמות – וה־KIKO מוכן.">
@@ -31,7 +31,7 @@ main{max-width:900px;margin:0 auto;outline:none}
 h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5vw,42px);margin:10px 0 18px;line-height:1.2;outline:none}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:0 auto}
 .opts.two{grid-template-columns:repeat(2,1fr);max-width:520px}
-.opt{border:2px solid var(--line);background:var(--paper);border-radius:24px;padding:12px 10px 14px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.opt{justify-content:center;border:2px solid var(--line);background:var(--paper);border-radius:24px;padding:12px 10px 14px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;transition:transform .15s,border-color .15s,box-shadow .15s}
 .opt:hover{transform:translateY(-3px);border-color:#c97a55;box-shadow:0 10px 22px rgba(120,60,20,.12)}
 .opt img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain}
 .opt .e{font-size:clamp(46px,9vw,64px);line-height:1.2}
@@ -82,6 +82,23 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .handoff .peek img{width:clamp(80px,14vw,130px)}
 .handoff p{font-size:20px;margin:0 0 18px}
 /* parts picker */
+.build{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:24px;align-items:start;max-width:1060px;margin:0 auto;text-align:start}
+.build>div{min-width:0}
+.stage{position:sticky;top:12px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:16px 14px 14px;box-shadow:0 10px 28px rgba(120,60,20,.08)}
+.stage-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.stage .tower{padding:0}
+.stage .tower .t-head{width:92px}.stage .tower .t-part{width:102px;margin-top:-22px;cursor:pointer;transition:filter .2s}.stage .tower .t-base{width:92px;margin-top:-18px}
+.stage .tower .t-part.sel{filter:drop-shadow(0 0 2px #c4441c) drop-shadow(0 0 8px rgba(196,68,28,.55))}
+.slots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.slots .slot{width:100%;min-height:62px;padding:6px 8px;border-radius:16px;font-size:14px;text-align:start}
+.slot .sn{flex:1;line-height:1.25;min-width:0}
+.slot .sn.empty{color:var(--muted)}
+.stage .tools{justify-content:center;margin:10px 0 0}
+.stage .pick-msg{text-align:center;margin:10px 0 0;min-height:20px}
+.tray{background:transparent}
+.tray-h{font-family:Fredoka,Arial,sans-serif;font-size:20px;font-weight:600;margin:4px 0 10px}
+.fams .ci{width:22px;height:22px;object-fit:contain;margin-inline-end:4px;vertical-align:middle}
+.fams .chip{display:inline-flex;align-items:center}
 .pick>div{min-width:0}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start;text-align:start;max-width:1000px;margin:0 auto}
 .pick .tower{position:sticky;top:12px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px 18px}
@@ -95,7 +112,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .chip{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 14px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip.dice{border-color:#8a6bbf;color:#4d2f80}
-.fams{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.fams{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .fams .chip{flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:16px}
 .part{position:relative;border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:8px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
@@ -111,10 +128,12 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .part.soon img{filter:grayscale(.5);border-radius:12px;object-fit:cover}
 .soon-tag{position:absolute;top:6px;inset-inline-start:6px;background:#5f5650;color:#fff;border-radius:99px;font-size:12px;font-weight:900;padding:1px 8px;z-index:1}
 .slot .star{font-size:14px;margin-inline-start:-4px}
-.legend{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;font-size:14px;line-height:1.5;color:var(--ink)}
 .legend>span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
 .go{gap:10px;flex-wrap:wrap}
 .hint[hidden]{display:none}
+.sub{margin:-8px auto 18px;max-width:600px;color:var(--muted);font-size:16.5px;line-height:1.55}
+@media (max-width:640px){.sub{font-size:15px;margin:-6px auto 14px}}
 .pick-msg{min-height:22px;margin:-4px 0 10px;font-weight:800;color:var(--green);font-size:15px}
 .soon-box{margin:0 0 16px}
 .soon-box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:16px;font-weight:800;color:var(--muted);margin-bottom:10px}
@@ -130,10 +149,13 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   .top{gap:6px}
   .home .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .home{min-width:44px;justify-content:center;font-size:20px;padding:4px 10px}
-  .pick .tower .t-head{width:90px}.pick .tower .t-part{width:100px;margin-top:-22px}.pick .tower .t-base{width:90px;margin-top:-18px}
-  .pick{grid-template-columns:minmax(0,1fr)}
-  .pick .tower{order:-1;position:static;margin:0 auto}
-  .grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .build{grid-template-columns:minmax(0,1fr);gap:14px}
+  .stage{position:static;padding:12px}
+  .stage .tower .t-head{width:70px}.stage .tower .t-part{width:78px;margin-top:-17px}.stage .tower .t-base{width:70px;margin-top:-14px}
+  .slots .slot{min-height:54px}
+  .fams .chip{min-height:36px;padding:3px 10px;font-size:14px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .part{min-width:0}.rec{font-size:11px;padding:1px 6px;max-width:100%}
   .part b{font-size:12.5px}
 }
 </style>
@@ -149,31 +171,37 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 <ol class="prog" aria-label="התקדמות" id="prog"></ol>
 
 <main id="main" tabindex="-1">
-  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><div class="opts" id="feel"></div></section>
-  <section class="step" data-s="moment"><h1 tabindex="-1">מתי KIKO יעזור?</h1><div class="opts" id="moment"></div></section>
-  <section class="step" data-s="mouth"><h1 tabindex="-1">מכניס/ה חפצים לפה?</h1><div class="opts two" id="mouth"></div></section>
-  <section class="step" data-s="avoid"><h1 tabindex="-1">מה פחות נעים?</h1><div class="opts" id="avoid"></div></section>
-  <section class="step" data-s="act"><h1 tabindex="-1">מה הידיים הכי אוהבות?</h1><div class="opts" id="act"></div></section>
-  <section class="step" data-s="level"><h1 tabindex="-1">כמה חזק?</h1><div class="opts" id="level"></div></section>
-  <section class="step" data-s="newp"><h1 tabindex="-1">ומשהו חדש?</h1><div class="opts" id="newp"></div></section>
+  <section class="step" data-s="feel"><h1 tabindex="-1">מה נעים לגעת?</h1><p class="sub" data-sub="feel"></p><div class="opts" id="feel"></div></section>
+  <section class="step" data-s="moment"><h1 tabindex="-1">מתי KIKO יעזור?</h1><p class="sub" data-sub="moment"></p><div class="opts" id="moment"></div></section>
+  <section class="step" data-s="mouth"><h1 tabindex="-1">מכניס/ה חפצים לפה?</h1><p class="sub" data-sub="mouth"></p><div class="opts two" id="mouth"></div></section>
+  <section class="step" data-s="avoid"><h1 tabindex="-1">מה פחות נעים?</h1><p class="sub" data-sub="avoid"></p><div class="opts" id="avoid"></div></section>
+  <section class="step" data-s="act"><h1 tabindex="-1">מה הידיים הכי אוהבות?</h1><p class="sub" data-sub="act"></p><div class="opts" id="act"></div></section>
+  <section class="step" data-s="level"><h1 tabindex="-1">כמה חזקה התחושה?</h1><p class="sub" data-sub="level"></p><div class="opts" id="level"></div></section>
+  <section class="step" data-s="newp"><h1 tabindex="-1">ומשהו חדש?</h1><p class="sub" data-sub="newp"></p><div class="opts" id="newp"></div></section>
   <section class="step handoff" data-s="handoff"><h1 tabindex="-1">עכשיו תורו של <span class="kid">הילד/ה</span> 🧒</h1>
     <div class="peek" aria-hidden="true"><img src="assets/characters/kiko-3d-green.webp" alt=""><img src="assets/characters/kiko-3d-red.webp" alt=""><img src="assets/characters/kiko-3d-blue.webp" alt=""></div>
     <p>קוראים ל<span class="kid">ילד/ה</span> – מכאן <span class="kid">הוא/היא</span> בוחר/ת.</p>
     <button class="btn" type="button" id="handoffGo">יוצאים לדרך! 🚀</button></section>
-  <section class="step" data-s="char"><h1 tabindex="-1">בוחרים KIKO</h1><p class="hint" hidden></p><div class="opts chars" id="char"></div></section>
-  <section class="step" data-s="parts"><h1 tabindex="-1" id="partsTitle">בוחרים חלקים</h1><p class="hint" hidden></p>
-    <div class="pick">
-      <div>
-        <div class="slots" id="slots" role="group" aria-label="המקומות ב־KIKO"></div><p class="pick-msg" id="pickMsg" aria-hidden="true"></p>
+  <section class="step" data-s="char"><h1 tabindex="-1">בוחרים KIKO</h1><p class="sub" data-sub="char"></p><p class="hint" hidden></p><div class="opts chars" id="char"></div></section>
+  <section class="step" data-s="parts"><h1 tabindex="-1" id="partsTitle">בוחרים חלקים</h1><p class="sub" data-sub="parts"></p><p class="hint" hidden></p>
+    <div class="build">
+      <div class="stage">
+        <div class="stage-in">
+          <div class="tower" id="pickTower" role="img" aria-label="KIKO"></div>
+          <ol class="slots" id="slots" aria-label="המקומות ב־KIKO"></ol>
+        </div>
+        <p class="pick-msg" id="pickMsg" aria-hidden="true"></p>
         <div class="tools"><button type="button" class="chip dice" id="dice">🎲 הפתעה</button><button type="button" class="chip" id="reco">✨ ההמלצה שלנו</button></div>
+      </div>
+      <div class="tray">
+        <h2 class="tray-h" id="trayFor">בוחרים חלק למקום 1</h2>
         <div class="fams" id="fams" role="group" aria-label="סינון לפי סוג"></div>
         <p class="legend" id="legend"></p>
         <div class="grid" id="grid"></div>
         <details class="soon-box" id="soon" hidden><summary>🔜 בקרוב – עוד <span id="soonN"></span> חלקים בדרך</summary><div class="grid" id="soonGrid"></div></details>
-        <div class="go"><button class="btn" type="button" id="partsDone">✓ זה ה־KIKO שלי</button></div>
       </div>
-      <div class="tower" id="pickTower" role="img" aria-label="KIKO"></div>
     </div>
+    <div class="go"><button class="btn" type="button" id="partsDone">✓ זה ה־KIKO שלי</button></div>
   </section>
   <section class="step" data-s="done"><h1 tabindex="-1" id="doneH">ה־KIKO שלכם מוכן! 🎉</h1>
     <div class="result">
@@ -191,7 +219,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 <div class="yay" id="yay" aria-hidden="true">✓ מעולה!</div>
 
 <script src="assets/kiko-hub.js?v=20261024"></script>
-<script src="assets/kiko-a11y.js?v=20261209"></script>
+<script src="assets/kiko-a11y.js?v=20261210"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -212,7 +240,8 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     {id:'car',    e:'🚗', name:'בנסיעה',        tip:'KIKO במושב ליד. מגלגלים על היד ולוחצים חזק.'},
     {id:'line',   e:'⏳', name:'בהמתנה ובתור',  tip:'KIKO בכיס. סופרים בליטות, עוקבים אחרי קו.'},
     {id:'bed',    e:'🌙', name:'לפני השינה',    tip:'חלק אחד עדין. מלטפים לאט ונושמים.'},
-    {id:'change', e:'🔄', name:'במעבר',          tip:'"KIKO ואני הולכים ל…" – KIKO עובר איתי.'}
+    {id:'change', e:'🔄', name:'במעבר',          tip:'"KIKO ואני הולכים ל…" – KIKO עובר איתי.'},
+    {id:'other',  e:'✨', name:'אחר',            tip:'בכל רגע שמרגיש נכון – KIKO זמין. מתרגלים קודם ברוגע בבית.'}
   ];
   const CHARS = [['green','ירוק'],['red','אדום'],['blue','כחול']];
   const RISKY = ['layers','ropes'];
@@ -229,7 +258,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     {id:'press', e:'👇', name:'ללחוץ'}, {id:'stroke', e:'🤚', name:'ללטף'}, {id:'trace', e:'☝️', name:'לעקוב באצבע'},
     {id:'rotate_hand', e:'🔄', name:'לסובב'}, {id:'grip', e:'✊', name:'לאחוז חזק'}, {id:'explore_openings', e:'🕳️', name:'לחקור חורים'}
   ];
-  const LEVELS = [{id:'1', e:'🪶', name:'עדין'}, {id:'2', e:'🙂', name:'באמצע'}, {id:'3', e:'💪', name:'חזק'}];
+  const LEVELS = [{id:'1', e:'🪶', name:'עדין ורך'}, {id:'2', e:'🙂', name:'בינוני'}, {id:'3', e:'💪', name:'חזק וברור'}];
   const NEWP = [{id:'explores', e:'🏃', name:'ניגש מיד'}, {id:'observes', e:'👀', name:'מסתכל קודם'}, {id:'avoids', e:'🙈', name:'נרתע'}];
   const SLOTS = 3;
 
@@ -251,6 +280,18 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
   $$('.kid').forEach(e => { if(KID) e.textContent = e.textContent === 'הוא/היא' ? 'הוא/היא' : KID; });
   if(KID){ $('[data-s="feel"] h1').textContent = 'מה נעים ל' + KID + ' לגעת?'; $('[data-s="mouth"] h1').textContent = KID + ' מכניס/ה חפצים לפה?'; $('[data-s="act"] h1').textContent = 'מה הידיים של ' + KID + ' הכי אוהבות?'; $('[data-s="newp"] h1').textContent = 'ו' + KID + ' עם משהו חדש?'; }
   const SELF = !!(CTX && CTX.self);
+  const SUBS = {
+    feel:   SELF ? 'בחרו את המרקם שהכי מושך אותך. לא בטוחים? "לא יודעים" זו תשובה טובה.' : 'בחרו את המרקם שהילד/ה הכי נמשך/ת אליו. לא בטוחים? "לא יודעים" זו תשובה טובה.',
+    moment: 'באיזה רגע ביום KIKO יכול לעזור? נתאים את החלקים ואת הטיפ לרגע הזה.',
+    mouth:  'אם כן – לא נמליץ על חוטים ושכבות בד, שעלולים להתפרק.',
+    avoid:  'מרקם שגורם לרתיעה או לאי־נוחות. נשאיר אותו בצד בהתחלה.',
+    act:    'מה הידיים הכי אוהבות לעשות עם חפץ: ללחוץ, ללטף, לסובב?',
+    level:  'יש מי שאוהב מגע עדין ורך, ויש מי שמחפש תחושה חזקה וברורה – כמו בליטות או קוצים. מה מתאים להתחלה?',
+    newp:   'איך בדרך כלל מגיבים לחפץ או למשחק חדש? זה עוזר לנו להחליט כמה בעדינות להתחיל.',
+    char:   'הדמות שעליה נבנה את החלקים. כל הדמויות מתאימות לכל החלקים.',
+    parts:  'לוחצים על מקום ב־KIKO, ואז על חלק מהמגש. ⭐ = ההמלצה שלנו לפי התשובות.'
+  };
+  $$('.sub[data-sub]').forEach(p => { p.textContent = SUBS[p.dataset.sub] || ''; });
   if(KID && !SELF && MODE !== 'together') $$('.hint').forEach(h => { h.hidden = false; h.textContent = '🧒 זה החלק הכי כיפי – אפשר לתת ל' + KID + ' לבחור'; });
   if(SELF){
     $('[data-s="feel"] h1').textContent = 'מה נעים לך לגעת?';
@@ -344,7 +385,8 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
       for(const p of ranked){ if(reco.length >= SLOTS) break; if(!reco.some(x => x.family === p.family)) reco.push(p); }
       parts = reco.slice(); sel = 0;
     }
-    $('#fams').innerHTML = `<button type="button" class="chip" data-f="all" aria-pressed="${famFilter === 'all'}">הכל</button>` + FAM.map(f => `<button type="button" class="chip" data-f="${f.key}" aria-pressed="${famFilter === f.key}">${esc(f.label)}</button>`).join('');
+    const icon = f => { const p = CAT.find(x => x.family === f.key); return p ? `<img class="ci" src="${PC}${p.id}.webp" alt="">` : ''; };
+    $('#fams').innerHTML = `<button type="button" class="chip" data-f="all" aria-pressed="${famFilter === 'all'}">הכל</button>` + FAM.filter(f => CAT.some(p => p.family === f.key)).map(f => `<button type="button" class="chip" data-f="${f.key}" aria-pressed="${famFilter === f.key}">${icon(f)}${esc(f.label)}</button>`).join('');
     $$('#fams .chip').forEach(b => b.onclick = () => { famFilter = b.dataset.f; enterParts(); });
     drawPicker();
   }
@@ -353,8 +395,10 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     return `<img class="t-head" src="${PC}head-${c}.webp" alt="">` + list.filter(Boolean).map(p => `<img class="t-part${cls || ''}" src="${PC}${p.id}.webp" alt="">`).join('') + `<img class="t-base" src="${PC}base-${c}.webp" alt="">`;
   }
   function drawPicker(animIdx){
-    $('#slots').innerHTML = parts.map((p, i) => `<button type="button" class="slot" data-i="${i}" aria-pressed="${i === sel}" aria-label="מקום ${i + 1}: ${p ? esc(p.name) + (reco.some(r => r.id === p.id) ? ' – מומלץ' : '') : 'ריק'}"><span class="n">${i + 1}</span>${p && reco.some(r => r.id === p.id) ? '<span class="star" aria-hidden="true">⭐</span>' : ''}${p ? `<img src="${PC}${p.id}.webp" alt="">${esc(p.name)}` : 'ריק'}</button>`).join('');
+    const recd = p => p && reco.some(r => r.id === p.id);
+    $('#slots').innerHTML = [0, 1, 2].map(i => { const p = parts[i]; return `<li><button type="button" class="slot" data-i="${i}" aria-pressed="${i === sel}" aria-label="מקום ${i + 1}: ${p ? esc(p.name) + (recd(p) ? ' – מומלץ' : '') : 'ריק'}"><span class="n">${i + 1}</span>${p ? `<img src="${PC}${p.id}.webp" alt=""><span class="sn">${esc(p.name)}</span>${recd(p) ? '<span class="star" aria-hidden="true">⭐</span>' : ''}` : '<span class="sn empty">ריק</span>'}</button></li>`; }).join('');
     $$('#slots .slot').forEach(b => b.onclick = () => { sel = +b.dataset.i; drawPicker(); });
+    $('#trayFor').textContent = 'בוחרים חלק למקום ' + (sel + 1);
     const isRec = p => reco.some(r => r.id === p.id);
     const avail = p => (p.status || 'available') === 'available';
     const rank = p => isRec(p) ? 0 : avail(p) ? 1 : 2;
@@ -373,7 +417,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     $$('#grid .part').forEach(b => b.onclick = () => place(b.dataset.id));
     $('#pickTower').innerHTML = towerHTML(parts);
     $('#pickTower').setAttribute('aria-label', 'KIKO עם ' + parts.filter(Boolean).map(p => p.name).join(', '));
-    $('#pickTower').querySelectorAll('.t-part').forEach((im, i) => { if(i !== animIdx) im.style.animation = 'none'; });
+    $('#pickTower').querySelectorAll('.t-part').forEach((im, i) => { if(i !== animIdx) im.style.animation = 'none'; im.classList.toggle('sel', i === sel); });
   }
   function place(id){
     const p = CAT.find(x => x.id === id); if(!p) return;
@@ -387,6 +431,8 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     drawPicker(placed);
     const nb = document.querySelector('#grid .part[data-id="' + id + '"]'); if(nb) nb.focus();
   }
+  // tapping a part on the tower picks that slot (the slot buttons do the same for keyboard and screen readers)
+  $('#pickTower').addEventListener('click', e => { const im = e.target.closest('.t-part'); if(!im) return; const i = [...$('#pickTower').querySelectorAll('.t-part')].indexOf(im); if(i >= 0){ sel = i; drawPicker(); } });
   $('#dice').onclick = () => {
     const pool = CAT.filter(p => !risky(p)).sort(() => Math.random() - .5), out = [];
     for(const p of pool){ if(out.length >= SLOTS) break; if(!out.some(x => x.family === p.family)) out.push(p); }

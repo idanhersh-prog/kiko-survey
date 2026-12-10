@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="assets/kiko-i18n.js?v=20261209"></script>
+<script src="assets/kiko-i18n.js?v=20261210"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>מכירים את KIKO – סיפור הכנה</title>
 <meta name="description" content="סיפור הכנה לילד/ה לקראת המפגש עם KIKO, ודף הסבר להורים: איך חושפים בהדרגה. להדפסה, עם אפשרות להוסיף שם ותמונה.">
@@ -601,6 +601,7 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   // ---- tabs ----
+  document.addEventListener('kiko:lang', () => setTab(document.body.dataset.tab || 'story'));
   function setTab(t){
     document.body.dataset.tab = t;
     document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
@@ -655,6 +656,6 @@ body[data-tab="story"] .for-parents,body[data-tab="parents"] .for-story{display:
   window.addEventListener('hashchange', () => setTab(location.hash === '#parents' ? 'parents' : 'story'));
 })();
 </script>
-<script src="assets/kiko-a11y.js?v=20261209"></script>
+<script src="assets/kiko-a11y.js?v=20261210"></script>
 </body>
 </html>
