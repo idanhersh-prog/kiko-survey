@@ -347,7 +347,7 @@ html[dir=rtl] .bubble::before{transform:translateY(-50%) rotate(-135deg)}
 .guide-link .gl-go{margin-inline-start:auto;font-size:22px;color:var(--orange);font-weight:900}
 .sp-top{position:relative;overflow:hidden}
 .sp-read{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-end:14px;z-index:3}
-.sp-scroll{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;color:#8a5a3e;font-weight:700;text-decoration:none;font-size:15px;font-family:Arial,sans-serif;background:rgba(255,253,249,.8);border-radius:99px;padding:6px 14px}
+.sp-scroll{position:relative;z-index:2;display:table;margin:10px auto max(14px,env(safe-area-inset-bottom));color:#8a5a3e;font-weight:700;text-decoration:none;font-size:15px;font-family:Arial,sans-serif;background:rgba(255,253,249,.8);border-radius:99px;padding:6px 14px}
 .sp-scroll span{display:inline-block;animation:sp-bounce 1.6s ease-in-out infinite}
 @keyframes sp-bounce{0%,100%{transform:none}50%{transform:translateY(4px)}}
 .promo{margin:0 auto 30px;max-width:860px}
@@ -500,7 +500,7 @@ async function loadCatalog(){
 async function loadLabels(){
   if(state.labels) return state.labels;
   const labels = {};
-  for(const page of ['pre-use.html','post-use.html']){
+  for(const page of ['express.html','feedback.html']){
     try{
       const doc = new DOMParser().parseFromString(await (await fetch(page)).text(), 'text/html');
       doc.querySelectorAll('[data-single],[data-multi]').forEach(g => {
@@ -589,7 +589,7 @@ function showWelcome(){
       </div>
       <div class="sp-end"><button class="sp-btn main" id="goRegister2">מתחילים – הרשמה</button><button class="sp-btn ghost" id="goLogin2">יש לי קוד – כניסה</button></div>
       <p class="sp-try"><a href="accessibility.html">♿ הצהרת נגישות</a></p>
-      <p class="sp-try">רוצים לנסות בלי הרשמה? <a href="pre-use.html">התאמה חד־פעמית</a> · <a href="post-use.html">משוב חד־פעמי</a></p>
+      <p class="sp-try">רוצים לנסות בלי הרשמה? <a href="express.html">התאמה חד־פעמית</a> · <a href="feedback.html">משוב חד־פעמי</a></p>
     </section>`;
   document.body.classList.add('splash-on');
   if(window.KikoA11y) KikoA11y.mountReadButton(sp.querySelector('[data-read-slot]'));
@@ -941,7 +941,7 @@ function bindChildPage(c, kikos, kiko){
     H.setContext(ctx);
     if(k && go !== 'pre' && go !== 'together') state.openKiko[c.child_id] = k.kiko_id;
     const q = '?child=' + encodeURIComponent(c.child_id) + (ctx.kiko_id ? '&kiko=' + encodeURIComponent(ctx.kiko_id) : '');
-    location.href = (go === 'post' ? 'post-use.html' : 'express.html') + q;
+    location.href = (go === 'post' ? 'feedback.html' : 'express.html') + q;
   });
 }
 
@@ -1111,7 +1111,7 @@ function goBuild(c, go, k){
   if(k && go !== 'pre') Object.assign(ctx, {kiko_id: k.kiko_id, kiko_name: k.kiko_name || '', character_color: k.character_color || '', owned_part_ids: k.all_part_ids || []});
   H.setContext(ctx);
   const q = '?child=' + encodeURIComponent(c.child_id) + (ctx.kiko_id ? '&kiko=' + encodeURIComponent(ctx.kiko_id) : '');
-  location.href = (go === 'post' ? 'post-use.html' : 'express.html') + q;
+  location.href = (go === 'post' ? 'feedback.html' : 'express.html') + q;
 }
 
 /* ---------- one KIKO: what it is, what to do now ---------- */
@@ -1142,7 +1142,7 @@ function showKiko(c, k){
     const less = last.less_part_id && P(last.less_part_id) && last.less_part_id !== best ? last.less_part_id : '';
     const why = (last.best_part_reasons || []).map(r => REASON_TXT[r]).filter(Boolean).slice(0, 3);
     lead = ENGAGEMENT_LINE[String(last.engagement_score)] || 'תודה ששיתפתם איך היה!';
-    if(best || last.best_part) info = `<p class="kp-note">⭐ <b>${pName(best, last.best_part)}</b> היה הלהיט${why.length ? ' – ' + esc(joinHe(why)) : ''}.${less ? ` <b>${pName(less)}</b> פחות התחבר – אפשר לחזור אליו לאט.` : ''}</p>`;
+    if(best || last.best_part) info = `<p class="kp-note">⭐ <b>${pName(best, last.best_part)}</b> היה הלהיט${why.length ? ' – ' + esc(why.join(' · ')) : ''}.${less ? ` <b>${pName(less)}</b> פחות התחבר – אפשר לחזור אליו לאט.` : ''}</p>`;
     let tryIds = curIds.slice(); if(best && tryIds.indexOf(best) < 0) tryIds.unshift(best);
     tryIds.sort((a, b) => (a === best ? -1 : b === best ? 1 : 0) || (a === less ? 1 : b === less ? -1 : 0) || ((P(a).intensity || 0) - (P(b).intensity || 0)));
     const label = id => id === best ? 'שוב – כי זה עבד' : id === less ? 'אפשר לחכות' : 'לנסות בעדינות';
