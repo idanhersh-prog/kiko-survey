@@ -347,7 +347,7 @@ html[dir=rtl] .bubble::before{transform:translateY(-50%) rotate(-135deg)}
 .guide-link .gl-go{margin-inline-start:auto;font-size:22px;color:var(--orange);font-weight:900}
 .sp-top{position:relative;overflow:hidden}
 .sp-read{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-end:14px;z-index:3}
-.sp-scroll{position:relative;z-index:2;display:table;margin:10px auto max(14px,env(safe-area-inset-bottom));color:#8a5a3e;font-weight:700;text-decoration:none;font-size:15px;font-family:Arial,sans-serif;background:rgba(255,253,249,.8);border-radius:99px;padding:6px 14px}
+.sp-scroll{align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:2px;color:#8a5a3e;font-weight:700;text-decoration:none;font-size:15px;font-family:Arial,sans-serif;background:rgba(255,253,249,.85);border:1px solid #e6d3c2;border-radius:99px;padding:6px 16px}
 .sp-scroll span{display:inline-block;animation:sp-bounce 1.6s ease-in-out infinite}
 @keyframes sp-bounce{0%,100%{transform:none}50%{transform:translateY(4px)}}
 .promo{margin:0 auto 30px;max-width:860px}
@@ -552,10 +552,11 @@ function showWelcome(){
           <button class="sp-btn main" id="goRegister">פעם ראשונה? הרשמה</button>
           <button class="sp-btn ghost" id="goLogin">יש לי קוד – כניסה</button>
           <a class="sp-quick" href="express.html">⚡ בונים KIKO עכשיו, בלי הרשמה</a>
+          <a class="sp-scroll" href="#how">איך זה עובד? <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="sp-hero"><img fetchpriority="high" decoding="async" src="assets/hero/kiko-team.webp" srcset="assets/hero/kiko-team-720.webp 720w, assets/hero/kiko-team.webp 1122w" sizes="(max-width:760px) 430px, 640px" alt="צוות KIKO – דמויות בצבעים שונים, כל אחת בנויה מחלקים במרקמים שונים, עפות לעבר המסך"></div>
-    </div><span class="sp-read" data-read-slot></span><a class="sp-scroll" href="#how">איך זה עובד? <span>↓</span></a></div>
+    </div><span class="sp-read" data-read-slot></span></div>
     <section class="sp-more" id="how">
       <h2 class="sp-h2">איך זה עובד?</h2>
       <figure class="promo">
