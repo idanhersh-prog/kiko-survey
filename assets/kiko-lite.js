@@ -179,8 +179,8 @@ function logoCanvas(bodyHex) {
 /* texture height (mm, 0..1.5) at angle a and height z (mm from the ring's lowest point), as in the CAD */
 const RING_R = 22.5, PITCH = 20, RELIEF = 1.5;
 const TURN_R = RING_R - 3 * (1 - Math.SQRT1_2), TURN_Z = TURN_R - 13, LOW_MID = TURN_Z + 3 * Math.SQRT1_2;
-const TOP_Z = PITCH + 6 - 0.7, TOP_MID = TOP_Z - 3.5;
-const BAND_LO = LOW_MID + 0.3, BAND_HI = TOP_MID - 0.2, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2;
+const ROOF = PITCH - 0.7 + (RING_R - 13);   // the top is a 45 degree roof, parallel to the part above
+const BAND_LO = LOW_MID + 0.3, BAND_HI = ROOF - 0.9, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2;
 const zig = (v, p) => { const m = ((v % p) + p) % p; return Math.min(m, p - m); };
 function relief(id, a, z) {
   const turns = a / (2 * Math.PI);
@@ -199,7 +199,7 @@ function ringGeometry(id) {
   const prof = [[11, 1], [12, 0], [13, 0], [TURN_R, TURN_Z], ...arcPts(RING_R - 3, LOW_MID, 3, -45, 0, 4).slice(1)];
   const steps = 56;
   for (let j = 0; j <= steps; j++) prof.push([null, BAND_LO + BAND_H * j / steps]);
-  prof.push(...arcPts(19, TOP_MID, 3.5, 0, 90, 8), [16.5, TOP_Z - 2.5], [16.5, PITCH - 3.4 + 3.5], [11, PITCH - 5.4], [11, 1]);
+  prof.push([RING_R, ROOF - 0.6], [RING_R - 0.15, ROOF - 0.25], [RING_R - 0.45, ROOF - 0.45], [16.5, ROOF - (RING_R - 16.5)], [16.5, PITCH - 3.4 + 3.5], [11, PITCH - 5.4], [11, 1]);
   const radial = 220, pos = [], idx = [];
   for (let j = 0; j < prof.length; j++) {
     for (let i = 0; i <= radial; i++) {
@@ -225,8 +225,8 @@ function lathe(pts, hex) {
 /* the fixed body: base, post and the original rounded head with its face; head_z = 44 mm */
 function bodyGroup(hex, face) {
   const g = new THREE.Group();
-  // base: Ø46, rounded 4 mm at the top edge, with the logo on its low wall
-  g.add(lathe([[0, 8.7], ...arcPts(19, 4.7, 4, 90, 0, 8), [23, 0.6], [22.4, 0], [0, 0]], hex));
+  // base: Ø46, with a 45 degree roof under the bottom ring and the logo on its wall
+  g.add(lathe([[0, 8.7], [19, 8.7], [22.55, 12.25], [22.85, 12.45], [23, 12.1], [23, 0.6], [22.4, 0], [0, 0]], hex));
   const logo = new THREE.Mesh(new THREE.CylinderGeometry(23.01 * MM, 23.01 * MM, 4.1 * MM, 200, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: logoCanvas(hex), roughness: 0.6 }));
   logo.position.y = 2.65 * MM; g.add(logo);
   // post between the rings
