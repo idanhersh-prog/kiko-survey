@@ -179,7 +179,7 @@ function logoCanvas(bodyHex) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 /* texture height (mm, 0..1.8) at angle a and height z (mm from the ring's lowest point), as in the CAD */
-const BAND_LO = 7.4, BAND_HI = 21.9, RELIEF = 1.8, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2, RING_R = 21;
+const BAND_LO = 9.4, BAND_HI = 21.9, RELIEF = 1.8, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2, RING_R = 21;
 const zig = (v, p) => { const m = ((v % p) + p) % p; return Math.min(m, p - m); };
 function relief(id, a, z) {
   const turns = a / (2 * Math.PI);
