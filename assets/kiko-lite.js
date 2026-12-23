@@ -13,7 +13,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 /* ---------- catalogue of choices (stable ids) ---------- */
-export const PRODUCT = 'kiko-lite', VERSION = 'prototype-v01';
+export const PRODUCT = 'kiko-lite', VERSION = 'prototype-v02';
 // only textures that have a matching 3D asset in the prototype model are offered
 const TEXTURES = [
   { id: 'waves',   name: 'גלים',             note: 'פסים גליים ורכים' },
@@ -33,7 +33,7 @@ const FACES = [
   { id: 'excited', name: 'נלהב' },
   { id: 'calm',    name: 'רגוע' }
 ];
-const RINGS = [['top', 'עליונה'], ['middle', 'אמצעית'], ['bottom', 'תחתונה']];
+const RINGS = [['top', 'עליונה'], ['bottom', 'תחתונה']];
 const PRICE_TEXT = '$12';
 const WARNING = 'KIKO Lite הוא אב־טיפוס רעיוני שנמצא בפיתוח. טרם נבדקה עמידתו בתקני הבטיחות הרלוונטיים. הוא אינו זמין לרכישה, להורדה או לשימוש בשלב זה. זוהי הזמנת הדגמה בלבד.';
 
@@ -49,10 +49,9 @@ function suggestion(s) {
   const byFamily = f => /line|twist|groove|chevron|rib/.test(f) ? 'grooves' : /bump|spike|dimple|bubble/.test(f) ? 'bumps' : 'waves';
   const first = byFeel[s.feel] || 'waves';
   const second = (s.families || []).map(byFamily).find(t => t !== first) || TEXTURES.find(t => t.id !== first).id;
-  const third = TEXTURES.map(t => t.id).find(t => t !== first && t !== second);
   const color = { green: 'olive', red: 'red', blue: 'blue' }[s.color] || 'olive';
   const face = { green: 'happy', red: 'excited', blue: 'calm' }[s.color] || 'happy';
-  return { product: PRODUCT, version: VERSION, bodyColor: color, face, top: first, middle: second, bottom: third, orderMode: 'demo' };
+  return { product: PRODUCT, version: VERSION, bodyColor: color, face, top: first, bottom: second, orderMode: 'demo' };
 }
 
 /* ---------- small helpers ---------- */
@@ -145,41 +144,43 @@ const CSS = `
 `;
 
 /* ---------- 3D: a model built from the ids ----------
- * Sizes follow the print-in-place CAD concept (1 unit = 10 mm): base and head Ø44, rings Ø42 with
- * textures raised up to 1.8 mm, so they stand out past the head and base. Illustration only. */
+ * Sizes follow the print-in-place CAD, rebuilt from the original KIKO (1 unit = 10 mm): a Ø46 base, two rings
+ * (Ø45 with textures to Ø48) and the original Ø44 head, rounded 7.5 mm at the top. Illustration only. */
 const MM = 0.1;
 function faceCanvas(bodyHex, face) {
-  // the head wall is about 138 mm round and 15.5 mm tall; the front is the middle (u = 0.5)
-  const c = document.createElement('canvas'); c.width = 2048; c.height = 256;
-  const g = c.getContext('2d');
-  g.fillStyle = bodyHex; g.fillRect(0, 0, 2048, 256);
+  // the head wall is 138 mm round and 12.5 mm tall (2048 x 186 px); the front is the middle (u = 0.5)
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 186;
+  const g = c.getContext('2d'), k = 2048 / (2 * Math.PI * 22);
+  g.fillStyle = bodyHex; g.fillRect(0, 0, 2048, 186);
   g.save(); g.translate(1024, 0); g.strokeStyle = '#2b2522'; g.fillStyle = '#2b2522'; g.lineCap = 'round'; g.lineJoin = 'round';
-  const ey = 70, ex = 96, my = 150;
+  const ey = 4.3 * k, ex = 6.2 * k, my = 9.2 * k;
+  g.lineWidth = 0.85 * k;
   if (face === 'excited') {
-    g.lineWidth = 22;
-    [-1, 1].forEach(s => { g.beginPath(); g.moveTo(s * 126, ey - 27); g.lineTo(s * 74, ey); g.lineTo(s * 126, ey + 27); g.stroke(); });
-    g.beginPath(); g.moveTo(-52, my - 4); g.arc(0, my - 4, 52, 0, Math.PI); g.closePath(); g.fill();
+    [-1, 1].forEach(s => { g.beginPath(); g.moveTo(s * (ex + 1.8 * k), ey - 1.7 * k); g.lineTo(s * (ex - 1.6 * k), ey); g.lineTo(s * (ex + 1.8 * k), ey + 1.7 * k); g.stroke(); });
+    g.beginPath(); g.moveTo(-2.6 * k, my - 0.6 * k); g.arc(0, my - 0.6 * k, 2.6 * k, 0, Math.PI); g.closePath(); g.fill();
   } else if (face === 'calm') {
-    g.lineWidth = 21;
-    [-1, 1].forEach(s => { g.beginPath(); g.moveTo(s * ex - 30, ey); g.quadraticCurveTo(s * ex, ey + 32, s * ex + 30, ey); g.stroke(); });
-    g.lineWidth = 22; g.beginPath(); g.moveTo(-52, my); g.quadraticCurveTo(0, my + 40, 52, my); g.stroke();
-  } else {
-    [-1, 1].forEach(s => { g.beginPath(); g.arc(s * ex, ey, 34, 0, Math.PI * 2); g.fill(); });
-    g.lineWidth = 27; g.beginPath(); g.moveTo(-81, my); g.quadraticCurveTo(0, my + 96, 81, my); g.stroke();
+    [-1, 1].forEach(s => { g.beginPath(); g.arc(s * ex, ey - 1.2 * k, 2 * k, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); });
+    g.beginPath(); g.arc(0, my - 2.2 * k, 2.2 * k, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke();
+  } else {   // the original KIKO happy face: closed eyes and a smile
+    [-1, 1].forEach(s => { g.beginPath(); g.arc(s * ex, ey + 1 * k, 2.2 * k, 1.05 * Math.PI, 1.95 * Math.PI); g.stroke(); });
+    g.beginPath(); g.arc(0, my - 2.7 * k, 2.7 * k, 0.12 * Math.PI, 0.88 * Math.PI); g.stroke();
   }
   g.restore();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 function logoCanvas(bodyHex) {
-  const c = document.createElement('canvas'); c.width = 2048; c.height = 128;
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 64;
   const g = c.getContext('2d');
-  g.fillStyle = bodyHex; g.fillRect(0, 0, 2048, 128);
-  g.fillStyle = '#f2e6cf'; g.font = '900 78px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('KIKO', 1024, 70);
+  g.fillStyle = bodyHex; g.fillRect(0, 0, 2048, 64);
+  g.fillStyle = '#f2e6cf'; g.font = '900 46px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('KIKO', 1024, 34);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-/* texture height (mm, 0..1.8) at angle a and height z (mm from the ring's lowest point), as in the CAD */
-const BAND_LO = 9.4, BAND_HI = 21.9, RELIEF = 1.8, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2, RING_R = 21;
+/* texture height (mm, 0..1.5) at angle a and height z (mm from the ring's lowest point), as in the CAD */
+const RING_R = 22.5, PITCH = 20, RELIEF = 1.5;
+const TURN_R = RING_R - 3 * (1 - Math.SQRT1_2), TURN_Z = TURN_R - 13, LOW_MID = TURN_Z + 3 * Math.SQRT1_2;
+const TOP_Z = PITCH + 6 - 0.7, TOP_MID = TOP_Z - 3.5;
+const BAND_LO = LOW_MID + 0.3, BAND_HI = TOP_MID - 0.2, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2;
 const zig = (v, p) => { const m = ((v % p) + p) % p; return Math.min(m, p - m); };
 function relief(id, a, z) {
   const turns = a / (2 * Math.PI);
@@ -187,17 +188,18 @@ function relief(id, a, z) {
   if (id === 'waves') h = RELIEF * (0.5 - 0.5 * Math.cos(2 * Math.PI * ((z - BAND_LO) / (BAND_H / 2) + 0.12 * Math.sin(6 * a))));
   else if (id === 'bumps') {
     const rz = z - BAND_MID - BAND_H / 4, row = Math.floor(rz / (BAND_H / 2) + 0.5);
-    const du = zig(14 * turns + 0.5 * Math.abs(row), 1) * (2 * Math.PI * RING_R / 14), dv = zig(rz, BAND_H / 2);
+    const du = zig(16 * turns + 0.5 * Math.abs(row), 1) * (2 * Math.PI * RING_R / 16), dv = zig(rz, BAND_H / 2);
     h = RELIEF * Math.max(0, 1 - (du * du + dv * dv) / (4 * RELIEF * RELIEF));
-  } else h = RELIEF * Math.max(0, 1 - zig(18 * turns + z / (2 * Math.PI * RING_R / 18), 1) / 0.35);
+  } else h = RELIEF * Math.max(0, 1 - zig(20 * turns + z / (2 * Math.PI * RING_R / 20), 1) / 0.35);
   return Math.max(0, Math.min(h, 0.9 * (z - BAND_LO), 0.9 * (BAND_HI - z)));
 }
+const arcPts = (cx, cz, r, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const t = (from + (to - from) * i / n) * Math.PI / 180; return [cx + r * Math.cos(t), cz + r * Math.sin(t)]; });
 /* one ring: its whole cross-section turned around the post, with the texture on the outer band */
 function ringGeometry(id) {
-  const prof = [[11, 1], [12, 0], [13, 0], [19.5, 6.5], [20.4, 6.5], [21, 7.1]];
-  const steps = 64;
-  for (let j = 0; j <= steps; j++) prof.push([null, BAND_LO + (BAND_HI - BAND_LO) * j / steps]);
-  prof.push([21, 22.2], [20.4, 22.8], [19.5, 22.8], [16.5, 19.8], [16.5, 17.2], [11, 11.6], [11, 1]);
+  const prof = [[11, 1], [12, 0], [13, 0], [TURN_R, TURN_Z], ...arcPts(RING_R - 3, LOW_MID, 3, -45, 0, 4).slice(1)];
+  const steps = 56;
+  for (let j = 0; j <= steps; j++) prof.push([null, BAND_LO + BAND_H * j / steps]);
+  prof.push(...arcPts(19, TOP_MID, 3.5, 0, 90, 8), [16.5, TOP_Z - 2.5], [16.5, PITCH - 3.4 + 3.5], [11, PITCH - 5.4], [11, 1]);
   const radial = 220, pos = [], idx = [];
   for (let j = 0; j < prof.length; j++) {
     for (let i = 0; i <= radial; i++) {
@@ -215,26 +217,29 @@ function ringGeometry(id) {
   geo.setIndex(idx); geo.computeVertexNormals();
   return geo;
 }
-/* a piece with a printed wall (face or logo) and one rounded end */
-function capped(r, h, roundTop, tex, hex, rr) {
+/* a solid of revolution from (r, z) points in mm */
+function lathe(pts, hex) {
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(Math.max(0.001, r) * MM, z * MM)), 200), new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, side: THREE.DoubleSide }));
+  m.castShadow = true; m.receiveShadow = true; return m;
+}
+/* the fixed body: base, post and the original rounded head with its face; head_z = 44 mm */
+function bodyGroup(hex, face) {
   const g = new THREE.Group();
-  const plain = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.62 });
-  const wallH = h - rr;
-  const wall = new THREE.Mesh(new THREE.CylinderGeometry(r, r, wallH, 160, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62 }));
-  wall.position.y = roundTop ? -rr / 2 : rr / 2; g.add(wall);
-  const pts = [], n = 14;
-  for (let i = 0; i <= n; i++) { const t = Math.PI / 2 * (i / n); pts.push(new THREE.Vector2(r - rr + Math.cos(t) * rr, Math.sin(t) * rr)); }
-  pts.push(new THREE.Vector2(0.001, rr));
-  const round = new THREE.Mesh(new THREE.LatheGeometry(pts, 160), plain);
-  if (roundTop) round.position.y = h / 2 - rr; else { round.rotation.x = Math.PI; round.position.y = -h / 2 + rr; }
-  g.add(round);
-  const flat = new THREE.Mesh(new THREE.CircleGeometry(r, 160), plain);
-  if (roundTop) { flat.rotation.x = Math.PI / 2; flat.position.y = -h / 2; } else { flat.rotation.x = -Math.PI / 2; flat.position.y = h / 2; }
-  g.add(flat);
+  // base: Ø46, rounded 4 mm at the top edge, with the logo on its low wall
+  g.add(lathe([[0, 8.7], ...arcPts(19, 4.7, 4, 90, 0, 8), [23, 0.6], [22.4, 0], [0, 0]], hex));
+  const logo = new THREE.Mesh(new THREE.CylinderGeometry(23.01 * MM, 23.01 * MM, 4.1 * MM, 200, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: logoCanvas(hex), roughness: 0.6 }));
+  logo.position.y = 2.65 * MM; g.add(logo);
+  // post between the rings
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(10.6 * MM, 10.6 * MM, 40 * MM, 48), new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6 })); post.position.y = 26 * MM; g.add(post);
+  // head: rounds into a 45 degree slope underneath, a 12.5 mm wall with the face, and a 7.5 mm round top
+  const hz = 44, hTurn = 22 - 7.5 * (1 - Math.SQRT1_2), hMid = hz + hTurn - 13 + 7.5 * Math.SQRT1_2, hTop = hMid + 12.5;
+  g.add(lathe([[11, hz + 4.8], [17, hz + 4], [hTurn, hz + hTurn - 13], ...arcPts(14.5, hMid, 7.5, -45, 0, 6).slice(1)], hex));
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(22 * MM, 22 * MM, 12.5 * MM, 200, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: faceCanvas(hex, face), roughness: 0.6 }));
+  wall.position.y = (hMid + 6.25) * MM; g.add(wall);
+  g.add(lathe([...arcPts(14.5, hTop, 7.5, 0, 90, 10), [0, hTop + 7.5]], hex));
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   return g;
 }
-
 /* ---------- the playroom around the model: original, simple shapes ---------- */
 function plankTexture() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
@@ -293,9 +298,9 @@ function makeViewer(canvas, onFail) {
   const rim = new THREE.DirectionalLight(0xffe2c8, 0.7); rim.position.set(-20, 12, -14); scene.add(rim);
   playroom(scene);
   const model = new THREE.Group(); scene.add(model);
-  const CY = 4.25;   // middle of the 85 mm toy
+  const CY = 3.8;   // middle of the 76 mm toy
 
-  const ringY = { bottom: 0.4, middle: 2.1, top: 3.8 };
+  const ringY = { bottom: 0.4, top: 2.4 };
   let parts = { rings: {} }, current = null;
   const disposeObj = o => { o.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) { if (m.material.map) m.material.map.dispose(); m.material.dispose(); } }); };
 
@@ -303,14 +308,9 @@ function makeViewer(canvas, onFail) {
     const hex = byId(COLORS, cfg.bodyColor).hex;
     const mat = () => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, metalness: 0.02 });
     if (!current || current.bodyColor !== cfg.bodyColor || current.face !== cfg.face) {
-      ['head', 'base', 'post'].forEach(k => { if (parts[k]) { model.remove(parts[k]); disposeObj(parts[k]); } });
+      if (parts.body) { model.remove(parts.body); disposeObj(parts.body); }
       // one fixed body, printed as one piece: base, post and head
-      const head = capped(2.2, 2.35, true, faceCanvas(hex, cfg.face), hex, 0.8);
-      head.position.y = 6.15 + 2.35 / 2; parts.head = head; model.add(head);
-      const base = capped(2.2, 1.05, false, logoCanvas(hex), hex, 0.08);
-      base.position.y = 1.05 / 2; parts.base = base; model.add(base);
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.06, 5.2, 48), mat());
-      post.position.y = 3.6; post.castShadow = true; parts.post = post; model.add(post);
+      parts.body = bodyGroup(hex, cfg.face); model.add(parts.body);
       Object.values(parts.rings).forEach(g => g.traverse(m => { if (m.material) m.material.color.set(hex); }));
     }
     // three separate rings, each turning on its own around the post
@@ -337,7 +337,7 @@ function makeViewer(canvas, onFail) {
   }
   function draw() {
     model.rotation.y = rotY;
-    const d = (near ? 16 : 34) / Math.min(1, Math.max(0.62, camera.aspect));
+    const d = (near ? 15 : 30) / Math.min(1, Math.max(0.62, camera.aspect));
     camera.position.set(0, CY + Math.sin(tilt) * d, Math.cos(tilt) * d);
     camera.lookAt(0, near ? CY + 0.4 : CY + 0.8, 0);
     renderer.render(scene, camera);
@@ -370,8 +370,8 @@ function makeViewer(canvas, onFail) {
   }
   function showRing(k) { turnRing(k, Math.PI / 2, 900); }
   function spinAll() {
-    if (reduceMotion()) { turnRing('top', Math.PI / 3); turnRing('middle', -Math.PI / 3); turnRing('bottom', Math.PI / 6); return; }
-    queue.push(() => turnRing('top', Math.PI * 2, 1600), () => turnRing('middle', -Math.PI * 2, 1600), () => turnRing('bottom', Math.PI, 1300));
+    if (reduceMotion()) { turnRing('top', Math.PI / 3); turnRing('bottom', -Math.PI / 3); return; }
+    queue.push(() => turnRing('top', Math.PI * 2, 1600), () => turnRing('bottom', -Math.PI * 2, 1600));
     kick();
   }
 
@@ -463,7 +463,6 @@ function ui(root, opts) {
         <dt>צבע</dt><dd>${esc(byId(COLORS, cfg.bodyColor).name)}</dd>
         <dt>פנים</dt><dd>${esc(byId(FACES, cfg.face).name)}</dd>
         <dt>טבעת עליונה</dt><dd>${esc(t('top'))}</dd>
-        <dt>טבעת אמצעית</dt><dd>${esc(t('middle'))}</dd>
         <dt>טבעת תחתונה</dt><dd>${esc(t('bottom'))}</dd>
       </dl>
       <p class="klite-file">📄 בעתיד: קובץ דיגיטלי להדפסה עצמית בתלת־ממד – לא משלוח של דמות פיזית.</p>
