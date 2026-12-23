@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="assets/kiko-i18n.js?v=20261223"></script>
+<script src="assets/kiko-i18n.js?v=20261224"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KIKO מהיר</title>
 <meta name="description" content="בונים KIKO בכמה לחיצות: מה נעים לגעת, מתי KIKO יעזור, ודמות – וה־KIKO מוכן.">
@@ -477,7 +477,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     $('#liteGo').onclick = async () => {
       const b = $('#liteGo'); b.setAttribute('aria-busy', 'true');
       try{
-        const m = await import('./assets/kiko-lite.js?v=20261223');
+        const m = await import('./assets/kiko-lite.js?v=20261224');
         b.removeAttribute('aria-busy');
         m.open({ returnTo: b, suggest: { color: pick.color, feel: pick.feel, families: parts.map(p => p.family) } });
       }catch(e){ b.removeAttribute('aria-busy'); b.textContent = '⚠️ לא הצלחנו לטעון. נסו שוב.'; }
