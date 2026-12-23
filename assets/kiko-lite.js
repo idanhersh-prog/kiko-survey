@@ -13,7 +13,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 /* ---------- catalogue of choices (stable ids) ---------- */
-export const PRODUCT = 'kiko-lite', VERSION = 'prototype-v02';
+export const PRODUCT = 'kiko-lite', VERSION = 'prototype-v03';
 // only textures that have a matching 3D asset in the prototype model are offered
 const TEXTURES = [
   { id: 'waves',   name: 'גלים',             note: 'פסים גליים ורכים' },
@@ -33,7 +33,7 @@ const FACES = [
   { id: 'excited', name: 'נלהב' },
   { id: 'calm',    name: 'רגוע' }
 ];
-const RINGS = [['top', 'עליונה'], ['bottom', 'תחתונה']];
+const RINGS = [['top', 'עליונה'], ['middle', 'אמצעית'], ['bottom', 'תחתונה']];
 const PRICE_TEXT = '$12';
 const WARNING = 'KIKO Lite הוא אב־טיפוס רעיוני שנמצא בפיתוח. טרם נבדקה עמידתו בתקני הבטיחות הרלוונטיים. הוא אינו זמין לרכישה, להורדה או לשימוש בשלב זה. זוהי הזמנת הדגמה בלבד.';
 
@@ -51,7 +51,8 @@ function suggestion(s) {
   const second = (s.families || []).map(byFamily).find(t => t !== first) || TEXTURES.find(t => t.id !== first).id;
   const color = { green: 'olive', red: 'red', blue: 'blue' }[s.color] || 'olive';
   const face = { green: 'happy', red: 'excited', blue: 'calm' }[s.color] || 'happy';
-  return { product: PRODUCT, version: VERSION, bodyColor: color, face, top: first, bottom: second, orderMode: 'demo' };
+  const third = TEXTURES.map(t => t.id).find(t => t !== first && t !== second);
+  return { product: PRODUCT, version: VERSION, bodyColor: color, face, top: first, middle: second, bottom: third, orderMode: 'demo' };
 }
 
 /* ---------- small helpers ---------- */
@@ -144,8 +145,8 @@ const CSS = `
 `;
 
 /* ---------- 3D: a model built from the ids ----------
- * Sizes follow the print-in-place CAD, rebuilt from the original KIKO (1 unit = 10 mm): a Ø46 base, two rings
- * (Ø45 with textures to Ø48) and the original Ø44 head, rounded 7.5 mm at the top. Illustration only. */
+ * Sizes follow the print-in-place CAD, built from the original angry KIKO (1 unit = 10 mm): its Ø44 body as the base,
+ * three Almond Shape rings (Ø44 to Ø46.4, textures to about Ø49) and its Ø44 head. Illustration only. */
 const MM = 0.1;
 function faceCanvas(bodyHex, face) {
   // the head wall is 138 mm round and 12.5 mm tall (2048 x 186 px); the front is the middle (u = 0.5)
@@ -155,9 +156,10 @@ function faceCanvas(bodyHex, face) {
   g.save(); g.translate(1024, 0); g.strokeStyle = '#2b2522'; g.fillStyle = '#2b2522'; g.lineCap = 'round'; g.lineJoin = 'round';
   const ey = 4.3 * k, ex = 6.2 * k, my = 9.2 * k;
   g.lineWidth = 0.85 * k;
-  if (face === 'excited') {
-    [-1, 1].forEach(s => { g.beginPath(); g.moveTo(s * (ex + 1.8 * k), ey - 1.7 * k); g.lineTo(s * (ex - 1.6 * k), ey); g.lineTo(s * (ex + 1.8 * k), ey + 1.7 * k); g.stroke(); });
-    g.beginPath(); g.moveTo(-2.6 * k, my - 0.6 * k); g.arc(0, my - 0.6 * k, 2.6 * k, 0, Math.PI); g.closePath(); g.fill();
+  if (face === 'excited') {   // the original angry KIKO face: "> <" eyes and an open mouth, measured from its head file
+    g.lineWidth = 0.85 * k;
+    [-1, 1].forEach(s => { g.beginPath(); g.moveTo(s * -8.67 * k, 2.07 * k); g.lineTo(s * -3.17 * k, 4.9 * k); g.lineTo(s * -8.67 * k, 7.77 * k); g.stroke(); });
+    g.beginPath(); g.moveTo(-2.23 * k, 10.43 * k); g.arc(0, 10.43 * k, 2.23 * k, 0, Math.PI); g.closePath(); g.fill();
   } else if (face === 'calm') {
     [-1, 1].forEach(s => { g.beginPath(); g.arc(s * ex, ey - 1.2 * k, 2 * k, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); });
     g.beginPath(); g.arc(0, my - 2.2 * k, 2.2 * k, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke();
@@ -176,35 +178,37 @@ function logoCanvas(bodyHex) {
   g.fillText('KIKO', 1024, 34);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-/* texture height (mm, 0..1.5) at angle a and height z (mm from the ring's lowest point), as in the CAD */
-const RING_R = 22.5, PITCH = 20, RELIEF = 1.5;
-const TURN_R = RING_R - 3 * (1 - Math.SQRT1_2), TURN_Z = TURN_R - 13, LOW_MID = TURN_Z + 3 * Math.SQRT1_2;
-const ROOF = PITCH - 0.7 + (RING_R - 13);   // the top is a 45 degree roof, parallel to the part above
-const BAND_LO = LOW_MID + 0.3, BAND_HI = ROOF - 0.9, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2;
+/* the almond ring: smooth almond curve plus a texture, as a radius (mm) at angle a and height z from the ring's lowest point, as in the CAD */
+const BARREL_R = 22, BULGE = 1.2, PITCH = 19, RELIEF = 1.2;
+const TURN_R = BARREL_R - 4 * (1 - Math.SQRT1_2), TURN_Z = TURN_R - 13, LOW_MID = TURN_Z + 4 * Math.SQRT1_2;
+const ROOF = PITCH - 0.7 + (BARREL_R - 13), TOP_END = ROOF - 0.6;   // the top is a 45 degree roof, parallel to the part above
+const MID_Z = (LOW_MID + TOP_END) / 2, HALF_H = (TOP_END - LOW_MID) / 2;
+const BAND_LO = LOW_MID + 0.3, BAND_HI = TOP_END - 0.5, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2;
 const zig = (v, p) => { const m = ((v % p) + p) % p; return Math.min(m, p - m); };
-function relief(id, a, z) {
-  const turns = a / (2 * Math.PI);
+function radiusAt(id, a, z) {
+  const turns = a / (2 * Math.PI), u = (z - MID_Z) / HALF_H;
+  const almond = BARREL_R + BULGE * Math.max(0, 1 - u * u);
   let h;
   if (id === 'waves') h = RELIEF * (0.5 - 0.5 * Math.cos(2 * Math.PI * ((z - BAND_LO) / (BAND_H / 2) + 0.12 * Math.sin(6 * a))));
   else if (id === 'bumps') {
     const rz = z - BAND_MID - BAND_H / 4, row = Math.floor(rz / (BAND_H / 2) + 0.5);
-    const du = zig(16 * turns + 0.5 * Math.abs(row), 1) * (2 * Math.PI * RING_R / 16), dv = zig(rz, BAND_H / 2);
-    h = RELIEF * Math.max(0, 1 - (du * du + dv * dv) / (4 * RELIEF * RELIEF));
-  } else h = RELIEF * Math.max(0, 1 - zig(20 * turns + z / (2 * Math.PI * RING_R / 20), 1) / 0.35);
-  return Math.max(0, Math.min(h, 0.9 * (z - BAND_LO), 0.9 * (BAND_HI - z)));
+    const du = zig(16 * turns + 0.5 * Math.abs(row), 1) * (2 * Math.PI * BARREL_R / 16), dv = zig(rz, BAND_H / 2);
+    h = RELIEF * Math.max(0, 1 - (du * du + dv * dv) / 16);
+  } else h = RELIEF * Math.max(0, 1 - zig(20 * turns + z / (2 * Math.PI * BARREL_R / 20), 1) / 0.35);
+  return almond + Math.max(0, Math.min(h, 0.6 * (z - BAND_LO), 0.6 * (BAND_HI - z)));
 }
 const arcPts = (cx, cz, r, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const t = (from + (to - from) * i / n) * Math.PI / 180; return [cx + r * Math.cos(t), cz + r * Math.sin(t)]; });
-/* one ring: its whole cross-section turned around the post, with the texture on the outer band */
+/* one ring: its whole cross-section turned around the post, with the almond curve and texture on the outside */
 function ringGeometry(id) {
-  const prof = [[11, 1], [12, 0], [13, 0], [TURN_R, TURN_Z], ...arcPts(RING_R - 3, LOW_MID, 3, -45, 0, 4).slice(1)];
-  const steps = 56;
-  for (let j = 0; j <= steps; j++) prof.push([null, BAND_LO + BAND_H * j / steps]);
-  prof.push([RING_R, ROOF - 0.6], [RING_R - 0.15, ROOF - 0.25], [RING_R - 0.45, ROOF - 0.45], [16.5, ROOF - (RING_R - 16.5)], [16.5, PITCH - 3.4 + 3.5], [11, PITCH - 5.4], [11, 1]);
+  const prof = [[11, 1], [12, 0], [13, 0], [TURN_R, TURN_Z], ...arcPts(BARREL_R - 4, LOW_MID, 4, -45, 0, 4).slice(1)];
+  const steps = 64;
+  for (let j = 1; j < steps; j++) prof.push([null, LOW_MID + (TOP_END - LOW_MID) * j / steps]);
+  prof.push([BARREL_R, TOP_END], [BARREL_R - 0.15, ROOF - 0.25], [BARREL_R - 0.45, ROOF - 0.45], [16.5, ROOF - (BARREL_R - 16.5)], [16.5, PITCH - 3.4 + 3.5], [11, PITCH - 5.4], [11, 1]);
   const radial = 220, pos = [], idx = [];
   for (let j = 0; j < prof.length; j++) {
     for (let i = 0; i <= radial; i++) {
       const a = (i / radial) * Math.PI * 2, [r0, z] = prof[j];
-      const r = r0 === null ? RING_R + relief(id, a, z) : r0;
+      const r = r0 === null ? radiusAt(id, a, z) : r0;
       pos.push(Math.sin(a) * r * MM, z * MM, Math.cos(a) * r * MM);
     }
   }
@@ -222,17 +226,17 @@ function lathe(pts, hex) {
   const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(Math.max(0.001, r) * MM, z * MM)), 200), new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, side: THREE.DoubleSide }));
   m.castShadow = true; m.receiveShadow = true; return m;
 }
-/* the fixed body: base, post and the original rounded head with its face; head_z = 44 mm */
+/* the fixed body: the original angry KIKO body as the base, the post, and the original rounded head with its face */
+const Z0 = 19.8, HEAD_Z = Z0 + 3 * PITCH;
 function bodyGroup(hex, face) {
   const g = new THREE.Group();
-  // base: Ø46, with a 45 degree roof under the bottom ring and the logo on its wall
-  g.add(lathe([[0, 8.7], [19, 8.7], [22.55, 12.25], [22.85, 12.45], [23, 12.1], [23, 0.6], [22.4, 0], [0, 0]], hex));
-  const logo = new THREE.Mesh(new THREE.CylinderGeometry(23.01 * MM, 23.01 * MM, 4.1 * MM, 200, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: logoCanvas(hex), roughness: 0.6 }));
-  logo.position.y = 2.65 * MM; g.add(logo);
-  // post between the rings
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(10.6 * MM, 10.6 * MM, 40 * MM, 48), new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6 })); post.position.y = 26 * MM; g.add(post);
+  // base: the original body, Ø44 and 27.5 tall, with a 45 degree roof under the bottom ring and the logo on its front
+  g.add(lathe([[0, 25.1], [19, 25.1], [21.55, 27.65], [21.85, 27.85], [22, 27.5], ...arcPts(18, 4.06, 4, 0, -45, 4).slice(1), [19.6, 0], [0, 0]], hex));
+  const logo = new THREE.Mesh(new THREE.CylinderGeometry(22.01 * MM, 22.01 * MM, 6 * MM, 200, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: logoCanvas(hex), roughness: 0.6 }));
+  logo.position.y = 9.4 * MM; g.add(logo);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(10.6 * MM, 10.6 * MM, (HEAD_Z - 24) * MM, 48), new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6 })); post.position.y = (24 + HEAD_Z) / 2 * MM; g.add(post);
   // head: rounds into a 45 degree slope underneath, a 12.5 mm wall with the face, and a 7.5 mm round top
-  const hz = 44, hTurn = 22 - 7.5 * (1 - Math.SQRT1_2), hMid = hz + hTurn - 13 + 7.5 * Math.SQRT1_2, hTop = hMid + 12.5;
+  const hz = HEAD_Z, hTurn = 22 - 7.5 * (1 - Math.SQRT1_2), hMid = hz + hTurn - 13 + 7.5 * Math.SQRT1_2, hTop = hMid + 12.5;
   g.add(lathe([[11, hz + 4.8], [17, hz + 4], [hTurn, hz + hTurn - 13], ...arcPts(14.5, hMid, 7.5, -45, 0, 6).slice(1)], hex));
   const wall = new THREE.Mesh(new THREE.CylinderGeometry(22 * MM, 22 * MM, 12.5 * MM, 200, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: faceCanvas(hex, face), roughness: 0.6 }));
   wall.position.y = (hMid + 6.25) * MM; g.add(wall);
@@ -240,6 +244,7 @@ function bodyGroup(hex, face) {
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   return g;
 }
+
 /* ---------- the playroom around the model: original, simple shapes ---------- */
 function plankTexture() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
@@ -298,9 +303,9 @@ function makeViewer(canvas, onFail) {
   const rim = new THREE.DirectionalLight(0xffe2c8, 0.7); rim.position.set(-20, 12, -14); scene.add(rim);
   playroom(scene);
   const model = new THREE.Group(); scene.add(model);
-  const CY = 3.8;   // middle of the 76 mm toy
+  const CY = 5.4;   // middle of the 110 mm toy
 
-  const ringY = { bottom: 0.4, top: 2.4 };
+  const ringY = { bottom: Z0 * MM, middle: (Z0 + PITCH) * MM, top: (Z0 + 2 * PITCH) * MM };
   let parts = { rings: {} }, current = null;
   const disposeObj = o => { o.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) { if (m.material.map) m.material.map.dispose(); m.material.dispose(); } }); };
 
@@ -337,9 +342,9 @@ function makeViewer(canvas, onFail) {
   }
   function draw() {
     model.rotation.y = rotY;
-    const d = (near ? 15 : 30) / Math.min(1, Math.max(0.62, camera.aspect));
+    const d = (near ? 24 : 40) / Math.min(1, Math.max(0.62, camera.aspect));
     camera.position.set(0, CY + Math.sin(tilt) * d, Math.cos(tilt) * d);
-    camera.lookAt(0, near ? CY + 0.4 : CY + 0.8, 0);
+    camera.lookAt(0, near ? CY + 1.4 : CY + 0.8, 0);
     renderer.render(scene, camera);
   }
   function animate(t) {
@@ -370,8 +375,8 @@ function makeViewer(canvas, onFail) {
   }
   function showRing(k) { turnRing(k, Math.PI / 2, 900); }
   function spinAll() {
-    if (reduceMotion()) { turnRing('top', Math.PI / 3); turnRing('bottom', -Math.PI / 3); return; }
-    queue.push(() => turnRing('top', Math.PI * 2, 1600), () => turnRing('bottom', -Math.PI * 2, 1600));
+    if (reduceMotion()) { turnRing('top', Math.PI / 3); turnRing('middle', -Math.PI / 3); turnRing('bottom', Math.PI / 6); return; }
+    queue.push(() => turnRing('top', Math.PI * 2, 1500), () => turnRing('middle', -Math.PI * 2, 1500), () => turnRing('bottom', Math.PI, 1200));
     kick();
   }
 
@@ -463,6 +468,7 @@ function ui(root, opts) {
         <dt>צבע</dt><dd>${esc(byId(COLORS, cfg.bodyColor).name)}</dd>
         <dt>פנים</dt><dd>${esc(byId(FACES, cfg.face).name)}</dd>
         <dt>טבעת עליונה</dt><dd>${esc(t('top'))}</dd>
+        <dt>טבעת אמצעית</dt><dd>${esc(t('middle'))}</dd>
         <dt>טבעת תחתונה</dt><dd>${esc(t('bottom'))}</dd>
       </dl>
       <p class="klite-file">📄 בעתיד: קובץ דיגיטלי להדפסה עצמית בתלת־ממד – לא משלוח של דמות פיזית.</p>
