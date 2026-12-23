@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="assets/kiko-i18n.js?v=20261223"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KIKO Lite – אב־טיפוס</title>
+<meta name="description" content="KIKO Lite: אב־טיפוס רעיוני של גרסה להדפסה עצמית. עיצוב בתלת־ממד והזמנת הדגמה בלבד, בלי תשלום.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/Logo.png">
+<style>
+@font-face{font-family:Fredoka;src:url(assets/fonts/fredoka-he-latin.woff) format("woff");font-display:swap}
+:root{--bg:#f7ead8;--paper:#fffdf9;--ink:#2f2926;--muted:#6b625c;--line:#e2cfbf;--orange:#b6401b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif}
+.top{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 4px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;color:var(--orange);text-decoration:none;min-height:44px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.home{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--ink);text-decoration:none}
+.sp{flex:1}
+h1{max-width:1120px;margin:6px auto 0;padding:0 16px;font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:30px}
+h1 small{font-size:15px;font-family:Arial,sans-serif;font-weight:900;background:#5f5650;color:#fff;border-radius:99px;padding:3px 10px;vertical-align:middle}
+#lite{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/Logo.png" alt="">KIKO</a>
+  <a class="home" href="index.html">→ לדף הראשי</a>
+  <span class="sp"></span>
+  <span data-read-slot></span>
+</header>
+<main id="main" tabindex="-1">
+  <h1>KIKO Lite <small>אב־טיפוס · הדגמה</small></h1>
+  <div id="lite"></div>
+</main>
+<script src="assets/kiko-a11y.js?v=20261210"></script>
+<script type="module">
+  import { mount } from './assets/kiko-lite.js?v=20261223';
+  mount(document.getElementById('lite'), {
+    backLabel: 'חזרה לדף הראשי',
+    onClose() { location.href = 'index.html'; }
+  });
+</script>
+</body>
+</html>

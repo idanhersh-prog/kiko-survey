@@ -82,7 +82,7 @@
     if (dictP) return dictP;
     dictP = new Promise(res => {
       const s = doc.createElement('script');
-      s.src = SRC.replace(/kiko-i18n\.js.*$/, 'i18n-en.js?v=20261210');
+      s.src = SRC.replace(/kiko-i18n\.js.*$/, 'i18n-en.js?v=20261223');
       s.onload = () => { const d = window.KIKO_EN || {}; DICT = {}; Object.keys(d.dict || {}).forEach(k => { DICT[norm(k)] = d.dict[k]; }); PATS = d.patterns || []; res(true); };
       s.onerror = () => { dictP = null; res(false); };
       doc.head.appendChild(s);
