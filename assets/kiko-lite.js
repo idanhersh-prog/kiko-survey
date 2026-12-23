@@ -180,7 +180,7 @@ function logoCanvas(bodyHex) {
 }
 /* the almond ring: smooth almond curve plus a texture, as a radius (mm) at angle a and height z from the ring's lowest point, as in the CAD */
 const BARREL_R = 22, BULGE = 1.2, PITCH = 19, RELIEF = 1.2;
-const TURN_R = BARREL_R - 4 * (1 - Math.SQRT1_2), TURN_Z = TURN_R - 13, LOW_MID = TURN_Z + 4 * Math.SQRT1_2;
+const LOW_R = 1.5, TURN_R = BARREL_R - LOW_R * (1 - Math.SQRT1_2), TURN_Z = TURN_R - 13, LOW_MID = TURN_Z + LOW_R * Math.SQRT1_2;
 const ROOF = PITCH - 0.7 + (BARREL_R - 13), TOP_END = ROOF - 0.6;   // the top is a 45 degree roof, parallel to the part above
 const MID_Z = (LOW_MID + TOP_END) / 2, HALF_H = (TOP_END - LOW_MID) / 2;
 const BAND_LO = LOW_MID + 0.3, BAND_HI = TOP_END - 0.5, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2;
@@ -200,10 +200,10 @@ function radiusAt(id, a, z) {
 const arcPts = (cx, cz, r, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const t = (from + (to - from) * i / n) * Math.PI / 180; return [cx + r * Math.cos(t), cz + r * Math.sin(t)]; });
 /* one ring: its whole cross-section turned around the post, with the almond curve and texture on the outside */
 function ringGeometry(id) {
-  const prof = [[11, 1], [12, 0], [13, 0], [TURN_R, TURN_Z], ...arcPts(BARREL_R - 4, LOW_MID, 4, -45, 0, 4).slice(1)];
+  const prof = [[11, 1], [12, 0], [13, 0], [TURN_R, TURN_Z], ...arcPts(BARREL_R - LOW_R, LOW_MID, LOW_R, -45, 0, 4).slice(1)];
   const steps = 64;
   for (let j = 1; j < steps; j++) prof.push([null, LOW_MID + (TOP_END - LOW_MID) * j / steps]);
-  prof.push([BARREL_R, TOP_END], [BARREL_R - 0.15, ROOF - 0.25], [BARREL_R - 0.45, ROOF - 0.45], [16.5, ROOF - (BARREL_R - 16.5)], [16.5, PITCH - 3.4 + 3.5], [11, PITCH - 5.4], [11, 1]);
+  prof.push([BARREL_R, TOP_END], [BARREL_R - 0.15, ROOF - 0.25], [BARREL_R - 0.45, ROOF - 0.45], [16.5, ROOF - (BARREL_R - 16.5)], [16.5, PITCH - 3.3 + 3.5], [11, PITCH - 5.3], [11, 1]);
   const radial = 220, pos = [], idx = [];
   for (let j = 0; j < prof.length; j++) {
     for (let i = 0; i <= radial; i++) {
@@ -227,7 +227,7 @@ function lathe(pts, hex) {
   m.castShadow = true; m.receiveShadow = true; return m;
 }
 /* the fixed body: the original angry KIKO body as the base, the post, and the original rounded head with its face */
-const Z0 = 19.8, HEAD_Z = Z0 + 3 * PITCH;
+const Z0 = 20.4, HEAD_Z = Z0 + 3 * PITCH;
 function bodyGroup(hex, face) {
   const g = new THREE.Group();
   // base: the original body, Ø44 and 27.5 tall, with a 45 degree roof under the bottom ring and the logo on its front
@@ -235,11 +235,11 @@ function bodyGroup(hex, face) {
   const logo = new THREE.Mesh(new THREE.CylinderGeometry(22.01 * MM, 22.01 * MM, 6 * MM, 200, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: logoCanvas(hex), roughness: 0.6 }));
   logo.position.y = 9.4 * MM; g.add(logo);
   const post = new THREE.Mesh(new THREE.CylinderGeometry(10.6 * MM, 10.6 * MM, (HEAD_Z - 24) * MM, 48), new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6 })); post.position.y = (24 + HEAD_Z) / 2 * MM; g.add(post);
-  // head: rounds into a 45 degree slope underneath, a 12.5 mm wall with the face, and a 7.5 mm round top
-  const hz = HEAD_Z, hTurn = 22 - 7.5 * (1 - Math.SQRT1_2), hMid = hz + hTurn - 13 + 7.5 * Math.SQRT1_2, hTop = hMid + 12.5;
-  g.add(lathe([[11, hz + 4.8], [17, hz + 4], [hTurn, hz + hTurn - 13], ...arcPts(14.5, hMid, 7.5, -45, 0, 6).slice(1)], hex));
+  // head: a small round into a 45 degree underside, a 15 mm wall with the face, and a 7.5 mm round top
+  const hz = HEAD_Z, hTurn = 22 - 1.5 * (1 - Math.SQRT1_2), hMid = hz + hTurn - 13 + 1.5 * Math.SQRT1_2, hTop = hMid + 15;
+  g.add(lathe([[11, hz + 4.8], [17, hz + 4], [hTurn, hz + hTurn - 13], ...arcPts(20.5, hMid, 1.5, -45, 0, 3).slice(1), [22, hMid + 2.5]], hex));
   const wall = new THREE.Mesh(new THREE.CylinderGeometry(22 * MM, 22 * MM, 12.5 * MM, 200, 1, true, Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: faceCanvas(hex, face), roughness: 0.6 }));
-  wall.position.y = (hMid + 6.25) * MM; g.add(wall);
+  wall.position.y = (hMid + 2.5 + 6.25) * MM; g.add(wall);
   g.add(lathe([...arcPts(14.5, hTop, 7.5, 0, 90, 10), [0, hTop + 7.5]], hex));
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   return g;
