@@ -146,7 +146,7 @@ const CSS = `
 
 /* ---------- 3D: a model built from the ids ----------
  * Sizes follow the print-in-place CAD, built from the original angry KIKO (1 unit = 10 mm): its Ø44 body as the base,
- * three Almond Shape rings (Ø44 to Ø46.4, textures to about Ø49) and its Ø44 head. Illustration only. */
+ * three full-size Almond Shape rings (Ø46, ends rounded to Ø40, textures 1.2 mm proud) and its Ø44 head. Illustration only. */
 const MM = 0.1;
 function faceCanvas(bodyHex, face) {
   // the head wall is 138 mm round and 12.5 mm tall (2048 x 186 px); the front is the middle (u = 0.5)
@@ -178,32 +178,31 @@ function logoCanvas(bodyHex) {
   g.fillText('KIKO', 1024, 34);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-/* the almond ring: smooth almond curve plus a texture, as a radius (mm) at angle a and height z from the ring's lowest point, as in the CAD */
-const BARREL_R = 22, BULGE = 1.2, PITCH = 19, RELIEF = 1.2;
-const LOW_R = 1.5, TURN_R = BARREL_R - LOW_R * (1 - Math.SQRT1_2), TURN_Z = TURN_R - 13, LOW_MID = TURN_Z + LOW_R * Math.SQRT1_2;
-const ROOF = PITCH - 0.7 + (BARREL_R - 13), TOP_END = ROOF - 0.6;   // the top is a 45 degree roof, parallel to the part above
-const MID_Z = (LOW_MID + TOP_END) / 2, HALF_H = (TOP_END - LOW_MID) / 2;
-const BAND_LO = LOW_MID + 0.3, BAND_HI = TOP_END - 0.5, BAND_H = BAND_HI - BAND_LO, BAND_MID = (BAND_LO + BAND_HI) / 2;
+/* the almond ring: the original Almond Shape at full size (Ø46, rounded ends kept down to Ø40, then a 45 degree cone),
+ * plus a texture, as a radius (mm) at angle a and height z from the ring's lowest point, as in the CAD */
+const END_R = 20, CONE_TOP = END_R - 13, A_SHIFT = CONE_TOP - 0.68, A_MID = A_SHIFT + 16.6, A_TOP = A_SHIFT + 32.52;
+const PITCH = A_TOP - CONE_TOP + 0.7, RELIEF = 1.2;
+const BAND_LO = A_SHIFT + 3.5, BAND_HI = A_SHIFT + 31, BAND_H = BAND_HI - BAND_LO, ROWS = BAND_H / 3;
 const zig = (v, p) => { const m = ((v % p) + p) % p; return Math.min(m, p - m); };
 function radiusAt(id, a, z) {
-  const turns = a / (2 * Math.PI), u = (z - MID_Z) / HALF_H;
-  const almond = BARREL_R + BULGE * Math.max(0, 1 - u * u);
+  const turns = a / (2 * Math.PI), u = (z - A_MID) / 17.25, q = u * u;
+  const almond = 22.926 - 0.894 * q - 2.847 * q * q;
   let h;
-  if (id === 'waves') h = RELIEF * (0.5 - 0.5 * Math.cos(2 * Math.PI * ((z - BAND_LO) / (BAND_H / 2) + 0.12 * Math.sin(6 * a))));
+  if (id === 'waves') h = RELIEF * (0.5 - 0.5 * Math.cos(2 * Math.PI * ((z - BAND_LO) / ROWS + 0.12 * Math.sin(6 * a))));
   else if (id === 'bumps') {
-    const rz = z - BAND_MID - BAND_H / 4, row = Math.floor(rz / (BAND_H / 2) + 0.5);
-    const du = zig(16 * turns + 0.5 * Math.abs(row), 1) * (2 * Math.PI * BARREL_R / 16), dv = zig(rz, BAND_H / 2);
+    const du = zig(16 * turns + 0.5 * Math.floor((z - BAND_LO) / ROWS), 1) * 9, dv = zig(z - BAND_LO - ROWS / 2, ROWS);
     h = RELIEF * Math.max(0, 1 - (du * du + dv * dv) / 16);
-  } else h = RELIEF * Math.max(0, 1 - zig(20 * turns + z / (2 * Math.PI * BARREL_R / 20), 1) / 0.35);
-  return almond + Math.max(0, Math.min(h, 0.6 * (z - BAND_LO), 0.6 * (BAND_HI - z)));
+  } else h = RELIEF * Math.max(0, 1 - zig(20 * turns + z / (2 * Math.PI * 23 / 20), 1) / 0.35);
+  const r = almond + Math.max(0, Math.min(h, 0.6 * (z - BAND_LO), 0.6 * (BAND_HI - z)));
+  return Math.max(END_R, r);
 }
 const arcPts = (cx, cz, r, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const t = (from + (to - from) * i / n) * Math.PI / 180; return [cx + r * Math.cos(t), cz + r * Math.sin(t)]; });
 /* one ring: its whole cross-section turned around the post, with the almond curve and texture on the outside */
 function ringGeometry(id) {
-  const prof = [[11, 1], [12, 0], [13, 0], [TURN_R, TURN_Z], ...arcPts(BARREL_R - LOW_R, LOW_MID, LOW_R, -45, 0, 4).slice(1)];
-  const steps = 64;
-  for (let j = 1; j < steps; j++) prof.push([null, LOW_MID + (TOP_END - LOW_MID) * j / steps]);
-  prof.push([BARREL_R, TOP_END], [BARREL_R - 0.15, ROOF - 0.25], [BARREL_R - 0.45, ROOF - 0.45], [16.5, ROOF - (BARREL_R - 16.5)], [16.5, PITCH - 3.3 + 3.5], [11, PITCH - 5.3], [11, 1]);
+  const prof = [[11, 1], [12, 0], [13, 0], [END_R, CONE_TOP]];
+  const steps = 90;
+  for (let j = 1; j < steps; j++) prof.push([null, CONE_TOP + (A_TOP - 0.4 - CONE_TOP) * j / steps]);
+  prof.push([END_R + 0.25, A_TOP - 0.34], [END_R - 0.2, A_TOP - 0.2], [16.5, A_TOP - 3.5], [16.5, PITCH - 3.3 + 3.5], [11, PITCH - 5.3], [11, 1]);
   const radial = 220, pos = [], idx = [];
   for (let j = 0; j < prof.length; j++) {
     for (let i = 0; i <= radial; i++) {
@@ -303,7 +302,7 @@ function makeViewer(canvas, onFail) {
   const rim = new THREE.DirectionalLight(0xffe2c8, 0.7); rim.position.set(-20, 12, -14); scene.add(rim);
   playroom(scene);
   const model = new THREE.Group(); scene.add(model);
-  const CY = 5.4;   // middle of the 110 mm toy
+  const CY = 7.5;   // middle of the 150 mm toy
 
   const ringY = { bottom: Z0 * MM, middle: (Z0 + PITCH) * MM, top: (Z0 + 2 * PITCH) * MM };
   let parts = { rings: {} }, current = null;
@@ -342,9 +341,9 @@ function makeViewer(canvas, onFail) {
   }
   function draw() {
     model.rotation.y = rotY;
-    const d = (near ? 24 : 40) / Math.min(1, Math.max(0.62, camera.aspect));
+    const d = (near ? 30 : 56) / Math.min(1, Math.max(0.62, camera.aspect));
     camera.position.set(0, CY + Math.sin(tilt) * d, Math.cos(tilt) * d);
-    camera.lookAt(0, near ? CY + 1.4 : CY + 0.8, 0);
+    camera.lookAt(0, near ? CY + 2.6 : CY + 1, 0);
     renderer.render(scene, camera);
   }
   function animate(t) {

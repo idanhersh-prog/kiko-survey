@@ -477,7 +477,7 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     $('#liteGo').onclick = async () => {
       const b = $('#liteGo'); b.setAttribute('aria-busy', 'true');
       try{
-        const m = await import('./assets/kiko-lite.js?v=20261224f');
+        const m = await import('./assets/kiko-lite.js?v=20261224g');
         b.removeAttribute('aria-busy');
         m.open({ returnTo: b, suggest: { color: pick.color, feel: pick.feel, families: parts.map(p => p.family) } });
       }catch(e){ b.removeAttribute('aria-busy'); b.textContent = '⚠️ לא הצלחנו לטעון. נסו שוב.'; }
