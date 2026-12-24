@@ -132,14 +132,6 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
 .legend>span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
 .go{gap:10px;flex-wrap:wrap}
 .hint[hidden]{display:none}
-.lite-cta{max-width:980px;margin:26px auto 0;text-align:start;background:linear-gradient(135deg,#fffaf3,#f4efe6);border:1.5px dashed #d9b99c;border-radius:24px;padding:16px 18px}
-.lite-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.lite-ic{font-size:34px}
-.lite-txt{flex:1 1 260px}
-.lite-txt h2{margin:0;font-family:Fredoka,Arial,sans-serif;font-size:21px;font-weight:600}
-.lite-txt p{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
-.lite-tag{font-size:12px;font-weight:900;background:#5f5650;color:#fff;border-radius:99px;padding:2px 9px;vertical-align:middle;font-family:Arial,sans-serif}
-.lite-warn{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:#5a2a10;background:#fff3e6;border-radius:12px;padding:8px 12px}
 .sub{margin:-8px auto 18px;max-width:600px;color:var(--muted);font-size:16.5px;line-height:1.55}
 @media (max-width:640px){.sub{font-size:15px;margin:-6px auto 14px}}
 .pick-msg{min-height:22px;margin:-4px 0 10px;font-weight:800;color:var(--green);font-size:15px}
@@ -222,14 +214,6 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
         <p class="saved" id="savedMsg" role="status"></p>
       </div>
     </div>
-    <aside class="lite-cta" aria-labelledby="liteH">
-      <div class="lite-in">
-        <span class="lite-ic" aria-hidden="true">✨</span>
-        <div class="lite-txt"><h2 id="liteH">KIKO Lite <span class="lite-tag">בפיתוח</span></h2><p>גרסה דיגיטלית להדפסה עצמית בתלת־ממד, לפי ההתאמה שלכם. לא חובה – אפשר לדלג.</p></div>
-        <button class="btn ghost" type="button" id="liteGo">עצבו את KIKO Lite שלכם</button>
-      </div>
-      <p class="lite-warn"><b aria-hidden="true">⚠️</b> KIKO Lite הוא אב־טיפוס רעיוני שנמצא בפיתוח. טרם נבדקה עמידתו בתקני הבטיחות הרלוונטיים. הוא אינו זמין לרכישה, להורדה או לשימוש בשלב זה. זוהי הזמנת הדגמה בלבד.</p>
-    </aside>
   </section>
 </main>
 <div class="yay" id="yay" aria-hidden="true">✓ מעולה!</div>
@@ -473,15 +457,6 @@ h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:clamp(28px,5.5
     if(!CTX) $('#save').onclick = saveGuestOrUser;
     celebrate();
     if(CTX) saveTo(CTX.child_id, KID);
-    // optional next step: KIKO Lite (concept, demo order only). Only product ids go in – no names, no answers.
-    $('#liteGo').onclick = async () => {
-      const b = $('#liteGo'); b.setAttribute('aria-busy', 'true');
-      try{
-        const m = await import('./assets/kiko-lite.js?v=20261224h');
-        b.removeAttribute('aria-busy');
-        m.open({ returnTo: b, suggest: { color: pick.color, feel: pick.feel, families: parts.map(p => p.family) } });
-      }catch(e){ b.removeAttribute('aria-busy'); b.textContent = '⚠️ לא הצלחנו לטעון. נסו שוב.'; }
-    };
   }
   function celebrate(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
